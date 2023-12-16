@@ -79,8 +79,8 @@ export const SiteFooter = () => {
                 >
                   {/* {section} */}
                   <span className="capitalize">
-                    {section === "aboutGoDaddy"
-                      ? "About GoDaddy"
+                    {section === "aboutGoToCalc"
+                      ? "About GoToCalc"
                       : section
                           .replace(/([A-Z])/g, " $1")
                           .replace(/^./, (str) => str.toUpperCase())}
@@ -130,13 +130,13 @@ export const SiteFooter = () => {
               <li className="inline-block w-full sm:w-auto border-b sm:border-b-0 pb-4 border-neutral-700">
                 <div className="flex items-center space-x-4">
                   <Link href="/">
-                    <Icons.GoDaddyFullLogo className="w-44 text-white fill-white" />
-                    <span className="sr-only">GoDaddy Footer Logo</span>
+                    <Icons.GoToCalc className="w-44 text-white fill-white" />
+                    <span className="sr-only">GoToCalc Footer Logo</span>
                   </Link>
                 </div>
               </li>
 
-              <li className="inline-flex justify-evenly sm:hidden cursor-pointer">
+              {/* <li className="inline-flex justify-evenly sm:hidden cursor-pointer">
                 <div className="flex items-center space-x-1">
                   <span className="text- font-bold">India - English</span>
                   <span className="inline-grid place-items-center">
@@ -149,8 +149,8 @@ export const SiteFooter = () => {
                     <Icons.ChevronDown className="w-6 h-6 rotate-180 fill-white" />
                   </span>
                 </div>
-              </li>
-              <li className="hidden sm:inline-block cursor-pointer">
+              </li> */}
+              {/* <li className="hidden sm:inline-block cursor-pointer">
                 <div className="flex items-center space-x-1">
                   <span className="text- font-bold">India - English</span>
                   <span className="inline-grid place-items-center">
@@ -165,7 +165,7 @@ export const SiteFooter = () => {
                     <Icons.ChevronDown className="w-6 h-6 rotate-180 fill-white" />
                   </span>
                 </div>
-              </li>
+              </li> */}
               <ul className="flex items-center sm:ml-auto gap-x-5 w-full sm:w-auto justify-evenly">
                 <li className="inline-block">
                   <Link href="#">
@@ -192,11 +192,11 @@ export const SiteFooter = () => {
             <div className="flex flex-col-reverse sm:flex-row justify-between gap-x-8 text-xs text-white font-semibold">
               <div className="space-y-4">
                 <p>
-                  Copyright © 1999 - 2023 GoDaddy Operating Company, LLC. All
-                  Rights Reserved. The GoDaddy word mark is a registered
-                  trademark of GoDaddy Operating Company, LLC in the US and
+                  Copyright © 1999 - 2023 GoToCalc Operating Company, LLC. All
+                  Rights Reserved. The GoToCalc word mark is a registered
+                  trademark of GoToCalc Operating Company, LLC in the US and
                   other countries. The “GO” logo is a registered trademark of
-                  GoDaddy.com, LLC in the US.
+                  GoToCalc.com, LLC in the US.
                 </p>
                 <p>
                   Use of this Site is subject to express terms of use. By using

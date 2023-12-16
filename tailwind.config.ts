@@ -16,9 +16,9 @@ module.exports = {
     },
     container: {
       center: true,
-      padding: "2rem",
+      padding: "4vw",
       screens: {
-        "2xl": "1400px",
+        "2xl": "1860px",
       },
     },
     extend: {

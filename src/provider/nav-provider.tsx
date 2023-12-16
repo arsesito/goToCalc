@@ -26,7 +26,7 @@ const NavigationProvider = ({ children }: { children: React.ReactNode }) => {
           closeButtonClassName="text-brand-charcoal"
         >
           <SheetHeader>
-            <Icons.GoDaddy className="w-36 xl:w-44 h-auto" />
+            <Icons.GoToCalc className="w-36 xl:w-44 h-auto" />
           </SheetHeader>
           <div className="mt-12">
             <ul className="space-y-12">

@@ -96,6 +96,10 @@ const SIPCalculatorPage = () => {
     // reset per year data
     setPerYearData([]);
     setPerYearData(calc.perYearData);
+    // scroll to heading
+    document.getElementById("heading")?.scrollIntoView({
+      behavior: "smooth",
+    });
   };
 
   const [activeIndex, setActiveIndex] = React.useState(0);
@@ -195,7 +199,7 @@ const SIPCalculatorPage = () => {
               </FormLabel>
               <ToggleGroup
                 type="single"
-                className="justify-normal space-x-1"
+                className="justify-normal space-x-1 overflow-x-scroll snap-x"
                 id="year-option"
                 variant={"outline"}
                 onValueChange={(value) => {
@@ -203,22 +207,40 @@ const SIPCalculatorPage = () => {
                   form.setFocus("duration");
                 }}
               >
-                <ToggleGroupItem value={(5 * 12).toFixed(0).toString()}>
+                <ToggleGroupItem
+                  className="whitespace-nowrap snap-start"
+                  value={(5 * 12).toFixed(0).toString()}
+                >
                   5 Year
                 </ToggleGroupItem>
-                <ToggleGroupItem value={(8 * 12).toFixed(0).toString()}>
+                <ToggleGroupItem
+                  className="whitespace-nowrap snap-start"
+                  value={(8 * 12).toFixed(0).toString()}
+                >
                   8 Year
                 </ToggleGroupItem>
-                <ToggleGroupItem value={(10 * 12).toFixed(0).toString()}>
+                <ToggleGroupItem
+                  className="whitespace-nowrap snap-start"
+                  value={(10 * 12).toFixed(0).toString()}
+                >
                   10 Year
                 </ToggleGroupItem>
-                <ToggleGroupItem value={(12 * 12).toFixed(0).toString()}>
+                <ToggleGroupItem
+                  className="whitespace-nowrap snap-start"
+                  value={(12 * 12).toFixed(0).toString()}
+                >
                   12 Year
                 </ToggleGroupItem>
-                <ToggleGroupItem value={(15 * 12).toFixed(0).toString()}>
+                <ToggleGroupItem
+                  className="whitespace-nowrap snap-start"
+                  value={(15 * 12).toFixed(0).toString()}
+                >
                   15 Year
                 </ToggleGroupItem>
-                <ToggleGroupItem value={(18 * 12).toFixed(0).toString()}>
+                <ToggleGroupItem
+                  className="whitespace-nowrap snap-start"
+                  value={(18 * 12).toFixed(0).toString()}
+                >
                   18 Year
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -274,7 +296,9 @@ Amount Invested: $120,000.00
 Wealth Gain: $158,657.27
  */}
           <div className="space-y-6">
-            <h2 className="text-3xl font-bold">Investment Summary</h2>
+            <h2 className="text-3xl font-bold scroll-mt-12" id="heading">
+              Investment Summary
+            </h2>
             <hr />
             <div className="grid grid-areas-layout_mobile sm:grid-areas-layout gap-4">
               <Card className="grid-in-e">

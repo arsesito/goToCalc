@@ -1,26 +1,26 @@
 export const navItems = {
   left: [
     {
-      label: "Domain Names",
+      label: "Finance",
+      href: "/finance",
+    },
+    {
+      label: "Physics",
       href: "/",
     },
     {
-      label: "Hosting",
+      label: "Optical",
       href: "/",
     },
     {
-      label: "Securtiy",
-      href: "/",
-    },
-    {
-      label: "Email and Marketing",
+      label: "General",
       href: "/",
     },
   ],
 };
 
 export const footerNav = {
-  aboutGoDaddy: [
+  aboutGoToCalc: [
     {
       label: "About Us",
       href: "#",
@@ -38,7 +38,7 @@ export const footerNav = {
       label: "Corporate Social Responsibility",
       href: "#",
     },
-    { label: "GoDaddy Blog", href: "#" },
+    { label: "GoToCalc Blog", href: "#" },
     { label: "Investor Relations", href: "#" },
     { label: "Legal", href: "#" },
     {
@@ -93,7 +93,7 @@ export const footerNav = {
       label: "Reseller Programs",
       href: "#",
     },
-    { label: "GoDaddy Pro", href: "#" },
+    { label: "GoToCalc Pro", href: "#" },
   ],
   account: [
     {
