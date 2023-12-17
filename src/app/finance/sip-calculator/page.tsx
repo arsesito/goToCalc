@@ -51,6 +51,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { calculate } from "@/lib/sip";
+import { NumberInput } from "@/components/ui/park/number-input";
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 
 type PerYearData = {
   year: number;
@@ -65,15 +67,30 @@ const sipSchema = z.object({
   //   amount: z.number().min(100, "Amount must be at least Rs. 100"),
   amount: z.union([
     z
-      .number()
+      .number({
+        required_error: "Amount is required",
+        coerce: true,
+      })
       .int()
-      .positive("Amount must be at least Rs. 100")
-      .min(100, "Amount must be at least Rs. 100"),
+      .positive("Amount must be at least Rs. 500")
+      .min(500, "Amount must be at least Rs. 500"),
     z.nan(),
   ]),
-  interestRate: z.number().min(1, "Interest rate must be at least 1%"),
-  duration: z.number().min(3, "Duration must be at least 3 months"),
+  interestRate: z
+    .number({
+      required_error: "Interest rate is required",
+      coerce: true,
+    })
+    .min(1, "Interest rate must be at least 1%"),
+  duration: z
+    .number({
+      required_error: "Duration is required",
+      coerce: true,
+    })
+    .min(3, "Duration must be at least 3 months"),
 });
+
+const durations = [5, 8, 10, 12, 15, 18];
 
 type SIPSchema = z.infer<typeof sipSchema>;
 
@@ -85,7 +102,7 @@ const SIPCalculatorPage = () => {
     mode: "onBlur",
     defaultValues: {
       amount: 1000,
-      duration: 40,
+      duration: durations[0] * 12,
       interestRate: 10,
     },
   });
@@ -102,13 +119,8 @@ const SIPCalculatorPage = () => {
     });
   };
 
-  const [activeIndex, setActiveIndex] = React.useState(0);
-
-  const onPieEnter = (_: any, index: number) => {
-    setActiveIndex(index);
-  };
   return (
-    <section className="container py-16">
+    <section className="container py-8 md:py-16">
       <div className="flex flex-col items-center justify-center w-full max-w-2xl mx-auto space-y-8">
         <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
           SIP Calculator
@@ -119,45 +131,36 @@ const SIPCalculatorPage = () => {
       </div>
       <Form {...form}>
         <form
-          className="grid grid-cols-1 w-full max-w-2xl mx-auto space-y-8"
+          className="grid grid-cols-1 w-full max-w-2xl mx-auto space-y-8 mt-8"
           onSubmit={form.handleSubmit(onSubmit)}
         >
-          <FormField
-            control={form.control}
-            name="amount"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>SIP Amount</FormLabel>
-                <FormControl>
-                  <Input
-                    className="py-6"
-                    placeholder="1000"
-                    {...field}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                      // strip non-numeric characters except for decimal point
-                      const value = e.target.value.replace(/[^0-9.]/g, "");
-                      const number = Number(value);
-                      field.onChange(number);
-                    }}
-                    autoComplete="off"
-                    onKeyDown={(e) => {
-                      if (e.key === "ArrowUp") {
-                        field.onChange(field.value + 1);
-                      } else if (e.key === "ArrowDown") {
-                        field.onChange(field.value - 1);
-                      }
-                    }}
-                  />
-                </FormControl>
-                <FormDescription>
-                  How much do you want to invest every month?
-                </FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <div className="">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <FormField
+              control={form.control}
+              name="amount"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>SIP Amount</FormLabel>
+                  <FormControl>
+                    <NumberInput.Root defaultValue={field.value.toString()}>
+                      <NumberInput.Control>
+                        <NumberInput.Input {...field} placeholder="1000" />
+                        <NumberInput.IncrementTrigger>
+                          <ChevronUpIcon />
+                        </NumberInput.IncrementTrigger>
+                        <NumberInput.DecrementTrigger>
+                          <ChevronDownIcon />
+                        </NumberInput.DecrementTrigger>
+                      </NumberInput.Control>
+                    </NumberInput.Root>
+                  </FormControl>
+                  <FormDescription>
+                    How much do you want to invest every month?
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="duration"
@@ -165,26 +168,21 @@ const SIPCalculatorPage = () => {
                 <FormItem>
                   <FormLabel>Duration</FormLabel>
                   <FormControl>
-                    <Input
-                      className="py-6"
-                      placeholder="10"
-                      {...field}
-                      onChange={(e) => {
-                        // strip non-numeric characters
-                        const value = e.target.value.replace(/[^0-9.]/g, "");
-                        const number = Number(value);
-                        field.onChange(number);
-                      }}
-                      autoComplete="off"
-                      onKeyDown={(e) => {
-                        // increment/decrement if arrow up/down is pressed
-                        if (e.key === "ArrowUp") {
-                          field.onChange(field.value + 1);
-                        } else if (e.key === "ArrowDown") {
-                          field.onChange(field.value - 1);
-                        }
-                      }}
-                    />
+                    <NumberInput.Root defaultValue={field.value.toString()}>
+                      <NumberInput.Control>
+                        <NumberInput.Input
+                          {...field}
+                          placeholder="10"
+                          autoComplete="off"
+                        />
+                        <NumberInput.IncrementTrigger>
+                          <ChevronUpIcon />
+                        </NumberInput.IncrementTrigger>
+                        <NumberInput.DecrementTrigger>
+                          <ChevronDownIcon />
+                        </NumberInput.DecrementTrigger>
+                      </NumberInput.Control>
+                    </NumberInput.Root>
                   </FormControl>
                   <FormDescription>
                     How many months do you want to invest for?
@@ -193,58 +191,32 @@ const SIPCalculatorPage = () => {
                 </FormItem>
               )}
             />
-            <div className="space-y-2 mt-4">
-              <FormLabel className="" htmlFor="year-option">
-                Or Choose Duration
-              </FormLabel>
-              <ToggleGroup
-                type="single"
-                className="justify-normal space-x-1 overflow-x-scroll snap-x"
-                id="year-option"
-                variant={"outline"}
-                onValueChange={(value) => {
-                  form.setValue("duration", Number(value));
-                  form.setFocus("duration");
-                }}
-              >
+          </div>
+
+          <div className="space-y-2 mt-4">
+            <FormLabel className="" htmlFor="year-option">
+              Or Choose Duration
+            </FormLabel>
+            <ToggleGroup
+              type="single"
+              className="justify-normal space-x-1 overflow-x-scroll snap-x"
+              id="year-option"
+              variant={"outline"}
+              onValueChange={(value) => {
+                form.setValue("duration", Number(value));
+                form.setFocus("duration");
+              }}
+            >
+              {durations.map((duration) => (
                 <ToggleGroupItem
+                  key={duration}
                   className="whitespace-nowrap snap-start"
-                  value={(5 * 12).toFixed(0).toString()}
+                  value={(duration * 12).toFixed(0).toString()}
                 >
-                  5 Year
+                  {`${duration} Year`}
                 </ToggleGroupItem>
-                <ToggleGroupItem
-                  className="whitespace-nowrap snap-start"
-                  value={(8 * 12).toFixed(0).toString()}
-                >
-                  8 Year
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  className="whitespace-nowrap snap-start"
-                  value={(10 * 12).toFixed(0).toString()}
-                >
-                  10 Year
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  className="whitespace-nowrap snap-start"
-                  value={(12 * 12).toFixed(0).toString()}
-                >
-                  12 Year
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  className="whitespace-nowrap snap-start"
-                  value={(15 * 12).toFixed(0).toString()}
-                >
-                  15 Year
-                </ToggleGroupItem>
-                <ToggleGroupItem
-                  className="whitespace-nowrap snap-start"
-                  value={(18 * 12).toFixed(0).toString()}
-                >
-                  18 Year
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </div>
+              ))}
+            </ToggleGroup>
           </div>
 
           <FormField
@@ -254,26 +226,21 @@ const SIPCalculatorPage = () => {
               <FormItem>
                 <FormLabel>Rate</FormLabel>
                 <FormControl>
-                  <Input
-                    className="py-6"
-                    placeholder="10"
-                    {...field}
-                    onChange={(e) => {
-                      // strip non-numeric characters
-                      const value = e.target.value.replace(/[^0-9.]/g, "");
-                      const number = Number(value);
-                      field.onChange(number);
-                    }}
-                    autoComplete="off"
-                    onKeyDown={(e) => {
-                      // increment/decrement if arrow up/down is pressed
-                      if (e.key === "ArrowUp") {
-                        field.onChange(field.value + 1);
-                      } else if (e.key === "ArrowDown") {
-                        field.onChange(field.value - 1);
-                      }
-                    }}
-                  />
+                  <NumberInput.Root defaultValue={field.value.toString()}>
+                    <NumberInput.Control>
+                      <NumberInput.Input
+                        {...field}
+                        placeholder="8.5"
+                        autoComplete="off"
+                      />
+                      <NumberInput.IncrementTrigger>
+                        <ChevronUpIcon />
+                      </NumberInput.IncrementTrigger>
+                      <NumberInput.DecrementTrigger>
+                        <ChevronDownIcon />
+                      </NumberInput.DecrementTrigger>
+                    </NumberInput.Control>
+                  </NumberInput.Root>
                 </FormControl>
                 <FormDescription>
                   What is the expected rate of return?
@@ -322,13 +289,13 @@ Wealth Gain: $158,657.27
                   </div>
                 </CardContent>
               </Card>
-              <Card className="grid-in-a">
+              <Card className="grid-in-a bg-rose-700/70 text-rose-200">
                 <CardHeader>
                   <CardTitle>Amount Invested</CardTitle>
                 </CardHeader>
                 <CardContent className="pb-4">
                   <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-muted-foreground">
+                    <span className="text-[0.70rem] uppercase text-rose-50">
                       Amount Invested
                     </span>
                     <span className="font-bold">
@@ -383,13 +350,13 @@ Wealth Gain: $158,657.27
                 </CardContent>
               </Card>
 
-              <Card className="grid-in-i2">
+              <Card className="grid-in-i2 bg-red-600/70 text-red-200">
                 <CardHeader>
                   <CardTitle>Investment</CardTitle>
                 </CardHeader>
                 <CardContent className="pb-4">
                   <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-muted-foreground">
+                    <span className="text-[0.70rem] uppercase text-red-50">
                       Initial Investment
                     </span>
                     <span className="font-bold">
@@ -405,13 +372,13 @@ Wealth Gain: $158,657.27
                 </CardContent>
               </Card>
 
-              <Card className="grid-in-w">
+              <Card className="grid-in-w bg-green-800 text-green-200">
                 <CardHeader>
                   <CardTitle>Wealth Gain</CardTitle>
                 </CardHeader>
                 <CardContent className="pb-4">
                   <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-muted-foreground">
+                    <span className="text-[0.70rem] uppercase text-muted-foreground-- text-green-50">
                       Gain
                     </span>
                     <span className="font-bold">

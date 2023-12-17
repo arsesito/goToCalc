@@ -8,8 +8,9 @@ import { SiteHeader } from "@/components/site-header";
 import { TailwindIndicator } from "../../tailwind-indicator";
 import { Provider } from "@/provider";
 import localFont from "next/font/local";
+import "@park-ui/tailwind-plugin/preset.css";
 
-const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+// const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const myFont = localFont({
   src: "../../public/fonts/CalSans-SemiBold.woff2",
 });
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <Provider>
             <div className="relative flex min-h-screen flex-col">
               <SiteHeader />
-              <div className="flex-1 min-h-screen">{children}</div>
+              <div className="flex-1 min-h-screen bg-background">{children}</div>
               <SiteFooter />
             </div>
             <TailwindIndicator />

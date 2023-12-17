@@ -1,0 +1,9 @@
+{
+  "cssFramework": "tailwind",
+  "jsFramework": "react",
+  "importAliases": {
+    "components": "@/components/ui/park",
+    "utils": "@/lib"
+  },
+  "useReactServerComponents": true
+}

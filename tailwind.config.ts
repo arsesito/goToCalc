@@ -1,4 +1,5 @@
 import defaultTheme from "tailwindcss/defaultTheme";
+import { parkwindPlugin } from "@park-ui/tailwind-plugin";
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -102,5 +103,6 @@ module.exports = {
   plugins: [
     require("tailwindcss-animate"),
     require("@savvywombat/tailwindcss-grid-areas"),
+    parkwindPlugin,
   ],
 };
