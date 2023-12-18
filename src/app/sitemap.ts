@@ -9,5 +9,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   })) as MetadataRoute.Sitemap;
 
-  return [...nav];
+  return [
+    {
+      changeFrequency: "weekly",
+      url: "https://gotocalc.com",
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    ...nav,
+    {
+      changeFrequency: "hourly",
+      url: "https://gotocalc.com/finance/sip-calculator",
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+    {
+      changeFrequency: "hourly",
+      url: "https://gotocalc.com/general/percentage-calculator",
+      lastModified: new Date(),
+      priority: 0.8,
+    },
+  ];
 }
