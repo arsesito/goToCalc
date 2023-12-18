@@ -6,11 +6,11 @@ export const navItems = {
     },
     {
       label: "Physics",
-      href: "/",
+      href: "/physics",
     },
     {
       label: "Optical",
-      href: "/",
+      href: "/optical",
     },
     {
       label: "General",
