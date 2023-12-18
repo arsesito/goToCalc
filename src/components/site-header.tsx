@@ -20,7 +20,7 @@ export const SiteHeader = () => {
             <MenuToggle />
             <Link
               href="/"
-              className="inline-flex h-6 w-36 text-white  fill-white relative flex-col"
+              className="inline-flex h-6 w-28 text-white  fill-white relative flex-col"
             >
               <Icons.GoToCalc className="shrink-0 text-white" />
               <span className="sr-only">GoToCalc Logo</span>

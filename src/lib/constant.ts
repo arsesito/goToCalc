@@ -14,7 +14,7 @@ export const navItems = {
     },
     {
       label: "General",
-      href: "/",
+      href: "/general",
     },
   ],
 };
