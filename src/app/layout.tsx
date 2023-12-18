@@ -30,13 +30,20 @@ export const metadata: Metadata = {
     google: "3axZtq7f648wH45EMITER33qUku4N_YDyhEZ5PVI_1g",
   },
   robots: "index, follow",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    title: "GoToCalc - Free Online Calculators",
+    images: [
+      {
+        url: "https://nextjs13-seo.vercel.app/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "GoToCalc",
+      },
+    ],
+  },
 };
-{
-  /* <meta
-  name="google-site-verification"
-  content="3axZtq7f648wH45EMITER33qUku4N_YDyhEZ5PVI_1g"
-/>; */
-}
 interface RootLayoutProps {
   children: React.ReactNode;
 }
