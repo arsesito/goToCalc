@@ -18,7 +18,7 @@ const myFont = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nextjs13-seo.vercel.app"),
+  metadataBase: new URL("https://gotocalc.com/"),
   title: {
     default: "GoToCalc - Free Online Calculators",
     template: `%s | GoToCalc`,
