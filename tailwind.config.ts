@@ -1,4 +1,5 @@
 import defaultTheme from "tailwindcss/defaultTheme";
+import typography from "@tailwindcss/typography";
 import { parkwindPlugin } from "@park-ui/tailwind-plugin";
 
 /** @type {import('tailwindcss').Config} */
@@ -28,7 +29,7 @@ module.exports = {
         layout_mobile: ["e e", "i i", "w i2", "d d", "a a"],
       },
       fontFamily: {
-        sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
+        sans: [...defaultTheme.fontFamily.sans],
       },
       fontSize: {
         "2xs": "0.825rem",
@@ -101,6 +102,7 @@ module.exports = {
     },
   },
   plugins: [
+    typography(),
     require("tailwindcss-animate"),
     require("@savvywombat/tailwindcss-grid-areas"),
     parkwindPlugin,

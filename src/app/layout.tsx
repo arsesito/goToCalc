@@ -3,7 +3,7 @@ import "cal-sans";
 import { Inter } from "next/font/google";
 import "@/styles/globals.css";
 import { cn } from "@/lib/utils";
-import { SiteFooter } from "@/components/site-footer";
+import SiteFooter from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TailwindIndicator } from "../../tailwind-indicator";
 import { Provider } from "@/provider";
@@ -65,17 +65,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <body
           className={cn(
             myFont.className,
-            "min-h-screen bg-background font-sans-- antialiased selection:bg-brand-teal-lightest selection:text-brand-charcoal"
+            "min-h-screen bg-background antialiased selection:bg-brand-teal-lightest selection:text-brand-charcoal"
           )}
         >
           <Provider>
-            <div className="relative flex min-h-screen flex-col">
-              <SiteHeader />
-              <div className="flex-1 min-h-screen bg-background">
-                {children}
-              </div>
-              <SiteFooter />
-            </div>
+            <SiteHeader />
+            <main>{children}</main>
+            <SiteFooter />
             <TailwindIndicator />
           </Provider>
           <noscript
