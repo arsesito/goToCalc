@@ -1,5 +1,7 @@
 "use client";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { Icons } from "./icons";
 
 export const SiteHeader = () => {
   return (
@@ -10,17 +12,19 @@ export const SiteHeader = () => {
             <div className="relative w-full flex flex-wrap items-center justify-between">
               <div className="w-full flex items-center justify-between md:w-auto md:static md:block md:justify-start">
                 <div className="flex items-center w-full">
-                  <a className="inline-grid w-auto h-4--" href="/">
-                    <span className="leading-none place-self-center text-xs--">
-                      GoToCalc
+                  <a
+                    className="inline-grid w-auto h-4--"
+                    href="/"
+                    id="site-text-logo"
+                    role="link"
+                  >
+                    <span className="leading-none place-self-center flex gap-0.5">
+                      <Icons.SiteSymbol
+                        className="h-5 w-5 text-rose-50"
+                        aria-label="Site logo symbol"
+                      />
+                      <span className="">GoToCalc</span>
                     </span>
-                    {/* <img
-                      className="h-full w-auto"
-                      width={474}
-                      height={44}
-                      src="https://konbert.com/images/konbert-logo-3735cf3d1822b78244e88f4f8df7ca53.svg?vsn=d"
-                      alt=""
-                    /> */}
                   </a>
                   <div id="header-detail" />
                 </div>

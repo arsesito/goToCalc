@@ -6,7 +6,7 @@ const SiteFooter = () => {
     <footer className="bg-rose-900 text-rose-100 fullscreen-hide" id="footer">
       <div className="max-w-screen-lg w-full px-4 mx-auto py-12 flex flex-col items-center">
         <div
-          className="flex flex-col md:flex-row gap-y-4 gap-x-6 pb-8"
+          className="flex flex-col md:flex-row gap-y-4 gap-x-6 pb-8 w-full justify-center items-center"
           id="footer-links"
         >
           <Link href="/blog" className="hover:text-white">

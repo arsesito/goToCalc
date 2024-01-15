@@ -29,7 +29,8 @@ module.exports = {
         layout_mobile: ["e e", "i i", "w i2", "d d", "a a"],
       },
       fontFamily: {
-        sans: [...defaultTheme.fontFamily.sans],
+        sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
+        cal: ["Cal\\ Sans", ...defaultTheme.fontFamily.sans],
       },
       fontSize: {
         "2xs": "0.825rem",
@@ -104,7 +105,7 @@ module.exports = {
   plugins: [
     typography(),
     require("tailwindcss-animate"),
-    require("@savvywombat/tailwindcss-grid-areas"),
-    parkwindPlugin,
+    // require("@savvywombat/tailwindcss-grid-areas"),
+    // parkwindPlugin,
   ],
 };

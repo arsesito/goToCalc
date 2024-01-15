@@ -18,7 +18,7 @@ const BMICalcPage = () => {
             <h1 className="text-3xl font-bold font-display tracking-tight text-primary-800 mb-2">
               Body Mass Index (BMI) Calculator
             </h1>
-            <h2 className="text-slate-500 text-md font-sans">
+            <h2 className="text-slate-600 text-md font-sans">
               Calculate your BMI using your weight and height. BMI is a widely
               used metric to assess body fat based on an individual&apos;s
               weight and height.
@@ -40,14 +40,13 @@ const BMICalcPage = () => {
                     className="pt-6 px-8 block absolute left-0 top-0 h-full w-full bg-transparent text-lg font-bold text-primary-500 p-0 appearance-none cursor-pointer"
                     id="import_settings__format"
                     name="import_settings[_format]"
+                    defaultValue={"csv"}
                   >
                     <option value="excel">Excel</option>
                     <option value="xlsx">XLSX</option>
                     <option value="xls">XLS</option>
                     <option value="ods">ODS</option>
-                    <option selected value="csv">
-                      CSV
-                    </option>
+                    <option value="csv">CSV</option>
                     <option value="tsv">TSV</option>
                     <option value="ndjson">NDJSON</option>
                     <option value="json">JSON</option>
@@ -76,10 +75,9 @@ const BMICalcPage = () => {
                       className="form-control text-sm"
                       id="import_settings_delimiter"
                       name="import_settings[delimiter]"
+                      defaultValue={","}
                     >
-                      <option value="," selected>
-                        Comma
-                      </option>
+                      <option value=",">Comma</option>
                       <option value="	">Tab</option>
                       <option value=";">Semicolon</option>
                       <option value="?">Pipe</option>
@@ -96,8 +94,8 @@ const BMICalcPage = () => {
                       className="form-control text-sm"
                       id="import_settings_encoding"
                       name="import_settings[encoding]"
+                      defaultValue={"UTF-8"}
                     >
-                      <option selected>Auto-detect</option>
                       <option value="UTF-8">UTF-8</option>
                       <option value="UTF-16LE">UTF-16 Little-Endian</option>
                       <option value="UTF-16BE">UTF-16 Big-Endian</option>

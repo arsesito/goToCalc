@@ -69,6 +69,16 @@
   pre {
     @apply text-wrap;
   }
+
+  /* assign the Cal Sans font-family */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Cal Sans";
+  }
 }
 
 .katex {
@@ -76,4 +86,9 @@
 }
 .katex .katex-mathml {
   @apply max-w-fit;
+}
+
+#site-text-logo {
+  font-family: "Cal Sans";
+  font-size: 1.15rem;
 }

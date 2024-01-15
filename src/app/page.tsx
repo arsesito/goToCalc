@@ -74,9 +74,9 @@ export default function Home() {
             className="tracking-wide"
           >Simplify calculations with easy-to-use tools!</a>
         </h3>
-        <div className="max-w-screen-lg mx-auto w-full bg-white rounded-lg flex flex-col divide-y divide-rose-300 my-8">
+        <div className="max-w-screen-lg mx-auto w-full bg-white rounded-lg flex flex-col divide-y divide-slate-300 my-8">
           {itemTypes.map((category) => (
-            <div key={category.category} className="p-8">
+            <div key={category.category} className="py-8 md:p-8">
               <h3 className="font-display text-2xl font-semibold pb-2 text-primary-900">
                 {category.category}
               </h3>
@@ -84,11 +84,11 @@ export default function Home() {
                 {category.calculators.map((item) => (
                   <Link
                     key={item.title}
-                    className="rounded-md p-4 border-rose-300 text-center w-full border flex h-full items-center text-md text-slate-700 group hover:bg-rose-50 transition-colors hover:text-primary-700"
+                    className="rounded-md p-4 border-slate-300 text-center w-full border flex h-full items-center text-md text-slate-700 group hover:bg-rose-50 transition-colors hover:text-primary-700"
                     href={item.link}
                     title={`${category.category} ${item.title.split(" ")[2]}`}
                   >
-                    <div className="font-medium text-center w-full">
+                    <div className="font-medium text-center w-full font-cal">
                       {item.title}
                     </div>
                   </Link>

@@ -1,18 +1,23 @@
-import type { Metadata } from "next";
-import "cal-sans";
-import { Inter } from "next/font/google";
 import "@/styles/globals.css";
+import "cal-sans";
+import "@park-ui/tailwind-plugin/preset.css";
+import { Lato } from "next/font/google";
 import { cn } from "@/lib/utils";
 import SiteFooter from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TailwindIndicator } from "../../tailwind-indicator";
 import { Provider } from "@/provider";
 import localFont from "next/font/local";
-import "@park-ui/tailwind-plugin/preset.css";
 import Script from "next/script";
+import type { Metadata } from "next";
+
 const GTM_ID = "GTM-NVQH2SPN";
 
-// const fontSans = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const fontLato = Lato({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["400"],
+});
 const myFont = localFont({
   src: "../../public/fonts/CalSans-SemiBold.woff2",
 });
@@ -64,8 +69,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <head />
         <body
           className={cn(
-            myFont.className,
-            "min-h-screen bg-background antialiased selection:bg-brand-teal-lightest selection:text-brand-charcoal"
+            fontLato.variable,
+            "min-h-screen bg-background antialiased selection:bg-brand-teal-lightest selection:text-brand-charcoal",
+            "font-sans"
           )}
         >
           <Provider>
