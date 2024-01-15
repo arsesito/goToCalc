@@ -1,249 +1,493 @@
 "use client";
-// BMIForm.tsx
+import React, { FC } from "react";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import * as z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { CgBoy, CgGirl } from "react-icons/cg";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { calculate } from "@/lib/bmi";
 
-import React, { useState } from "react";
+// for BMI calculation we need to know the gender, age(max120), height non-negative accept cm, inches or meter and weight non-negative kg or lbs
 
-type WeightUnit = "kg" | "lb";
-type HeightUnit = "cm" | "in" | "m";
-type Gender = "male" | "female";
-type HealthCategory = "Underweight" | "Normal weight" | "Overweight" | "Obese";
+const GENDER = ["male", "female"] as const;
+const HEIGHT_UNIT = ["cm", "in", "m"] as const;
+const WEIGHT_UNIT = ["kg", "lbs"] as const;
 
-interface BMIMetrics {
-  weight: string;
-  height: string;
-  age: string;
-  weightUnit: WeightUnit;
-  heightUnit: HeightUnit;
-  gender: Gender;
-  bmiResult: string | null;
-  healthCategory: HealthCategory | null;
-}
+const bmiSchema = z.object({
+  gender: z.enum(GENDER).default("male"),
+  age: z
+    .string({
+      required_error: "Age is required",
+    })
+    .min(0)
+    .max(120),
+  height: z
+    .string({
+      required_error: "Height is required",
+    })
+    .min(0),
+  weight: z
+    .string({
+      required_error: "Weight is required",
+    })
+    .min(0),
+  heightUnit: z.enum(HEIGHT_UNIT).default("cm"),
+  weightUnit: z.enum(WEIGHT_UNIT).default("kg"),
+});
 
-const BMIForm: React.FC = () => {
-  const [metrics, setMetrics] = useState<BMIMetrics>({
-    weight: "",
-    height: "",
-    age: "",
-    weightUnit: "kg",
-    heightUnit: "cm",
-    gender: "male",
-    bmiResult: null,
-    healthCategory: null,
-  });
+type BMIType = z.infer<typeof bmiSchema>;
 
-  const [weightForAgePercentile, setWeightForAgePercentile] = useState<string | null>(null);
-  const [heightForAgePercentile, setHeightForAgePercentile] = useState<string | null>(null);
-  const [healthyBMIRange, setHealthyBMIRange] = useState<string | null>(null);
-  const [healthyWeightForHeight, setHealthyWeightForHeight] = useState<string | null>(null);
-  const [ponderalIndex, setPonderalIndex] = useState<string | null>(null);
-
-  const calculateBMI = () => {
-    const weightInKg = convertToKg(metrics.weight, metrics.weightUnit);
-    const heightValue = convertToM(metrics.height, metrics.heightUnit);
-
-    if (!isNaN(weightInKg) && !isNaN(heightValue) && heightValue > 0) {
-      const bmi = calculateGenderBasedBMI(
-        weightInKg,
-        heightValue,
-        metrics.gender
-      );
-
-      const healthCategory = categorizeBMI(bmi);
-
-      setMetrics({
-        ...metrics,
-        bmiResult: bmi.toFixed(2),
-        healthCategory,
-      });
-
-      calculateMetrics(weightInKg, heightValue, parseInt(metrics.age), metrics.gender);
-    }
-  };
-
-  const calculateMetrics = (
-    weightInKg: number,
-    heightValue: number,
-    age: number,
-    gender: Gender
-  ) => {
-    // These are simplified calculations for demonstration purposes
-    // Real-world calculations would involve more complex models and data
-    const weightForAgePercentileData = calculatePercentile(age, weightInKg, gender);
-    const heightForAgePercentileData = calculatePercentile(age, heightValue, gender);
-    const healthyBMIRangeData = calculateHealthyBMIRange(heightValue);
-    const healthyWeightForHeightData = calculateHealthyWeightForHeight(heightValue);
-    const ponderalIndexData = calculatePonderalIndex(weightInKg, heightValue);
-
-    setWeightForAgePercentile(`${weightForAgePercentileData}%`);
-    setHeightForAgePercentile(`${heightForAgePercentileData}%`);
-    setHealthyBMIRange(healthyBMIRangeData);
-    setHealthyWeightForHeight(healthyWeightForHeightData);
-    setPonderalIndex(ponderalIndexData.toFixed(2));
-  };
-
-  const calculatePercentile = (age: number, value: number, gender: Gender): number => {
-    // Simplified percentile calculation for demonstration
-    // Replace with actual calculations based on medical standards
-    const basePercentile = gender === "male" ? 50 : 75;
-    const ageFactor = age / 10;
-    const valuePercentile = basePercentile + ageFactor;
-
-    return Math.min(100, valuePercentile);
-  };
-
-  const calculateHealthyBMIRange = (height: number): string => {
-    // Simplified calculation for demonstration
-    // Replace with actual calculations based on medical standards
-    const lowerLimit = 17.1;
-    const upperLimit = 24.2;
-
-    return `${lowerLimit.toFixed(1)} - ${upperLimit.toFixed(1)} kg/m2`;
-  };
-
-  const calculateHealthyWeightForHeight = (height: number): string => {
-    // Simplified calculation for demonstration
-    // Replace with actual calculations based on medical standards
-    const lowerLimit = height * 18.5;
-    const upperLimit = height * 25;
-
-    return `${lowerLimit.toFixed(1)} kg - ${upperLimit.toFixed(1)} kg`;
-  };
-
-  const calculatePonderalIndex = (weight: number, height: number): number => {
-    // Simplified calculation for demonstration
-    // Replace with actual calculations based on medical standards
-    return weight / Math.pow(height, 3);
-  };
-
-  const convertToKg = (weightValue: string, unit: WeightUnit): number => {
-    if (unit === "lb") {
-      // 1 pound is approximately 0.453592 kilograms
-      return parseFloat(weightValue) * 0.453592;
-    }
-    return parseFloat(weightValue);
-  };
-
-  const convertToM = (heightValue: string, unit: HeightUnit): number => {
-    if (unit === "cm") {
-      // 1 centimeter is 0.01 meters
-      return parseFloat(heightValue) * 0.01;
-    } else if (unit === "in") {
-      // 1 inch is approximately 0.0254 meters
-      return parseFloat(heightValue) * 0.0254;
-    }
-    return parseFloat(heightValue);
-  };
-
-  const calculateGenderBasedBMI = (
-    weight: number,
-    height: number,
-    gender: Gender
-  ): number => {
-    const genderFactor = gender === "male" ? 1 : -1;
-    return (weight / (height * height)) * genderFactor;
-  };
-
-  const categorizeBMI = (bmi: number): HealthCategory => {
-    if (bmi < 18.5) {
-      return "Underweight";
-    } else if (bmi >= 18.5 && bmi < 25) {
-      return "Normal weight";
-    } else if (bmi >= 25 && bmi < 30) {
-      return "Overweight";
-    } else {
-      return "Obese";
-    }
-  };
-
-  const handleInputChange = (
-    key: keyof BMIMetrics,
-    value: string | WeightUnit | HeightUnit | Gender
-  ) => {
-    setMetrics({
-      ...metrics,
-      [key]: value,
-    });
-  };
+const BMIForm = () => {
+  const [result, setResult] = React.useState<any>(null);
 
   return (
-    <div className="">
-      <h1>BMI Calculator</h1>
-
-      <form className="flex flex-col divide-y space-y-4 pt-10">
-        <label>
-          Weight:
-          <input
-            type="number"
-            value={metrics.weight}
-            onChange={(e) => handleInputChange("weight", e.target.value)}
-          />
-        </label>
-        <select
-          value={metrics.weightUnit}
-          onChange={(e) => handleInputChange("weightUnit", e.target.value as WeightUnit)}
-        >
-          <option value="kg">kg</option>
-          <option value="lb">lb</option>
-        </select>
-
-        <label>
-          Height:
-          <input
-            type="number"
-            value={metrics.height}
-            onChange={(e) => handleInputChange("height", e.target.value)}
-          />
-        </label>
-        <select
-          value={metrics.heightUnit}
-          onChange={(e) => handleInputChange("heightUnit", e.target.value as HeightUnit)}
-        >
-          <option value="cm">cm</option>
-          <option value="in">in</option>
-          <option value="m">m</option>
-        </select>
-
-        <label>
-          Age:
-          <input
-            type="number"
-            value={metrics.age}
-            onChange={(e) => handleInputChange("age", e.target.value)}
-          />
-        </label>
-
-        <label>
-          Gender:
-          <select
-            value={metrics.gender}
-            onChange={(e) => handleInputChange("gender", e.target.value as Gender)}
-          >
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
-        </label>
-
-        <button type="button" onClick={calculateBMI}>
-          Calculate BMI
-        </button>
-      </form>
-
-      {metrics.bmiResult !== null && metrics.healthCategory !== null && (
-        <div>
-          <h2>Your BMI Result:</h2>
-          <p>Your BMI is: {metrics.bmiResult}</p>
-          <p>Health Category: {metrics.healthCategory}</p>
-
-          <h3>Additional Metrics:</h3>
-          <p>Weight-for-age percentile: {weightForAgePercentile}</p>
-          <p>Height-for-age percentile: {heightForAgePercentile}</p>
-          <p>Healthy BMI range: {healthyBMIRange}</p>
-          <p>Healthy weight for height: {healthyWeightForHeight}</p>
-          <p>Ponderal Index: {ponderalIndex}</p>
+    <>
+      <div className="w-full bg-white overflow-hidden rounded-md shadow-sm items-center border-b-2-- border-slate-100">
+        <div className="flex flex-col lg:flex-row divide-x divide-slate-100 justify-center item-center">
+          <div className="lg:w-1/3">
+            <CardsPaymentMethod
+              result={(r: any) => {
+                setResult(r);
+              }}
+            />
+          </div>
+          <div className="lg:w-4/6 p-8">
+            {/* <p className="text-left pb-8 text-slate-500 text-xs">
+              Add your data to get started
+            </p> */}
+            <div className="min-h-[280px]">
+              {result && <BmiResultCard result={result} />}
+            </div>
+          </div>
         </div>
-      )}
-    </div>
+      </div>
+      {/* <div className="w-full bg-white rounded-b-md shadow-sm items-center relative">
+        <div className="flex flex-col lg:flex-row divide-x divide-slate-100 justify-center item-center">
+          <div className="lg:w-3/12 h-full">
+            <form
+              method="post"
+              phx-change="update_export_settings"
+              phx-submit="convert"
+            >
+              <div className="p-8 gap-y-4 flex flex-col">
+                <button className="btn btn-primary w-full mt-4">
+                  Convert{" "}
+                  <span className="icon ml-1 align-[-.2em]">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={18}
+                      height={18}
+                      fill="currentColor"
+                      className="bi bi-chevron-right"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div> */}
+    </>
   );
 };
 
 export default BMIForm;
+
+type BMIResult = {
+  result: any;
+};
+
+const CardsPaymentMethod: FC<BMIResult> = ({ result }) => {
+  const form = useForm<BMIType>({
+    resolver: zodResolver(bmiSchema),
+    defaultValues: {
+      age: "21",
+      gender: "male",
+      height: "168",
+      weight: "80",
+      heightUnit: "cm",
+      weightUnit: "kg",
+    },
+  });
+
+  const onSubmit = (data: BMIType) => {
+    const r = calculate({
+      age: Number(data.age),
+      gender: data.gender,
+      height: Number(data.height),
+      weight: Number(data.weight),
+      isMetricSystem: () =>
+        data.heightUnit === "cm" && data.weightUnit === "kg",
+    });
+    result(r);
+  };
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <Card className="rounded-none border-none shadow-none">
+          <CardHeader>
+            <CardTitle>Calculate BMI</CardTitle>
+            <CardDescription>Add your data to get started</CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-6">
+            <FormField
+              control={form.control}
+              name="gender"
+              render={({ field }) => (
+                <FormItem>
+                  <RadioGroup
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
+                    {...field}
+                    className="grid grid-cols-2 gap-4"
+                  >
+                    <div>
+                      <RadioGroupItem
+                        value="male"
+                        id="male"
+                        className="peer sr-only"
+                        aria-label="Gender male"
+                      />
+                      <Label
+                        htmlFor="male"
+                        className="flex gap-x-2 font-cal text-neutral-600 items-center cursor-pointer justify-center rounded-md border-2 border-muted bg-transparent px-3 py-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                      >
+                        <CgBoy className="h-5 w-5 text-neutral-600" />
+                        Male
+                      </Label>
+                    </div>
+
+                    <div>
+                      <RadioGroupItem
+                        value="female"
+                        id="female"
+                        className="peer sr-only"
+                        aria-label="Gender female"
+                      />
+                      <Label
+                        htmlFor="female"
+                        className="flex gap-x-2 font-cal text-neutral-600 items-center cursor-pointer justify-center rounded-md border-2 border-muted bg-transparent px-3 py-2 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary"
+                      >
+                        <CgGirl className="h-5 w-5 text-neutral-600" />
+                        Female
+                      </Label>
+                    </div>
+                  </RadioGroup>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="age"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Age</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="21"
+                      {...field}
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      type="text"
+                      onChange={(e) => {
+                        // remove non numeric characters
+                        e.target.value = e.target.value.replace(/\D/g, "");
+                        field.onChange(e);
+                      }}
+                      onPaste={(e) => {
+                        // remove non numeric characters
+                        e.clipboardData.setData(
+                          "text/plain",
+                          e.clipboardData
+                            .getData("text/plain")
+                            .replace(/\D/g, "")
+                        );
+                      }}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="height"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Height</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Input
+                        {...field}
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        type="text"
+                        onChange={(e) => {
+                          // remove non numeric characters
+                          e.target.value = e.target.value.replace(/\D/g, "");
+                          field.onChange(e);
+                        }}
+                        onPaste={(e) => {
+                          // remove non numeric characters
+                          e.clipboardData.setData(
+                            "text/plain",
+                            e.clipboardData
+                              .getData("text/plain")
+                              .replace(/\D/g, "")
+                          );
+                        }}
+                        placeholder="175"
+                        className="w-full pr-14 z-0"
+                      />
+                      <FormField
+                        control={form.control}
+                        name="heightUnit"
+                        render={({ field }) => (
+                          <FormItem className="absolute z-10 inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                            <FormControl>
+                              <div className="relative">
+                                <select
+                                  {...field}
+                                  className="cursor-pointer text-sm text-gray-500 relative focus-visible:ring-0 outline-none appearance-none"
+                                  title="Height unit"
+                                >
+                                  <option value="cm">cm</option>
+                                  <option value="in">in</option>
+                                  <option value="m">m</option>
+                                </select>
+                              </div>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="weight"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Weight</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Input
+                        {...field}
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        type="text"
+                        onChange={(e) => {
+                          // remove non numeric characters
+                          e.target.value = e.target.value.replace(/\D/g, "");
+                          field.onChange(e);
+                        }}
+                        onPaste={(e) => {
+                          // remove non numeric characters
+                          e.clipboardData.setData(
+                            "text/plain",
+                            e.clipboardData
+                              .getData("text/plain")
+                              .replace(/\D/g, "")
+                          );
+                        }}
+                        placeholder="68"
+                        className="w-full pr-14 z-0"
+                      />
+                      <FormField
+                        control={form.control}
+                        name="heightUnit"
+                        render={({ field }) => (
+                          <FormItem className="absolute z-10 inset-y-0 right-0 flex items-center pr-3 cursor-pointer">
+                            <FormControl>
+                              <div className="relative">
+                                <select
+                                  {...field}
+                                  className="cursor-pointer text-sm text-gray-500 relative focus-visible:ring-0 outline-none appearance-none"
+                                  title="Weight unit"
+                                >
+                                  <option value="kg">kg</option>
+                                  <option value="lbs">lbs</option>
+                                </select>
+                              </div>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </CardContent>
+          <CardFooter>
+            <Button className="w-full">Check BMI Report</Button>
+          </CardFooter>
+        </Card>
+      </form>
+    </Form>
+  );
+};
+
+const BMI_RANGE = [
+  { min: 0, max: 18.5, label: "Underweight" },
+  { min: 18.5, max: 24.9, label: "Normal" },
+  { min: 25, max: 29.9, label: "Overweight" },
+  { min: 30, max: 34.9, label: "Obese" },
+  { min: 35, max: 39.9, label: "Severely Obese" },
+  { min: 40, max: 100, label: "Morbidly Obese" },
+];
+
+const BmiResultCard = ({ result }: any) => {
+  const {
+    age,
+    gender,
+    weight,
+    height,
+    weightUnit,
+    bmi,
+    range,
+    bmiRange,
+    category,
+    pi,
+    diff,
+  } = result;
+
+  return (
+    <div className="">
+      <Bar percentage={bmi} />
+      <h2 className="text-2xl font-semibold mb-4">BMI Calculation Result</h2>
+      <div>
+        <p>Age: {age},</p>
+        <p>Gender: {gender}</p>
+        <p>
+          Weight: {weight} {weightUnit}, Height: {height} m
+        </p>
+        <p>BMI: {bmi}</p>
+        <p>Category: {category}</p>
+        <p>Ponderal Index: {pi} kg/m3</p>
+      </div>
+      <div className="mt-4">
+        <p>Weight Range: {range}</p>
+        <p>
+          Healthy BMI range:{" "}
+          <span dangerouslySetInnerHTML={{ __html: bmiRange }}></span>
+        </p>
+      </div>
+      <div className="mt-4">
+        <h3 className="text-xl font-semibold mb-2">Weight Difference</h3>
+        <p>
+          Gain: {diff.gain}, Lose: {diff.lose}
+        </p>
+        <p
+          dangerouslySetInnerHTML={{
+            __html: diff.gainLabel,
+          }}
+        ></p>
+        <p
+          dangerouslySetInnerHTML={{
+            __html: diff.loseLabel,
+          }}
+        ></p>
+      </div>
+    </div>
+  );
+};
+
+function Bar({ percentage = BMI_RANGE[0].max }) {
+  const bmiRange = BMI_RANGE.find(
+    (r) => r.min <= percentage && r.max >= percentage
+  );
+
+  let p;
+
+  if (bmiRange?.label === "Underweight") {
+    p = 15;
+  } else if (bmiRange?.label === "Normal") {
+    p = 35;
+  } else if (bmiRange?.label === "Overweight") {
+    p = 55;
+  } else if (bmiRange?.label === "Obese") {
+    p = 75;
+  } else if (bmiRange?.label === "Severely Obese") {
+    p = 95;
+  } else if (bmiRange?.label === "Morbidly Obese") {
+    p = 100;
+  }
+
+  console.log("bmiRange", bmiRange);
+
+  return (
+    <div className="w-full max-w-2xl mx-auto">
+      <h1 className="text-2xl font-bold mb-4">BMI Range Bar</h1>
+      <div className="relative h-4 rounded-full overflow-hidden bg-gray-200">
+        <div
+          // className="absolute h-full bg-gradient-to-r from-green-500 to-yellow-500"
+          className="absolute h-full bg-gradient-to-r from-orange-500 to-green-500"
+          style={{
+            width: "35%",
+          }}
+        />
+        <div
+          // className="absolute h-full bg-gradient-to-r from-yellow-500 to-orange-500"
+          className="absolute h-full bg-gradient-to-r from-green-500 to-orange-500"
+          style={{
+            left: "35%",
+            width: "55%",
+          }}
+        />
+        <div
+          className="absolute h-full bg-gradient-to-r from-orange-500 to-red-500"
+          style={{
+            left: "90%",
+            width: "30%",
+          }}
+        />
+        <div
+          className="absolute h-4 w-4 rounded-full bg-white border-2 border-gray-300"
+          style={{
+            left: `calc(${p}% - 16px)`,
+          }}
+        />
+      </div>
+      <div className="flex justify-between mt-2">
+        <span className="text-sm">Underweight</span>
+        <span className="text-sm">Normal weight</span>
+        <span className="text-sm">Overweight</span>
+        <span className="text-sm">Obesity</span>
+      </div>
+    </div>
+  );
+}
