@@ -71,14 +71,16 @@ const BMIForm = () => {
               }}
             />
           </div>
-          <div className="lg:w-4/6 p-8">
-            {/* <p className="text-left pb-8 text-slate-500 text-xs">
+          {result ? (
+            <div className="lg:w-4/6 p-8">
+              {/* <p className="text-left pb-8 text-slate-500 text-xs">
               Add your data to get started
             </p> */}
-            <div className="min-h-[280px]">
-              {result && <BmiResultCard result={result} />}
+              <div className="min-h-[280px]">
+                <BmiResultCard result={result} />
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </div>
       {/* <div className="w-full bg-white rounded-b-md shadow-sm items-center relative">

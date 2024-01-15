@@ -2,6 +2,13 @@ import { Metadata } from "next";
 import React from "react";
 import { BlockMath } from "react-katex";
 import BMIForm from "./form";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { faqData } from "../faq";
 
 export const metadata: Metadata = {
   title: "BMI Calculator - Calculate Your Body Mass Index",
@@ -26,7 +33,7 @@ const BMICalcPage = () => {
           </div>
         </div>
         <BMIForm />
-        <div className="bg-white rounded-lg p-8 mt-8 ">
+        {/* <div className="bg-white rounded-lg p-8 mt-8 ">
           <h3>
             You can also use the API to convert data,
             <a href="/docs" className="text-link">
@@ -37,7 +44,7 @@ const BMICalcPage = () => {
           <code className="code block bg-slate-50/80 rounded p-4 mt-4 border">
             <pre>curl -X POST https://konbert.com/api/v1/convert \{"\n"}</pre>
           </code>
-        </div>
+        </div> */}
         <div className="bg-white rounded-lg p-4 md:p-8 mt-8 prose max-w-none prose-p:font-sans ">
           <p>
             Body Mass Index (BMI) is a widely used metric to assess body fat
@@ -119,6 +126,20 @@ const BMICalcPage = () => {
             about your weight or health, consult with a healthcare professional
             for personalized advice.
           </p>
+        </div>
+        <div className="bg-white rounded-lg p-4 md:p-8 mt-8">
+          {faqData.map(({ acceptedAnswer, name }, index) => (
+            <Accordion type="single" collapsible key={index}>
+              <AccordionItem value="item-1">
+                <AccordionTrigger className="lg:text-xl">
+                  {name}
+                </AccordionTrigger>
+                <AccordionContent className="lg:text-base">
+                  {acceptedAnswer.text}
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          ))}
         </div>
       </div>
     </div>
