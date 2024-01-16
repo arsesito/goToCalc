@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import FitnessCalculators from "@/lib/fit";
 
 const healthCalculators = [
   {
@@ -66,13 +67,20 @@ const itemTypes = [
 // You can now use these arrays as needed in your application.
 
 export default function Home() {
+  const myCalorieNeeds = FitnessCalculators.MET({
+    activityType: "yoga",
+    durationInMinutes: 60
+  });
+
+  console.log(myCalorieNeeds);
+
   return (
     <>
       <div className="py-16 px-8 bg-white w-full">
         <h3 className="text-2xl lg:text-3xl max-w-2xl mx-auto text-balance font-bold font-display tracking-tight text-primary-800 mb-4 text-center hover:underline">
-          <a href="/"
-            className="tracking-wide"
-          >Simplify calculations with easy-to-use tools!</a>
+          <a href="/" className="tracking-wide">
+            Simplify calculations with easy-to-use tools!
+          </a>
         </h3>
         <div className="max-w-screen-lg mx-auto w-full bg-white rounded-lg flex flex-col divide-y divide-slate-300 my-8">
           {itemTypes.map((category) => (

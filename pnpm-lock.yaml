@@ -67,6 +67,9 @@ dependencies:
   clsx:
     specifier: ^2.0.0
     version: 2.0.0
+  fitness-calculator:
+    specifier: ^1.1.1
+    version: 1.1.1
   framer-motion:
     specifier: ^10.16.5
     version: 10.16.5(react-dom@18.2.0)(react@18.2.0)
@@ -3200,6 +3203,10 @@ packages:
       locate-path: 6.0.0
       path-exists: 4.0.0
     dev: true
+
+  /fitness-calculator@1.1.1:
+    resolution: {integrity: sha512-/4mVdjj1Wc9YVAf0D0P0K++xvv7lpq+fN4vje1lEnfj5+SX6W3xvkvwrCmezPTsNRW3Urlr2vxDbYBwrhngz+Q==}
+    dev: false
 
   /flat-cache@3.2.0:
     resolution: {integrity: sha512-CYcENa+FtcUKLmhhqyctpclsq7QF38pKjZHsGNiSQF5r4FtoKDWabFDl3hzaEQMvT1LHEysw5twgLvpYYb4vbw==}
