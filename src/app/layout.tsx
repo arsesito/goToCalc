@@ -35,6 +35,9 @@ export const metadata: Metadata = {
     google: "3axZtq7f648wH45EMITER33qUku4N_YDyhEZ5PVI_1g",
   },
   robots: "index, follow",
+  other: {
+    "google-adsense-account": "ca-pub-4534980673139209",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",

@@ -67,12 +67,12 @@ const itemTypes = [
 // You can now use these arrays as needed in your application.
 
 export default function Home() {
-  const myCalorieNeeds = FitnessCalculators.MET({
-    activityType: "yoga",
-    durationInMinutes: 60,
-  });
+  // const myCalorieNeeds = FitnessCalculators.MET({
+  //   activityType: "yoga",
+  //   durationInMinutes: 60,
+  // });
 
-  console.log(myCalorieNeeds);
+  // console.log(myCalorieNeeds);
 
   return (
     <>
