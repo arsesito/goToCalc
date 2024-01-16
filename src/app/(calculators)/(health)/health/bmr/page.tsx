@@ -11,9 +11,9 @@ import {
 import { faqData } from "./faq";
 
 export const metadata: Metadata = {
-  title: "BMR Calculator - Calculate Your Body Mass Index",
+  title: "Calculate Basal Metabolic Rate (BMR) Online Free",
   description:
-    "Learn how to calculate BMR (Body Mass Index) and understand why tracking it is essential for monitoring your health. Use our BMR calculator to assess your body fat based on weight and height.",
+    "Calculate your basal metabolic rate (BMR) using your weight and height. BMR is a widely used metric to assess body fat based on an individual's weight and height.",
 };
 
 const BMRCalcPage = () => {
@@ -23,108 +23,71 @@ const BMRCalcPage = () => {
         <div className="text-center max-w-md mx-auto pb-8">
           <div className="py-8">
             <h1 className="text-3xl font-bold font-display tracking-tight text-primary-800 mb-2">
-              Body Mass Index (BMR) Calculator
+              Online Basal Metabolic Rate (BMR) Checker
             </h1>
             <h2 className="text-slate-600 text-md font-sans">
-              Calculate your BMR using your weight and height. BMR is a widely
-              used metric to assess body fat based on an individual&apos;s
-              weight and height.
+              Calculate your basal metabolic rate (BMR) using your weight and
+              height. Keep track of your BMR to maintain a healthy lifestyle.
             </h2>
           </div>
         </div>
         <BMRForm />
-        {/* <div className="bg-white rounded-lg p-8 mt-8 ">
-          <h3>
-            You can also use the API to convert data,
-            <a href="/docs" className="text-link">
-              check out the documentation
-            </a>
-            to learn more.
-          </h3>
-          <code className="code block bg-slate-50/80 rounded p-4 mt-4 border">
-            <pre>curl -X POST https://konbert.com/api/v1/convert \{"\n"}</pre>
-          </code>
-        </div> */}
+
         <div className="bg-white rounded-lg p-4 md:p-8 mt-8 prose max-w-none prose-p:font-sans ">
           <p>
-            Body Mass Index (BMR) is a widely used metric to assess body fat
-            based on an individual&apos;s weight and height. It provides a quick
-            and simple way to categorize individuals into different weight
-            ranges and is commonly used as a screening tool for potential health
-            risks.
+            Welcome to our BMR Calculator page! In this article, we&apos;ll delve
+            into the concept of Basal Metabolic Rate (BMR) and how it plays a
+            crucial role in understanding your body&apos;s energy needs.
           </p>
 
-          <h2>How BMR is Calculated</h2>
-
-          <p>The BMR is calculated using the following formula:</p>
-
-          <BlockMath
-            math={`BMR = \\frac{\\text{Weight (kg)}}{(\\text{Height (m)})^2}`}
-          />
+          <h2>What is BMR?</h2>
 
           <p>
-            To use the formula, measure your weight in kilograms and your height
-            in meters. Square your height (multiply it by itself) and then
-            divide your weight by the squared height. The result is your BMR.
-          </p>
-
-          <h2>Why Track BMR?</h2>
-
-          <p>
-            <strong>1. Health Assessment:</strong> BMR is a useful tool for
-            assessing your overall health. It provides a general indication of
-            whether you are underweight, normal weight, overweight, or obese.
+            Basal Metabolic Rate (BMR) is the amount of energy expended while at
+            rest in a neutrally temperate environment, in the post-absorptive
+            state (meaning the digestive system is inactive, which requires
+            about 12 hours of fasting).
           </p>
 
           <p>
-            <strong>2. Health Risks:</strong> Individuals with a BMR outside the
-            normal range may be at an increased risk of certain health issues.
-            For example, obesity is associated with a higher risk of heart
-            disease, diabetes, and other chronic conditions.
+            The Harris-Benedict equations are commonly used to estimate BMR. For
+            men, the formula is:
+          </p>
+
+          <div className="formula">
+            <BlockMath math="BMR = 88.362 + (13.397 \times \text{{weight in kg}}) + (4.799 \times \text{{height in cm}}) - (5.677 \times \text{{age in years}})"></BlockMath>
+          </div>
+
+          <p>And for women, the formula is:</p>
+
+          <div className="formula">
+            <BlockMath math="BMR = 447.593 + (9.247 \times \text{{weight in kg}}) + (3.098 \times \text{{height in cm}}) - (4.330 \times \text{{age in years}})"></BlockMath>
+          </div>
+
+          <h2>Using the BMR Calculator</h2>
+
+          <p>
+            To make it easy for you, we&apos;ve created a BMR calculator that takes
+            your weight, height, age, and gender into account to estimate your
+            BMR. This can be a valuable metric when planning your diet and
+            fitness goals.
+          </p>
+
+          {/* Include your BMR calculator component here */}
+
+          <h2>Conclusion</h2>
+
+          <p>
+            Understanding your Basal Metabolic Rate is crucial for tailoring
+            your nutrition and exercise plans to achieve your fitness goals. By
+            incorporating your BMR into your daily calorie needs, you can make
+            more informed decisions about your diet and lifestyle.
           </p>
 
           <p>
-            <strong>3. Weight Management:</strong> Tracking BMR is crucial for
-            those aiming to manage or change their weight. Whether trying to
-            gain, lose, or maintain weight, monitoring BMR provides insights
-            into progress and helps set realistic goals.
-          </p>
-
-          <h2>BMR Categories</h2>
-
-          <p>
-            The World Health Organization (WHO) defines BMR categories as
-            follows:
-          </p>
-
-          <ul>
-            <li>Underweight: BMR less than 18.5</li>
-            <li>Normal weight: BMR 18.5 to 24.9</li>
-            <li>Overweight: BMR 25 to 29.9</li>
-            <li>
-              Obesity:
-              <ul>
-                <li>Class I (Moderate): BMR 30 to 34.9</li>
-                <li>Class II (Severe): BMR 35 to 39.9</li>
-                <li>
-                  Class III (Very severe or morbidly obese): BMR 40 or greater
-                </li>
-              </ul>
-            </li>
-          </ul>
-
-          <p>
-            It&apos;s important to note that while BMR is a valuable tool, it
-            does have limitations. It does not directly measure body fat
-            percentage and may not be accurate for certain populations, such as
-            athletes with high muscle mass.
-          </p>
-
-          <p>
-            In conclusion, understanding your BMR and tracking it regularly can
-            contribute to maintaining a healthy lifestyle. If you have concerns
-            about your weight or health, consult with a healthcare professional
-            for personalized advice.
+            We hope this article has provided you with valuable insights into
+            the concept of BMR. If you&apos;re ready to calculate your BMR and plan
+            your fitness journey, head over to our BMR calculator!
           </p>
         </div>
         <div className="bg-white rounded-lg p-4 md:p-8 mt-8">
