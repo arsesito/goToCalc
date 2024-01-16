@@ -66,6 +66,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
         })(window,document,'script','dataLayer','${GTM_ID}');
         `}
         </Script>
+        {/* AdSense */}
+        <Script
+          id="google-adsense-code"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4534980673139209"
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
         <head />
         <body
           className={cn(
