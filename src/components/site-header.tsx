@@ -52,19 +52,27 @@ export const SiteHeader = () => {
                   <li>
                     <a
                       className="px-1 py-3 md:py-2 md:px-4 flex items-center font-medium leading-snug hover:text-white"
-                      href="/docs"
+                      href="/health"
                     >
-                      API
+                      Health Calculators
                     </a>
                   </li>
                   <li>
+                    <a
+                      className="px-1 py-3 md:py-2 md:px-4 flex items-center font-medium leading-snug hover:text-white"
+                      href="/sitemap.xml"
+                    >
+                      Sitemap
+                    </a>
+                  </li>
+                  {/* <li>
                     <a
                       className="px-1 py-3 md:py-2 md:px-4 flex items-center font-medium leading-snug hover:text-white"
                       href="/pricing"
                     >
                       Pricing
                     </a>
-                  </li>
+                  </li> */}
                 </ul>
               </div>
             </div>

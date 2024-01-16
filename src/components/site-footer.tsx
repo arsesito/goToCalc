@@ -9,20 +9,23 @@ const SiteFooter = () => {
           className="flex flex-col md:flex-row gap-y-4 gap-x-6 pb-8 w-full justify-center items-center"
           id="footer-links"
         >
-          <Link href="/blog" className="hover:text-white">
-            Blog
+          <Link href="/" className="hover:text-white">
+            Home
           </Link>
-          <Link href="/help/faq" className="hover:text-white">
+          {/* <Link href="/help/faq" className="hover:text-white">
             FAQs
-          </Link>
-          <Link href="/docs" className="hover:text-white">
-            API documentation
+          </Link> */}
+          <Link href="/health" className="hover:text-white">
+            Health Calculators
           </Link>
           <Link href="/help/terms-and-conditions" className="hover:text-white">
             Terms and Conditions
           </Link>
           <Link href="/help/privacy-policy" className="hover:text-white">
             Privacy Policy
+          </Link>
+          <Link href="/sitemap.xml" className="hover:text-white">
+            Sitemap
           </Link>
         </div>
         <div id="copyright">
