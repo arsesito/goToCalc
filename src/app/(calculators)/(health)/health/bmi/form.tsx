@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { calculate } from "@/lib/bmi";
+import { cn } from "@/lib/utils";
 
 // for BMI calculation we need to know the gender, age(max120), height non-negative accept cm, inches or meter and weight non-negative kg or lbs
 
@@ -64,7 +65,7 @@ const BMIForm = () => {
     <>
       <div className="w-full bg-white overflow-hidden rounded-md shadow-sm items-center border-b-2-- border-slate-100">
         <div className="flex flex-col lg:flex-row divide-x divide-slate-100 justify-center item-center">
-          <div className="lg:w-1/3">
+          <div className={cn(result ? "lg:w-1/3" : "w-full")}>
             <CardsPaymentMethod
               result={(r: any) => {
                 setResult(r);
@@ -389,7 +390,7 @@ const BmiResultCard = ({ result }: any) => {
 
   return (
     <div className="">
-      <Bar percentage={bmi} />
+      <Bar  />
       <h2 className="text-2xl font-semibold mb-4">BMI Calculation Result</h2>
       <div>
         <p>Age: {age},</p>
@@ -428,68 +429,71 @@ const BmiResultCard = ({ result }: any) => {
   );
 };
 
-function Bar({ percentage = BMI_RANGE[0].max }) {
-  const bmiRange = BMI_RANGE.find(
-    (r) => r.min <= percentage && r.max >= percentage
-  );
+const BMI_RANGE2 = [
+  {
+    min: 0,
+    max: 18.5,
+    label: "Underweight",
+    color: "from-green-500 to-yellow-500",
+  },
+  {
+    min: 18.5,
+    max: 24.9,
+    label: "Normal",
+    color: "from-orange-500 to-green-500",
+  },
+  {
+    min: 25,
+    max: 29.9,
+    label: "Overweight",
+    color: "from-green-500 to-orange-500",
+  },
+  { min: 30, max: 34.9, label: "Obese", color: "from-orange-500 to-red-500" },
+  {
+    min: 35,
+    max: 39.9,
+    label: "Severely Obese",
+    color: "from-red-500 to-purple-500",
+  },
+  {
+    min: 40,
+    max: 100,
+    label: "Morbidly Obese",
+    color: "from-purple-500 to-pink-500",
+  },
+];
 
-  let p;
-
-  if (bmiRange?.label === "Underweight") {
-    p = 15;
-  } else if (bmiRange?.label === "Normal") {
-    p = 35;
-  } else if (bmiRange?.label === "Overweight") {
-    p = 55;
-  } else if (bmiRange?.label === "Obese") {
-    p = 75;
-  } else if (bmiRange?.label === "Severely Obese") {
-    p = 95;
-  } else if (bmiRange?.label === "Morbidly Obese") {
-    p = 100;
-  }
-
-  console.log("bmiRange", bmiRange);
+function Bar() {
+  const totalWidth = 100; // Total width of the progress bar
+  const progressBar = BMI_RANGE2.map(({ min, max, label, color }, index) => {
+    const percentage = ((max - min) / 100) * totalWidth;
+    const leftOffset = index === 0 ? 0 : BMI_RANGE[index - 1].max;
+    return (
+      <div
+        key={label}
+        className={`absolute h-full bg-gradient-to-r ${color}`}
+        style={{
+          left: `${leftOffset}%`,
+          width: `${percentage}%`,
+        }}
+      />
+    );
+  });
 
   return (
     <div className="w-full max-w-2xl mx-auto">
       <h1 className="text-2xl font-bold mb-4">BMI Range Bar</h1>
       <div className="relative h-4 rounded-full overflow-hidden bg-gray-200">
-        <div
-          // className="absolute h-full bg-gradient-to-r from-green-500 to-yellow-500"
-          className="absolute h-full bg-gradient-to-r from-orange-500 to-green-500"
-          style={{
-            width: "35%",
-          }}
-        />
-        <div
-          // className="absolute h-full bg-gradient-to-r from-yellow-500 to-orange-500"
-          className="absolute h-full bg-gradient-to-r from-green-500 to-orange-500"
-          style={{
-            left: "35%",
-            width: "55%",
-          }}
-        />
-        <div
-          className="absolute h-full bg-gradient-to-r from-orange-500 to-red-500"
-          style={{
-            left: "90%",
-            width: "30%",
-          }}
-        />
-        <div
-          className="absolute h-4 w-4 rounded-full bg-white border-2 border-gray-300"
-          style={{
-            left: `calc(${p}% - 16px)`,
-          }}
-        />
+        {progressBar}
       </div>
       <div className="flex justify-between mt-2">
-        <span className="text-sm">Underweight</span>
-        <span className="text-sm">Normal weight</span>
-        <span className="text-sm">Overweight</span>
-        <span className="text-sm">Obesity</span>
+        {BMI_RANGE.map(({ label }) => (
+          <span key={label} className="text-sm">
+            {label}
+          </span>
+        ))}
       </div>
     </div>
   );
 }
+

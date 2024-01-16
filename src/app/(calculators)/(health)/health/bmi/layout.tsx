@@ -1,5 +1,5 @@
 import React from "react";
-import { faqData } from "../faq";
+import { faqData } from "./faq";
 import Script from "next/script";
 
 const BMIRootLayout = ({ children }: { children: React.ReactNode }) => {

@@ -8,7 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { faqData } from "../faq";
+import { faqData } from "./faq";
 
 export const metadata: Metadata = {
   title: "BMI Calculator - Calculate Your Body Mass Index",
