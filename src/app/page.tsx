@@ -69,7 +69,7 @@ const itemTypes = [
 export default function Home() {
   const myCalorieNeeds = FitnessCalculators.MET({
     activityType: "yoga",
-    durationInMinutes: 60
+    durationInMinutes: 60,
   });
 
   console.log(myCalorieNeeds);
@@ -89,18 +89,35 @@ export default function Home() {
                 {category.category}
               </h3>
               <div className="pt-8 grid gap-x-4 gap-y-4 grid-rows-auto xs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center justify-center">
-                {category.calculators.map((item) => (
-                  <Link
-                    key={item.title}
-                    className="rounded-md p-4 border-slate-300 text-center w-full border flex h-full items-center text-md text-slate-700 group hover:bg-rose-50 transition-colors hover:text-primary-700"
-                    href={item.link}
-                    title={`${category.category} ${item.title.split(" ")[2]}`}
-                  >
-                    <div className="font-medium text-center w-full font-cal">
-                      {item.title}
-                    </div>
-                  </Link>
-                ))}
+                {category.calculators.map((item) => {
+                  if (item.title === "BMI Calculator") {
+                    return (
+                      <Link
+                        key={item.title}
+                        className="rounded-md p-4 border-slate-300 text-center w-full border flex h-full items-center text-md text-slate-700 group hover:bg-rose-50 transition-colors hover:text-primary-700"
+                        href={item.link}
+                        title={`${category.category}`}
+                      >
+                        <div className="font-medium text-center w-full font-cal">
+                          {item.title}
+                        </div>
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={item.title}
+                      className="rounded-md cursor-not-allowed-- p-4 border-slate-300 text-center w-full border flex h-full items-center text-md text-slate-700 group hover:bg-rose-50 transition-colors hover:text-primary-700"
+                      href={item.link}
+                      title={`${category.category}`}
+                    >
+                      <div className="font-medium text-center w-full font-cal">
+                        {item.title}
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           ))}
