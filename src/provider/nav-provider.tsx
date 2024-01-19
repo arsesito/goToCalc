@@ -43,7 +43,7 @@ const NavigationProvider = ({ children }: { children: React.ReactNode }) => {
               ))}
             </ul>
           </div>
-          <SheetFooter className="absolute bottom-0 inset-x-0 w-full">
+          {/* <SheetFooter className="absolute bottom-0 inset-x-0 w-full">
             <ul className="w-full px-4">
               <li className="inline-block w-full py-1.5">
                 <Link href="#" className="inline-flex space-x-2 items-center">
@@ -70,7 +70,7 @@ const NavigationProvider = ({ children }: { children: React.ReactNode }) => {
                 </Link>
               </li>
             </ul>
-          </SheetFooter>
+          </SheetFooter> */}
         </SheetContent>
       </Sheet>
       {children}

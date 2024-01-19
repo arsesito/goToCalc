@@ -1,7 +1,8 @@
-"use client";
+// "use client";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Icons } from "./icons";
+import MenuToggle from "./menu-toggle";
 
 export const SiteHeader = () => {
   return (
@@ -28,9 +29,12 @@ export const SiteHeader = () => {
                   </a>
                   <div id="header-detail" />
                 </div>
-                <button
+                <MenuToggle />
+                {/* <button
                   className="ml-auto text-white cursor-pointer text-2xl leading-none px-3 py-1 border border-solid border-transparent rounded bg-transparent block md:hidden outline-none focus:outline-none"
                   type="button"
+                  id="navbar-toggle"
+                  aria-label="Toggle navigation"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -42,7 +46,7 @@ export const SiteHeader = () => {
                     <path fill="none" d="M0 0h24v24H0z" />
                     <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z" />
                   </svg>
-                </button>
+                </button> */}
               </div>
               <div
                 id="navbar"

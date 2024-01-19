@@ -10,7 +10,7 @@ const MenuToggle = () => {
   return (
     <>
       <button
-        className="place-items-center xl:hidden grid"
+        className="place-items-center xl:hidden grid py-1"
         onClick={toggle}
         role="menu"
         title="Navigation"

@@ -1,21 +1,29 @@
 export const navItems = {
   left: [
     {
-      label: "Finance",
-      href: "/finance",
+      label: "Health Calculators",
+      href: "/health",
     },
     {
-      label: "Physics",
-      href: "/physics",
+      label: "Sitemap",
+      href: "/sitemap.xml",
     },
     {
-      label: "Optical",
-      href: "/optical",
+      label: "Terms and Conditions",
+      href: "/help/terms-and-conditions",
     },
     {
-      label: "General",
-      href: "/general",
+      label: "Privacy Policy",
+      href: "/help/privacy-policy",
     },
+    // {
+    //   label: "Optical",
+    //   href: "/optical",
+    // },
+    // {
+    //   label: "General",
+    //   href: "/general",
+    // },
   ],
 };
 
