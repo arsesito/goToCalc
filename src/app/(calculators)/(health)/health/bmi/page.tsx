@@ -45,7 +45,7 @@ const BMICalcPage = () => {
             <pre>curl -X POST https://konbert.com/api/v1/convert \{"\n"}</pre>
           </code>
         </div> */}
-        <div className="bg-white rounded-lg p-4 md:p-8 mt-8 prose max-w-none prose-p:font-sans ">
+        <article className="bg-white rounded-lg p-4 md:p-8 mt-8 prose max-w-none prose-p:font-sans ">
           <p>
             Body Mass Index (BMI) is a widely used metric to assess body fat
             based on an individual&apos;s weight and height. It provides a quick
@@ -126,7 +126,7 @@ const BMICalcPage = () => {
             about your weight or health, consult with a healthcare professional
             for personalized advice.
           </p>
-        </div>
+        </article>
         <div className="bg-white rounded-lg p-4 md:p-8 mt-8">
           {faqData.map(({ acceptedAnswer, name }, index) => (
             <Accordion type="single" collapsible key={index}>

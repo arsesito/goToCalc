@@ -33,7 +33,7 @@ const BMRCalcPage = () => {
         </div>
         <BMRForm />
 
-        <div className="bg-white rounded-lg p-4 md:p-8 mt-8 prose max-w-none prose-p:font-sans ">
+        <article className="bg-white rounded-lg p-4 md:p-8 mt-8 prose max-w-none prose-p:font-sans ">
           <p>
             Welcome to our BMR Calculator page! In this article, we&apos;ll
             delve into the concept of Basal Metabolic Rate (BMR) and how it
@@ -93,7 +93,7 @@ const BMRCalcPage = () => {
             the concept of BMR. If you&apos;re ready to calculate your BMR and
             plan your fitness journey, head over to our BMR calculator!
           </p>
-        </div>
+        </article>
         <div className="bg-white rounded-lg p-4 md:p-8 mt-8">
           {faqData.map(({ acceptedAnswer, name }, index) => (
             <Accordion type="single" collapsible key={index}>
