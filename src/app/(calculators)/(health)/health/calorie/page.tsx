@@ -62,9 +62,9 @@ const BMRCalcPage = () => {
 
           <p>
             Estimating daily caloric needs involves methods like the
-            Harris-Benedict and Mifflin-St Jeor equations, which calculate Basal
-            Metabolic Rate (BMR) based on age, gender, weight, and height.
-            Online tools like our{" "}
+            Harris-Benedict and Mifflin-St Jeor equations, which calculate{" "}
+            <Link href={"/health/bmr"}>Basal Metabolic Rate</Link> (BMR) based
+            on age, gender, weight, and height. Online tools like our{" "}
             <Link href={"/health/calorie"}>Calorie Checker</Link> simplify the
             process, providing personalized calorie recommendations.
           </p>
