@@ -35,9 +35,9 @@ const BMRCalcPage = () => {
 
         <div className="bg-white rounded-lg p-4 md:p-8 mt-8 prose max-w-none prose-p:font-sans ">
           <p>
-            Welcome to our BMR Calculator page! In this article, we&apos;ll delve
-            into the concept of Basal Metabolic Rate (BMR) and how it plays a
-            crucial role in understanding your body&apos;s energy needs.
+            Welcome to our BMR Calculator page! In this article, we&apos;ll
+            delve into the concept of Basal Metabolic Rate (BMR) and how it
+            plays a crucial role in understanding your body&apos;s energy needs.
           </p>
 
           <h2>What is BMR?</h2>
@@ -55,25 +55,29 @@ const BMRCalcPage = () => {
           </p>
 
           <div className="formula">
-            <BlockMath math="BMR = 88.362 + (13.397 \times \text{{weight in kg}}) + (4.799 \times \text{{height in cm}}) - (5.677 \times \text{{age in years}})"></BlockMath>
+            <p>
+              BMR = 88.362 + ( 13.397 × weight in kg ) + ( 4.799 × height in cm
+              ) − ( 5.677 × age in years )
+            </p>
           </div>
 
           <p>And for women, the formula is:</p>
 
           <div className="formula">
-            <BlockMath math="BMR = 447.593 + (9.247 \times \text{{weight in kg}}) + (3.098 \times \text{{height in cm}}) - (4.330 \times \text{{age in years}})"></BlockMath>
+            <p>
+              BMR = 447.593 + ( 9.247 × weight in kg ) + ( 3.098 × height in cm
+              ) − ( 4.330 × age in years )
+            </p>
           </div>
 
           <h2>Using the BMR Calculator</h2>
 
           <p>
-            To make it easy for you, we&apos;ve created a BMR calculator that takes
-            your weight, height, age, and gender into account to estimate your
-            BMR. This can be a valuable metric when planning your diet and
+            To make it easy for you, we&apos;ve created a BMR calculator that
+            takes your weight, height, age, and gender into account to estimate
+            your BMR. This can be a valuable metric when planning your diet and
             fitness goals.
           </p>
-
-          {/* Include your BMR calculator component here */}
 
           <h2>Conclusion</h2>
 
@@ -86,8 +90,8 @@ const BMRCalcPage = () => {
 
           <p>
             We hope this article has provided you with valuable insights into
-            the concept of BMR. If you&apos;re ready to calculate your BMR and plan
-            your fitness journey, head over to our BMR calculator!
+            the concept of BMR. If you&apos;re ready to calculate your BMR and
+            plan your fitness journey, head over to our BMR calculator!
           </p>
         </div>
         <div className="bg-white rounded-lg p-4 md:p-8 mt-8">
