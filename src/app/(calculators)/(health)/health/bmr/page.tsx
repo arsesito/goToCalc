@@ -11,7 +11,7 @@ import {
 import { faqData } from "./faq";
 
 export const metadata: Metadata = {
-  title: "Calculate Basal Metabolic Rate (BMR) Online Free",
+  title: "BMR Calculator - Calculate Basal Metabolic Rate (BMR) | Check Free",
   description:
     "Calculate your basal metabolic rate (BMR) using your weight and height. BMR is a widely used metric to assess body fat based on an individual's weight and height.",
 };
