@@ -51,13 +51,13 @@ const ACTIVITY = [
   "extreme",
 ] as const;
 
-// for BMR calculation we need to know the gender, age(max120), height non-negative accept cm, inches or meter and weight non-negative kg or lbs
+// for Calorie calculation we need to know the gender, age(max120), height non-negative accept cm, inches or meter and weight non-negative kg or lbs
 
 const GENDER = ["male", "female"] as const;
 const HEIGHT_UNIT = ["cm", "in", "m"] as const;
 const WEIGHT_UNIT = ["kg", "lbs"] as const;
 
-const bmrSchema = z.object({
+const CalorieSchema = z.object({
   gender: z.enum(GENDER).default("male"),
   age: z
     .string({
@@ -80,7 +80,7 @@ const bmrSchema = z.object({
   activityLevel: z.enum(ACTIVITY).default("sedentary"),
 });
 
-type BMRType = z.infer<typeof bmrSchema>;
+type CalorieType = z.infer<typeof CalorieSchema>;
 
 const CalorieForm = () => {
   const [result, setResult] = React.useState<any>(null);
@@ -102,7 +102,7 @@ const CalorieForm = () => {
               Add your data to get started
             </p> */}
               <div className="min-h-[280px]">
-                <BMRResultCard result={result} />
+                <CalorieResultCard result={result} />
               </div>
             </div>
           ) : null}
@@ -114,13 +114,13 @@ const CalorieForm = () => {
 
 export default CalorieForm;
 
-type BMRResult = {
+type CalorieResult = {
   result: any;
 };
 
-const CardsPaymentMethod: FC<BMRResult> = ({ result }) => {
-  const form = useForm<BMRType>({
-    resolver: zodResolver(bmrSchema),
+const CardsPaymentMethod: FC<CalorieResult> = ({ result }) => {
+  const form = useForm<CalorieType>({
+    resolver: zodResolver(CalorieSchema),
     defaultValues: {
       age: "21",
       gender: "male",
@@ -131,7 +131,7 @@ const CardsPaymentMethod: FC<BMRResult> = ({ result }) => {
     },
   });
 
-  const onSubmit = (data: BMRType) => {
+  const onSubmit = (data: CalorieType) => {
     const calorieNeeds = FitnessCalculators.calorieNeeds(
       data.gender,
       Number(data.age),
@@ -147,7 +147,7 @@ const CardsPaymentMethod: FC<BMRResult> = ({ result }) => {
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <Card className="rounded-none border-none shadow-none">
           <CardHeader>
-            <CardTitle>Calculate BMR</CardTitle>
+            <CardTitle>Calculate Calorie</CardTitle>
             <CardDescription>Add your data to get started</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-6">
@@ -383,7 +383,7 @@ const CardsPaymentMethod: FC<BMRResult> = ({ result }) => {
             />
           </CardContent>
           <CardFooter>
-            <Button className="w-full">Check BMR Report</Button>
+            <Button className="w-full">Check Calorie Report</Button>
           </CardFooter>
         </Card>
       </form>
@@ -391,23 +391,25 @@ const CardsPaymentMethod: FC<BMRResult> = ({ result }) => {
   );
 };
 
-const BMRResultCard = ({ result }: any) => {
+const CalorieResultCard = ({ result }: any) => {
   return (
     <div className="">
-      <h2 className="text-2xl font-semibold mb-4">Calorie Calculation Result</h2>
+      <h2 className="text-2xl font-semibold mb-4">
+        Calorie Calculation Result
+      </h2>
       <div>
-        {/* <p className="text-2xl font-semibold mb-4">BMR: </p> */}
+        {/* <p className="text-2xl font-semibold mb-4">Calorie: </p> */}
         {/* <p className="text-7xl font-cal text-black">
           <pre>{JSON.stringify(result, null, 2)}</pre>
         </p> */}
         <div className="grid grid-cols-2 gap-4">
-        {Object.entries(result).map(([label, value]) => (
-          <div key={label} className="p-4 bg-white rounded-lg shadow-md">
-            <h2 className="text-xl font-semibold mb-2">{label}</h2>
-            <p className="text-gray-700">{value as any} calories</p>
-          </div>
-        ))}
-      </div>
+          {Object.entries(result).map(([label, value]) => (
+            <div key={label} className="p-4 bg-white rounded-lg shadow-md">
+              <h2 className="text-xl font-semibold mb-2">{label}</h2>
+              <p className="text-gray-700">{value as any} calories</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
