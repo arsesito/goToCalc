@@ -64,6 +64,14 @@ export const SiteHeader = () => {
                   <li>
                     <a
                       className="px-1 py-3 md:py-2 md:px-4 flex items-center font-medium leading-snug hover:text-white"
+                      href="/age-calculator"
+                    >
+                      Check your age
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="px-1 py-3 md:py-2 md:px-4 flex items-center font-medium leading-snug hover:text-white"
                       href="/sitemap.xml"
                     >
                       Sitemap
