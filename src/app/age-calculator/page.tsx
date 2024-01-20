@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { dobCalculator } from "@/lib/utils";
+import { DobCalculatorResult, dobCalculator } from "@/lib/utils";
 
 // get list of timezones by native javascript
 const timezones = Intl.supportedValuesOf("timeZone");
@@ -30,8 +30,17 @@ const timezonesByCountry: { [key: string]: string[] } = timezones.reduce(
 );
 const AgeCalculator = () => {
   const [timezone, setTimezone] = useState<string>("");
-  const [dob, setDob] = useState<Date>();
-  const [birthTime, setBirthTime] = useState<Date | null>(null);
+  const [dob, setDob] = useState<Date>(new Date("2000-01-01T01:30:00.000Z"));
+  const [birthTime, setBirthTime] = useState<Date>(
+    new Date("2000-01-01T01:30:00.000Z")
+  );
+
+  const [result, setResult] = useState<DobCalculatorResult>({
+    age: "24 years 0 months 19 days 8 hours 42 minutes",
+    bornDate: "Saturday, 1 January 2000 at 7:00 am",
+    nextBirthday: "346 days, 8 hours and 22 minutes",
+    totalDays: 8785,
+  });
 
   useEffect(() => {
     if (timezones) {
@@ -44,7 +53,7 @@ const AgeCalculator = () => {
     <div className="relative min-h-dvh">
       <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
         <div className="px-4 py-6 sm:px-0 space-y-24">
-          <div className="border-4 border-dashed border-gray-200 rounded-lg h-96">
+          <div className="border-4 border-dashed border-gray-200 rounded-lg">
             <div className="flex flex-col md:flex-row">
               <div className="md:w-1/2 p-8">
                 <h3 className="text-lg font-semibold">Age Calculator</h3>
@@ -62,6 +71,8 @@ const AgeCalculator = () => {
                         className="w-full"
                         id="birthday"
                         type="date"
+                        defaultValue={dob?.toISOString().split("T")[0]}
+                        value={dob?.toISOString().split("T")[0]}
                         onChange={(e) => {
                           setDob(e.target.valueAsDate as Date);
                         }}
@@ -79,8 +90,10 @@ const AgeCalculator = () => {
                           className="flex-1 w-full"
                           id="birth-time"
                           type="time"
+                          defaultValue={birthTime?.toLocaleTimeString()}
+                          value={birthTime?.toLocaleTimeString()}
                           onChange={(e) => {
-                            setBirthTime(e.target.valueAsDate);
+                            setBirthTime(e.target.valueAsDate as Date);
                           }}
                         />
                       </div>
@@ -118,13 +131,13 @@ const AgeCalculator = () => {
                     <Button
                       className="w-full"
                       onClick={() => {
-                        console.log(
-                          dobCalculator(
-                            dob as Date,
-                            birthTime as Date,
-                            timezone
-                          )
+                        const calc = dobCalculator(
+                          dob as Date,
+                          birthTime as Date,
+                          timezone
                         );
+                        console.log(calc);
+                        setResult(calc);
                       }}
                     >
                       Calculate
@@ -135,26 +148,25 @@ const AgeCalculator = () => {
               <div className="md:w-1/2 bg-[#f7fafc]-- p-8 flex flex-col space-y-4">
                 <div className="space-y-1">
                   <h3 className="text-lg font-semibold">Your age is</h3>
-                  <p className="text-sm text-gray-600">
-                    22 years 11 months 3 days 18 hours and 10 minutes
-                  </p>
+                  <p className="text-sm text-gray-600">{result?.age}</p>
                 </div>
                 <div className="space-y-1">
                   <h3 className="text-lg font-semibold">You were born in</h3>
-                  <p className="text-sm text-gray-600">
-                    1:30am on Saturday 1st January 2000
-                  </p>
+                  <p className="text-sm text-gray-600">{result?.bornDate}</p>
                 </div>
 
                 <div className="space-y-1">
                   <h3 className="text-lg font-semibold">Next Birthday in</h3>
                   <p className="text-sm text-gray-600">
-                    27 days 5 hours and 49 minutes
+                    {result?.nextBirthday}
                   </p>
                 </div>
                 <div className="space-y-1">
                   <h3 className="text-lg font-semibold">Your age in total</h3>
-                  <p className="text-sm text-gray-600">8,374 days</p>
+                  <p className="text-sm text-gray-600">
+                    {result?.totalDays}{" "}
+                    days
+                  </p>
                 </div>
               </div>
             </div>

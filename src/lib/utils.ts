@@ -9,9 +9,11 @@ interface AgeCalculation {
   years: number;
   months: number;
   days: number;
+  hours: number;
+  minutes: number;
 }
 
-interface DobCalculatorResult {
+export interface DobCalculatorResult {
   age: string;
   bornDate: string;
   nextBirthday: string;
@@ -25,8 +27,7 @@ export const dobCalculator = (
   time: Date,
   timeZone: string = currentTimezone
 ): DobCalculatorResult => {
-
-  console.log({dob, time, timeZone});
+  console.log({ dob, time, timeZone });
 
   // Convert time to UTC offset
   const utcOffset =
@@ -61,7 +62,6 @@ export const dobCalculator = (
   };
 };
 
-// Calculate age difference
 function calculateAgeDiff(dob: Date, now: Date): AgeCalculation {
   let yearDiff = now.getFullYear() - dob.getFullYear();
 
@@ -73,10 +73,15 @@ function calculateAgeDiff(dob: Date, now: Date): AgeCalculation {
     monthDiff += 12;
   }
 
+  const hourDiff = now.getHours() - dob.getHours();
+  const minDiff = now.getMinutes() - dob.getMinutes();
+
   return {
     years: yearDiff,
     months: monthDiff,
     days: dayDiff,
+    hours: hourDiff,
+    minutes: minDiff,
   };
 }
 
@@ -105,7 +110,7 @@ function getTotalDays(dob: Date, now: Date): number {
 
 // Format age
 function formatAge(age: AgeCalculation): string {
-  return `${age.years} years ${age.months} months ${age.days} days`;
+  return `${age.years} years ${age.months} months ${age.days} days ${age.hours} hours ${age.minutes} minutes`;
 }
 
 // Format date
