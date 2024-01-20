@@ -1,9 +1,5 @@
 import { notFound } from "next/navigation";
-import React from "react";
 
-const page = () => {
-  notFound();
-  return <div>page</div>;
-};
+const FromUnitPage = () => notFound();
 
-export default page;
+export default FromUnitPage;

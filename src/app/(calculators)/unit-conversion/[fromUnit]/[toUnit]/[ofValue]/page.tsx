@@ -20,11 +20,23 @@ const UnitCalculator = async ({
   params: {
     fromUnit: Unit;
     toUnit: Unit;
+    ofValue: string;
   };
 }) => {
+  const toUnit = await Promise.resolve(params.toUnit);
+  const fromUnit = await Promise.resolve(params.fromUnit);
+  const ofValue = await Promise.resolve(params.ofValue);
+
   console.log(params);
-  const unit = await Promise.resolve(params.toUnit);
-  if (!Object.keys(conversionFactors).includes(unit)) notFound();
+
+  if (
+    !Object.keys(conversionFactors).includes(toUnit) ||
+    !Object.keys(conversionFactors).includes(fromUnit) ||
+    isNaN(Number(ofValue))
+  )
+    notFound();
+  
+  console.log(toUnit, fromUnit, ofValue);
 
   return (
     <div className="relative min-h-dvh">
@@ -150,8 +162,14 @@ const Article = () => {
 };
 
 export async function generateStaticParams() {
-  const units = await Promise.resolve(Object.keys(conversionFactors));
-  return units.map((key) => ({
-    toUnit: key as Unit,
+  const rangeOfNumbers = [
+    Number.MIN_SAFE_INTEGER,
+    Number.MAX_SAFE_INTEGER,
+    Number.MIN_VALUE,
+    Number.MAX_VALUE,
+  ];
+
+  return rangeOfNumbers.map((key) => ({
+    ofValue: String(key),
   }));
 }
