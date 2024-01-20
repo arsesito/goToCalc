@@ -70,12 +70,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
         `}
         </Script>
         {/* AdSense */}
-        <Script
-          id="google-adsense-code"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4534980673139209"
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
+        {process.env.NODE_ENV === "production" ? (
+          <Script
+            id="google-adsense-code"
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4534980673139209"
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+          />
+        ) : null}
         <head />
         <body
           className={cn(

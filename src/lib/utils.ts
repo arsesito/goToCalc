@@ -1,6 +1,136 @@
-import { type ClassValue, clsx } from "clsx"
-import { twMerge } from "tailwind-merge"
- 
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
+}
+
+interface AgeCalculation {
+  years: number;
+  months: number;
+  days: number;
+}
+
+interface DobCalculatorResult {
+  age: string;
+  bornDate: string;
+  nextBirthday: string;
+  totalDays: number;
+}
+
+const currentTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+export const dobCalculator = (
+  dob: Date,
+  time: Date,
+  timeZone: string = currentTimezone
+): DobCalculatorResult => {
+
+  console.log({dob, time, timeZone});
+
+  // Convert time to UTC offset
+  const utcOffset =
+    new Date(time.toLocaleString("en-US", { timeZone })).getTime() -
+    time.getTime();
+
+  // Adjust DOB for timezone
+  const dobDate = new Date(dob.getTime() + utcOffset);
+
+  // Get current date adjusted for timezone
+  const now = new Date(Date.now() + utcOffset);
+
+  // Calculate age difference
+  const ageDiff = calculateAgeDiff(dobDate, now);
+
+  // Calculate next birthday
+  const nextBirthday = getNextBirthday(dobDate, now);
+
+  // Calculate total days
+  const totalDays = getTotalDays(dobDate, now);
+
+  // Format outputs
+  const ageString = formatAge(ageDiff);
+  const bornDate = formatDate(dobDate);
+  const birthdayString = formatBirthdayCountdown(now, nextBirthday);
+
+  return {
+    age: ageString,
+    bornDate,
+    nextBirthday: birthdayString,
+    totalDays,
+  };
+};
+
+// Calculate age difference
+function calculateAgeDiff(dob: Date, now: Date): AgeCalculation {
+  let yearDiff = now.getFullYear() - dob.getFullYear();
+
+  let monthDiff = now.getMonth() - dob.getMonth();
+  let dayDiff = now.getDate() - dob.getDate();
+
+  if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+    yearDiff--;
+    monthDiff += 12;
+  }
+
+  return {
+    years: yearDiff,
+    months: monthDiff,
+    days: dayDiff,
+  };
+}
+
+// Get next birthday
+function getNextBirthday(dob: Date, now: Date): Date {
+  const nextBirthday = new Date(
+    now.getFullYear(),
+    dob.getMonth(),
+    dob.getDate()
+  );
+
+  if (nextBirthday < now) {
+    nextBirthday.setFullYear(nextBirthday.getFullYear() + 1);
+  }
+
+  return nextBirthday;
+}
+
+// Get total days
+function getTotalDays(dob: Date, now: Date): number {
+  const dobTimestamp = dob.getTime();
+  const nowTimestamp = now.getTime();
+
+  return Math.floor((nowTimestamp - dobTimestamp) / 1000 / 60 / 60 / 24);
+}
+
+// Format age
+function formatAge(age: AgeCalculation): string {
+  return `${age.years} years ${age.months} months ${age.days} days`;
+}
+
+// Format date
+function formatDate(date: Date): string {
+  return date.toLocaleString("default", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    hour12: true,
+  });
+}
+
+// Format birthday countdown
+function formatBirthdayCountdown(now: Date, birthday: Date): string {
+  const nowTs = now.getTime();
+  const birthdayTs = birthday.getTime();
+
+  const timeLeft = birthdayTs - nowTs;
+
+  const days = Math.floor(timeLeft / 1000 / 60 / 60 / 24);
+  const hours = Math.floor(timeLeft / 1000 / 60 / 60) % 24;
+  const minutes = Math.floor(timeLeft / 1000 / 60) % 60;
+
+  return `${days} days, ${hours} hours and ${minutes} minutes`;
 }
