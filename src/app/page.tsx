@@ -2,6 +2,7 @@
 // import { Input } from "@/components/ui/input";
 // import { Search } from "lucide-react";
 // import Image from "next/image";
+import AdSense from "@/components/adsense-slot";
 import Link from "next/link";
 // import FitnessCalculators from "@/lib/fit";
 
@@ -83,6 +84,11 @@ export default function Home() {
             Simplify calculations with easy-to-use tools!
           </a>
         </h3>
+        <div className="w-full">
+          <div className="mx-auto">
+            <AdSense adSlot="9304809603" />
+          </div>
+        </div>
         <div className="max-w-screen-lg mx-auto w-full bg-white rounded-lg flex flex-col divide-y divide-slate-300 my-8">
           {itemTypes.map((category) => (
             <div key={category.category} className="py-8 md:p-8">
@@ -91,7 +97,6 @@ export default function Home() {
               </h3>
               <div className="pt-8 grid gap-x-4 gap-y-4 grid-rows-auto xs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center justify-center">
                 {category.calculators.map((item) => {
-
                   if (item.title === "APPLY HERE GOOGLE FORM") {
                     return (
                       <Link
