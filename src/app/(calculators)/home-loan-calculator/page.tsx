@@ -187,7 +187,7 @@ const Article = () => {
   const onApply = async () => {
     setIsLoading(true);
     // 20 seconds delay to simulate the form submission
-    await new Promise((resolve) => setTimeout(resolve, 20000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
     setIsLoading(false);
     window.open(
       "https://docs.google.com/forms/d/e/1FAIpQLSdJnWzc7g0x1MSI5YqvPPZmRrLnNUlEKsNidppYCWKFQ3DFsw/viewform"
