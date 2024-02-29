@@ -44,3 +44,28 @@ export function unitTo(value: number, fromUnit: Unit, toUnit: Unit) {
   }
   return (value * conversionFactors[fromUnit]) / conversionFactors[toUnit];
 }
+
+
+export function getUnitConversionUsage(
+  value: number,
+  fromUnit: Unit,
+  toUnit: Unit
+): string {
+  if (!(fromUnit in conversionFactors) || !(toUnit in conversionFactors)) {
+    return "Invalid units";
+  }
+
+  const conversionFactor =
+    conversionFactors[fromUnit] / conversionFactors[toUnit];
+
+  // Generate a dynamic formula based on the units
+  const formula = `To convert ${value} ${fromUnit} to ${toUnit}, multiply the number by ${conversionFactor}. For example, ${value} ${fromUnit} would be approximately ${
+    value * conversionFactor
+  } ${toUnit}.`;
+
+  return formula;
+}
+
+// Example usage
+// const conversionUsage = getUnitConversionUsage(10, "days", "years");
+// console.log(conversionUsage);

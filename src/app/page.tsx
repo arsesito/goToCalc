@@ -9,6 +9,7 @@ const healthCalculators = [
   {
     category: "Health Calculators",
     calculators: [
+      { title: "APPLY HERE GOOGLE FORM", link: "/home-loan-calculator" },
       { title: "BMI Calculator", link: "/health/bmi" },
       { title: "BMR Calculator", link: "/health/bmr" },
       { title: "Calorie Calculator", link: "/health/calorie" },
@@ -90,6 +91,22 @@ export default function Home() {
               </h3>
               <div className="pt-8 grid gap-x-4 gap-y-4 grid-rows-auto xs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-center justify-center">
                 {category.calculators.map((item) => {
+
+                  if (item.title === "APPLY HERE GOOGLE FORM") {
+                    return (
+                      <Link
+                        key={item.title}
+                        className="bg-rose-100 text-red-600 rounded-md p-4 border-slate-300 text-center w-full border flex h-full items-center text-md text-slate-700-- group hover:bg-rose-50 transition-colors hover:text-primary-700"
+                        href={item.link}
+                        title={`${category.category}`}
+                      >
+                        <div className="font-medium text-center w-full font-cal">
+                          {item.title}
+                        </div>
+                      </Link>
+                    );
+                  }
+
                   if (item.title === "BMI Calculator") {
                     return (
                       <Link
