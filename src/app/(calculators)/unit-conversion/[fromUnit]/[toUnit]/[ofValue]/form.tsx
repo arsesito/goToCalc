@@ -55,7 +55,10 @@ const UnitForm: FC<UnitFormProps> = ({
     }
   }, [fromUnit, ofValue, params, router, selectFromUnit, selectToUnit, toUnit]);
 
-  const u = getUnitConversionUsage(ofValue, selectFromUnit, selectToUnit);
+
+  const u = getUnitConversionUsage(ofValue,
+    // @ts-ignore
+    selectFromUnit, selectToUnit);
   console.log({ u });
 
   return (
