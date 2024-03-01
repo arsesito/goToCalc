@@ -1,64 +1,63 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import FitnessCalculators from "@/lib/fit";
 
-const healthCalculators = [
+const financeCalculators = [
   {
-    category: "Health Calculators",
+    category: "Finance Calculators",
     calculators: [
-      { title: "BMI Calculator", link: "/health/bmi" },
-      { title: "BMR Calculator", link: "/health/bmr" },
-      { title: "Calorie Calculator", link: "/health/calorie" },
+      { title: "EMI Calculator", link: "/finance/emi" },
+      { title: "SIP Calculator", link: "/finance/sip" },
+      { title: "Home Loan Calculator", link: "/finance/home-loan" },
+      { title: "Car Loan Calculator", link: "/finance/car-loan" },
+      { title: "Personal Loan Calculator", link: "/finance/personal-loan" },
+      { title: "Education Loan Calculator", link: "/finance/education-loan" },
+      { title: "Gold Loan Calculator", link: "/finance/gold-loan" },
       {
-        title: "Waist-to-Hip Ratio Calculator",
-        link: "/health/waist-hip-ratio",
+        title: "Recurring Deposit Calculator",
+        link: "/finance/recurring-deposit",
       },
+      { title: "Fixed Deposit Calculator", link: "/finance/fixed-deposit" },
+      { title: "PPF Calculator", link: "/finance/ppf" },
+      { title: "NSC Calculator", link: "/finance/nsc" },
+      { title: "KVP Calculator", link: "/finance/kvp" },
+      { title: "SSY Calculator", link: "/finance/ssy" },
+      { title: "SCSS Calculator", link: "/finance/scss" },
+      { title: "EPF Calculator", link: "/finance/epf" },
+      { title: "NPS Calculator", link: "/finance/nps" },
+      { title: "Gratuity Calculator", link: "/finance/gratuity" },
+      { title: "GST Calculator", link: "/finance/gst" },
+      { title: "VAT Calculator", link: "/finance/vat" },
+      { title: "TDS Calculator", link: "/finance/tds" },
+      { title: "CAGR Calculator", link: "/finance/cagr" },
+      { title: "IRR Calculator", link: "/finance/irr" },
+      { title: "XIRR Calculator", link: "/finance/xirr" },
+      { title: "NPV Calculator", link: "/finance/npv" },
+      { title: "PMT Calculator", link: "/finance/pmt" },
       {
-        title: "Cholesterol Ratio Calculator",
-        link: "/health/cholesterol-ratio",
+        title: "PPF Withdrawal Calculator",
+        link: "/finance/ppf-withdrawal",
       },
-      { title: "BAC Calculator", link: "/health/bac" },
-      { title: "Sleep Duration Calculator", link: "/health/sleep-duration" },
+      { title: "Sukanya Samriddhi Yojana Calculator", link: "/finance/ssy" },
+      { title: "SCSS Withdrawal Calculator", link: "/finance/scss-withdrawal" },
+      { title: "EPF Withdrawal Calculator", link: "/finance/epf-withdrawal" },
+      { title: "NPS Withdrawal Calculator", link: "/finance/nps-withdrawal" },
+      {
+        title: "Gratuity Withdrawal Calculator",
+        link: "/finance/gratuity-withdrawal",
+      },
+      { title: "GST Reverse Calculator", link: "/finance/gst-reverse" },
+      { title: "VAT Reverse Calculator", link: "/finance/vat-reverse" },
+      { title: "TDS Reverse Calculator", link: "/finance/tds-reverse" },
+      { title: "CAGR Reverse Calculator", link: "/finance/cagr-reverse" },
+      { title: "IRR Reverse Calculator", link: "/finance/irr-reverse" },
+      { title: "XIRR Reverse Calculator", link: "/finance/xirr-reverse" },
+      { title: "NPV Reverse Calculator", link: "/finance/npv-reverse" },
+      { title: "PMT Reverse Calculator", link: "/finance/pmt-reverse" },
     ],
   },
 ];
 
-const fitnessCalculators = [
-  {
-    category: "Fitness Calculators",
-    calculators: [
-      { title: "Heart Rate Zone Calculator", link: "/fitness/heart-rate-zone" },
-      { title: "One-Rep Max Calculator", link: "/fitness/one-rep-max" },
-      { title: "Running Pace Calculator", link: "/fitness/running-pace" },
-      { title: "VO2 Max Calculator", link: "/fitness/vo2-max" },
-      { title: "Calorie Burn Calculator", link: "/fitness/calorie-burn" },
-      { title: "Step Counter Goal", link: "/fitness/step-counter-goal" },
-    ],
-  },
-];
-
-const pregnancyCalculators = [
-  {
-    category: "Pregnancy Calculators",
-    calculators: [
-      { title: "Due Date Calculator", link: "/pregnancy/due-date" },
-      { title: "Weight Gain Calculator", link: "/pregnancy/weight-gain" },
-      {
-        title: "Gestational Age Calculator",
-        link: "/pregnancy/gestational-age",
-      },
-      {
-        title: "Conception Date Calculator",
-        link: "/pregnancy/conception-date",
-      },
-    ],
-  },
-];
-
-const itemTypes = [...healthCalculators];
+const itemTypes = [...financeCalculators];
 
 // You can now use these arrays as needed in your application.
 
