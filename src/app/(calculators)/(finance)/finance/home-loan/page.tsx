@@ -334,7 +334,7 @@ const Article = () => {
           {/* 
           <p className="calculator-illustration">
             <img
-              src="/home-loan-calculator/assets/images/illustration-1.svg"
+              src="/finance/home-loan/assets/images/illustration-1.svg"
               alt="Home Loan Calculator"
             />
           </p> */}

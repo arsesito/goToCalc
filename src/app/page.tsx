@@ -10,7 +10,7 @@ const healthCalculators = [
   {
     category: "Health Calculators",
     calculators: [
-      { title: "APPLY HERE GOOGLE FORM", link: "/home-loan-calculator" },
+      { title: "APPLY HERE GOOGLE FORM", link: "/finance/home-loan" },
       { title: "BMI Calculator", link: "/health/bmi" },
       { title: "BMR Calculator", link: "/health/bmr" },
       { title: "Calorie Calculator", link: "/health/calorie" },
