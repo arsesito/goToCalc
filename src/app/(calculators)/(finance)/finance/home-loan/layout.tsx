@@ -2,9 +2,9 @@ import React from "react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Age Calculator - Next Birthday & Total Age",
+  title: "Loan EMI Calculator - Free Breakdown of mothly EMI",
   description:
-    "Calculate your age and next birthday accurately based on your birth date, time and timezone.",
+    "Calculate your monthly EMI with our free home loan EMI calculator. Get a detailed breakdown of your monthly EMI, interest and principal payments.",
 };
 
 const UnitLayout = ({ children }: { children: React.ReactNode }) => {

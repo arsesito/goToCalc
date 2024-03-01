@@ -1,184 +1,244 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import {
-  SelectValue,
-  SelectTrigger,
-  SelectItem,
-  SelectContent,
-  Select,
-  SelectGroup,
-  SelectLabel,
-} from "@/components/ui/select";
+import React, { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { DobCalculatorResult, dobCalculator } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
+import { faqData } from "./faq";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
-// get list of timezones by native javascript
-const timezones = Intl.supportedValuesOf("timeZone");
+const MAX_TRUNCATED_TEXT_LENGTH = 24;
+const MAX_LOAN_AMOUNT = 10_00_00_000;
+const MAX_INTEREST_RATE = 15;
+const MAX_LOAN_TERM = 30;
 
-// group timezones by country
-const timezonesByCountry: { [key: string]: string[] } = timezones.reduce(
-  (acc: any, tz) => {
-    const [country] = tz.split("/");
-    if (!acc[country]) {
-      acc[country] = [];
+const formatCurrency = (amount: number) => {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+  }).format(isNaN(amount) ? 0 : amount);
+};
+
+// INR to readable format (lakh, crore)
+const formatCurrencyReadable = (amount: number) => {
+  if (amount >= 10000000) {
+    return `₹${amount / 10000000} Cr`;
+  }
+  if (amount >= 100000) {
+    return `₹${amount / 100000} L`;
+  }
+  return amount;
+};
+
+const HomeLoanCalculator = () => {
+  const [loanAmount, setLoanAmount] = useState<number | undefined>(undefined);
+  const [interestRate, setInterestRate] = useState<number | undefined>(
+    undefined
+  );
+  const [loanTerm, setLoanTerm] = useState<number | undefined>(undefined);
+  const [emi, setEmi] = useState<number | undefined>(undefined);
+  const [totalAmountPayable, setTotalAmountPayable] = useState<
+    number | undefined
+  >(undefined);
+  const [totalInterestPayable, setTotalInterestPayable] = useState<
+    number | undefined
+  >(undefined);
+
+  const calculateEMI = () => {
+    if (!loanAmount || !interestRate || !loanTerm) {
+      return;
     }
-    acc[country].push(tz);
-    return acc;
-  },
-  {}
-);
-const AgeCalculator = () => {
-  // const [timezone, setTimezone] = useState<string>("");
-  // const [dob, setDob] = useState<Date>(new Date("2000-01-01T01:30:00.000Z"));
-  // const [birthTime, setBirthTime] = useState<Date>(
-  //   new Date("2000-01-01T01:30:00.000Z")
-  // );
+    const principal = loanAmount;
+    const rate = interestRate / 1200; // Monthly interest rate
+    const term = loanTerm * 12; // Term in months
 
-  // const [result, setResult] = useState<DobCalculatorResult>({
-  //   age: "24 years 0 months 19 days 8 hours 42 minutes",
-  //   bornDate: "Saturday, 1 January 2000 at 7:00 am",
-  //   nextBirthday: "346 days, 8 hours and 22 minutes",
-  //   totalDays: 8785,
-  // });
+    const emiValue =
+      (principal * rate * Math.pow(1 + rate, term)) /
+      (Math.pow(1 + rate, term) - 1);
 
-  // useEffect(() => {
-  //   if (timezones) {
-  //     const cr = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  //     setTimezone(cr);
-  //   }
-  // }, []);
+    const totalAmount = emiValue * term;
+    setEmi(emiValue);
+    setTotalAmountPayable(totalAmount);
+    setTotalInterestPayable(totalAmount - principal);
+  };
 
   return (
     <div className="relative min-h-dvh">
       <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
-        <div className="px-4 py-6 sm:px-0 space-y-24">
-          {/* <div className="border-4 border-dashed border-gray-200 rounded-lg">
+        <div className="px-4 py-6 sm:px-0 space-y-6 md:space-y-16">
+          <div className="border-4 border-dashed border-gray-200 rounded-lg">
             <div className="flex flex-col md:flex-row">
               <div className="md:w-1/2 p-8">
-                <h3 className="text-lg font-semibold">Age Calculator</h3>
+                <h3 className="text-lg font-semibold">Home loan calculator</h3>
                 <p className="text-sm text-gray-600 mt-1">
-                  My Age Calculator accurately calculates your exact age and
-                  gives the answer of How old am I Today?
+                  Better understanding about the ratio of the principal amount
+                  to the interest due, based on the loan tenure and interest
+                  rates.
                 </p>
                 <div className="mt-4">
                   <div className="flex flex-col space-y-4">
                     <div className="flex flex-col space-y-1">
-                      <label className="text-sm font-medium" htmlFor="birthday">
-                        Birthday
+                      <label className="text-sm font-medium flex items-center justify-between">
+                        Loan Amount{" "}
+                        <span className="text-neutral-600 text-xs">
+                          (MAX {formatCurrencyReadable(MAX_LOAN_AMOUNT)})
+                        </span>
                       </label>
                       <Input
+                        name="loan-amount"
                         className="w-full"
-                        id="birthday"
-                        type="date"
-                        defaultValue={dob?.toISOString().split("T")[0]}
-                        value={dob?.toISOString().split("T")[0]}
-                        onChange={(e) => {
-                          setDob(e.target.valueAsDate as Date);
-                        }}
+                        type="number"
+                        value={loanAmount}
+                        onChange={(e) =>
+                          setLoanAmount(parseInt(e.target.value))
+                        }
+                        placeholder="Enter loan amount"
+                        pattern="[0-9]*"
+                        inputMode="numeric"
                       />
                     </div>
                     <div className="flex flex-col space-y-1">
-                      <label
-                        className="text-sm font-medium"
-                        htmlFor="birth-time"
-                      >
-                        Birth Time (optional)
+                      <label className="text-sm font-medium flex items-center justify-between">
+                        Interest Rate{" "}
+                        <span className="text-neutral-600 text-xs">
+                          (in % - MAX {MAX_INTEREST_RATE})
+                        </span>
                       </label>
                       <div className="flex space-x-2--">
                         <Input
+                          name="interest-rate"
                           className="flex-1 w-full"
-                          id="birth-time"
-                          type="time"
-                          defaultValue={birthTime?.toLocaleTimeString()}
-                          value={birthTime?.toLocaleTimeString()}
-                          onChange={(e) => {
-                            setBirthTime(e.target.valueAsDate as Date);
-                          }}
+                          type="number"
+                          value={interestRate}
+                          onChange={(e) =>
+                            setInterestRate(parseInt(e.target.value))
+                          }
+                          placeholder="Enter interest rate"
+                          pattern="[0-9]*"
+                          inputMode="numeric"
                         />
                       </div>
                     </div>
                     <div className="flex flex-col space-y-1">
-                      <label className="text-sm font-medium" htmlFor="timezone">
-                        Timezone
+                      <label className="text-sm font-medium flex items-center justify-between">
+                        Loan Term{" "}
+                        <span className="text-neutral-600 text-xs">
+                          (in years - MAX {MAX_LOAN_TERM})
+                        </span>
                       </label>
-                      <Select
-                        defaultValue={timezone}
-                        value={timezone}
-                        onValueChange={(e) => {
-                          setTimezone(e);
-                        }}
-                      >
-                        <SelectTrigger id="timezone">
-                          <SelectValue placeholder="Select a timezone" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Object.keys(timezonesByCountry).map((country) => (
-                            <SelectGroup key={country}>
-                              <SelectLabel>{country}</SelectLabel>
-                              {timezonesByCountry[country].map((tz) => (
-                                <SelectItem key={tz} value={tz}>
-                                  {tz}
-                                </SelectItem>
-                              ))}
-                            </SelectGroup>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <div className="flex space-x-2--">
+                        <Input
+                          name="loan-term"
+                          className="flex-1 w-full"
+                          type="number"
+                          value={loanTerm}
+                          onChange={(e) =>
+                            setLoanTerm(parseInt(e.target.value))
+                          }
+                          placeholder="Enter loan term"
+                          pattern="[0-9]*"
+                          inputMode="numeric"
+                        />
+                      </div>
                     </div>
                   </div>
                   <div className="mt-6">
-                    <Button
-                      className="w-full"
-                      onClick={() => {
-                        const calc = dobCalculator(
-                          dob as Date,
-                          birthTime as Date,
-                          timezone
-                        );
-                        console.log(calc);
-                        setResult(calc);
-                      }}
-                    >
+                    <Button className="w-full" onClick={calculateEMI}>
                       Calculate
                     </Button>
                   </div>
                 </div>
               </div>
               <div className="md:w-1/2 bg-[#f7fafc]-- p-8 flex flex-col space-y-4">
-                <div className="space-y-1">
-                  <h3 className="text-lg font-semibold">Your age is</h3>
-                  <p className="text-sm text-gray-600">{result?.age}</p>
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-lg font-semibold">You were born in</h3>
-                  <p className="text-sm text-gray-600">{result?.bornDate}</p>
-                </div>
+                <div className="space-y-4">
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm font-semibold text-neutral-500">
+                      Your monthly EMI is
+                    </h3>
+                    <p className="font-bold text-neutral-900 text-3xl">
+                      {formatCurrency(emi || 0).length >
+                      MAX_TRUNCATED_TEXT_LENGTH
+                        ? formatCurrency(emi || 0).slice(
+                            0,
+                            MAX_TRUNCATED_TEXT_LENGTH
+                          ) + "..."
+                        : formatCurrency(emi || 0)}
+                    </p>
+                  </div>
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm font-semibold text-neutral-500">
+                      Principle Amount
+                    </h3>
+                    <p className="font-bold text-neutral-900 text-3xl">
+                      {formatCurrency(loanAmount || 0).length >
+                      MAX_TRUNCATED_TEXT_LENGTH
+                        ? formatCurrency(loanAmount || 0).slice(
+                            0,
+                            MAX_TRUNCATED_TEXT_LENGTH
+                          ) + "..."
+                        : formatCurrency(loanAmount || 0)}
+                    </p>
+                  </div>
 
-                <div className="space-y-1">
-                  <h3 className="text-lg font-semibold">Next Birthday in</h3>
-                  <p className="text-sm text-gray-600">
-                    {result?.nextBirthday}
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-lg font-semibold">Your age in total</h3>
-                  <p className="text-sm text-gray-600">
-                    {result?.totalDays} days
-                  </p>
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm font-semibold text-neutral-500">
+                      Interest Amount
+                    </h3>
+                    <p className="font-bold text-neutral-900 text-3xl">
+                      {formatCurrency(totalInterestPayable || 0).length >
+                      MAX_TRUNCATED_TEXT_LENGTH
+                        ? formatCurrency(totalInterestPayable || 0).slice(
+                            0,
+                            MAX_TRUNCATED_TEXT_LENGTH
+                          ) + "..."
+                        : formatCurrency(totalInterestPayable || 0)}
+                    </p>
+                  </div>
+
+                  <div className="space-y-0.5">
+                    <h3 className="text-sm font-semibold text-neutral-500">
+                      Total Amount Payable
+                    </h3>
+                    <p className="font-bold text-neutral-900 text-3xl">
+                      {formatCurrency(totalAmountPayable || 0).length >
+                      MAX_TRUNCATED_TEXT_LENGTH
+                        ? formatCurrency(totalAmountPayable || 0).slice(
+                            0,
+                            MAX_TRUNCATED_TEXT_LENGTH
+                          ) + "..."
+                        : formatCurrency(totalAmountPayable || 0)}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div> */}
+          </div>
           <Article />
+          <div className="bg-white rounded-lg mt-8">
+            {faqData.map(({ acceptedAnswer, name }, index) => (
+              <Accordion type="single" collapsible key={index}>
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="lg:text-xl">
+                    {name}
+                  </AccordionTrigger>
+                  <AccordionContent className="lg:text-base">
+                    {acceptedAnswer.text}
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   );
 };
 
-export default AgeCalculator;
+export default HomeLoanCalculator;
 
 const Article = () => {
   const [isLoading, setIsLoading] = useState(false);
