@@ -1,15 +1,47 @@
 "use client";
 import React, { ChangeEvent, useEffect, useState } from "react";
+import { Finance } from "financejs";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Info, Loader2 } from "lucide-react";
-import { faqData } from "./faq";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
+function calculateXIRR(cashflows: number[], dates: Date[]): number {
+  // Define initial guess for IRR calculation
+  let guess = 0.1;
+  let limit = 1;
+  let irr = guess;
+
+  // Define function to calculate NPV of cashflows at given rate
+  function calculateNPV(rate: number): number {
+    let npv = 0;
+    for (let i = 0; i < cashflows.length; i++) {
+      npv +=
+        cashflows[i] /
+        Math.pow(
+          1 + rate,
+          (dates[i].getTime() - dates[0].getTime()) / (1000 * 3600 * 24 * 365)
+        );
+    }
+    return npv;
+  }
+
+  // Use Newton's method to find the rate that makes NPV zero
+  for (let i = 0; i < limit; i++) {
+    let npv = calculateNPV(irr);
+    let dnpv = 0;
+    for (let j = 0; j < cashflows.length; j++) {
+      dnpv -=
+        ((dates[j].getTime() - dates[0].getTime()) * cashflows[j]) /
+        Math.pow(
+          1 + irr,
+          (dates[j].getTime() - dates[0].getTime()) / (1000 * 3600 * 24 * 365)
+        );
+    }
+    irr = irr - npv / dnpv;
+  }
+
+  return irr;
+}
 
 type CashFlowEvent = {
   id: number;
@@ -17,95 +49,8 @@ type CashFlowEvent = {
   value: number;
 };
 
-type CashFlow = {
-  amount: number;
-  date: Date;
-};
-
-/**
- * Calculates the Extended Internal Rate of Return (XIRR) for a series of cash flows.
- *
- * @param cashFlows An array of cash flow objects, each with an `amount` and a `date`.
- * @param initialGuess (optional) The initial guess for the XIRR.
- * @returns The XIRR as a decimal.
- */
-function calculateXIRR(
-  cashFlows: CashFlow[],
-  initialGuess: number = 0.1
-): number {
-  const maxIterations = 100;
-  const precision = 0.000001;
-  let guess = initialGuess;
-  let x0 = guess;
-  let x1 = 0.0;
-  let f0 = 0.0;
-  let f1 = 0.0;
-  let derivative = 0.0;
-
-  for (let i = 0; i < maxIterations; i++) {
-    f0 = npv(x0, cashFlows);
-    derivative = npvDerivative(x0, cashFlows);
-
-    if (derivative === 0) {
-      throw new Error("Newton-Raphson: Derivative was zero.");
-    }
-
-    x1 = x0 - f0 / derivative;
-
-    const err = Math.abs(x1 - x0);
-    if (err <= precision) {
-      return x1;
-    }
-
-    x0 = x1;
-  }
-
-  throw new Error("XIRR calculation did not converge.");
-}
-
-/**
- * Calculates the Net Present Value (NPV) for a series of cash flows at a given rate.
- *
- * @param rate The discount rate.
- * @param cashFlows An array of cash flow objects.
- * @returns The NPV.
- */
-function npv(rate: number, cashFlows: CashFlow[]): number {
-  let totalValue = 0.0;
-
-  cashFlows.forEach((cf, i) => {
-    const t =
-      (cf.date.getTime() - cashFlows[0].date.getTime()) /
-      (1000 * 60 * 60 * 24 * 365);
-    totalValue += cf.amount / Math.pow(1 + rate, t);
-  });
-
-  return totalValue;
-}
-
-/**
- * Calculates the derivative of the NPV function for a given rate, used in the Newton-Raphson method.
- *
- * @param rate The discount rate.
- * @param cashFlows An array of cash flow objects.
- * @returns The derivative of the NPV.
- */
-function npvDerivative(rate: number, cashFlows: CashFlow[]): number {
-  let totalValue = 0.0;
-
-  cashFlows.forEach((cf, i) => {
-    if (i === 0) return; // Skip first cash flow since it's usually an outflow and at time 0
-    const t =
-      (cf.date.getTime() - cashFlows[0].date.getTime()) /
-      (1000 * 60 * 60 * 24 * 365);
-    totalValue -= (t * cf.amount) / Math.pow(1 + rate, t + 1);
-  });
-
-  return totalValue;
-}
-
 const XIRRCalculator = () => {
-  const [initialInvestment, setInitialInvestment] = useState<number>(0);
+  const [initialInvestment, setInitialInvestment] = useState<number>(10);
   const [initialInvestmentDate, setInitialInvestmentDate] = useState<Date>(
     new Date()
   );
@@ -291,24 +236,18 @@ const XIRRCalculator = () => {
                     <Button
                       className="w-full"
                       onClick={() => {
-                        const cashFlows: CashFlow[] = cashFlowEventsData.map(
-                          (data) => ({
-                            amount: data.value,
-                            date: data.date,
-                          })
-                        );
-
-                        // get the initial investment date and amount in negative for Derivative
-                        cashFlows.unshift({
-                          amount: -initialInvestment,
-                          date: initialInvestmentDate,
-                        });
-
-                        console.table(cashFlows);
-
                         try {
-                          const xirr = calculateXIRR(cashFlows);
-                          console.log(`XIRR: ${xirr}`);
+                          const xirr = calculateXIRR(
+                            [
+                              -initialInvestment,
+                              ...cashFlowEventsData.map((data) => data.value),
+                            ],
+                            [
+                              initialInvestmentDate,
+                              ...cashFlowEventsData.map((data) => data.date),
+                            ]
+                          );
+                          console.log(xirr);
                         } catch (error) {
                           console.error(error);
                         }

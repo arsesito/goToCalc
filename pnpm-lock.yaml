@@ -70,6 +70,9 @@ dependencies:
   clsx:
     specifier: ^2.0.0
     version: 2.0.0
+  financejs:
+    specifier: ^4.1.0
+    version: 4.1.0
   fitness-calculator:
     specifier: ^1.1.1
     version: 1.1.1
@@ -3239,6 +3242,10 @@ packages:
     engines: {node: '>=8'}
     dependencies:
       to-regex-range: 5.0.1
+
+  /financejs@4.1.0:
+    resolution: {integrity: sha512-IE/SpTfCRsdl4TZWCGLo6/NNeg0q0QjU9eOoIxy7BWPCAH2truL3uqK+Kwu3f3kLd1trJK5vRKO+KGRNwNIzfg==}
+    dev: false
 
   /find-up@5.0.0:
     resolution: {integrity: sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==}
