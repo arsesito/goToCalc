@@ -11,8 +11,8 @@ const MenuToggle = () => {
     <>
       <button
         className="place-items-center md:hidden grid py-1"
+        aria-haspopup={"true"}
         onClick={toggle}
-        role="menu"
         title="Navigation"
       >
         <Menu />

@@ -107,45 +107,7 @@ module.exports = {
   plugins: [
     typography(),
     require("tailwindcss-animate"),
-    // require("@savvywombat/tailwindcss-grid-areas"),
-    // parkwindPlugin,
-    // add clickable custom class to tailwindcss utility
-    //     .clickable {
-    //     opacity: 1;
-    //     transition: 250ms ease-in-out;
-    //     position: relative;
-    //     overflow: hidden;
-    //     transform: translate3d(0,0,0)
-    // }
-
-    // .clickable:hover {
-    //     opacity: .75;
-    //     transition: 250ms ease-in-out
-    // }
-
-    // .clickable:after {
-    //     content: "";
-    //     display: block;
-    //     position: absolute;
-    //     width: 100%;
-    //     height: 100%;
-    //     top: 0;
-    //     left: 0;
-    //     pointer-events: none;
-    //     background-image: radial-gradient(circle,#fff 10%,transparent 10.01%);
-    //     background-repeat: no-repeat;
-    //     background-position: 50%;
-    //     transform: scale(10,10);
-    //     opacity: 0;
-    //     transition: transform .5s,opacity 1s
-    // }
-
-    // .clickable:active:after {
-    //     transform: scale(0,0);
-    //     opacity: .3;
-    //     transition: 0s
-    // }
-
+    require("@tailwindcss/container-queries"),
     plugin(({ addUtilities }) => {
       const newUtilities: CSSRuleObject = {
         ".clickable": {
