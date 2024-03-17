@@ -8,7 +8,7 @@
 // const healthRoutes = fitnessCalculators.flatMap(({ calculators }) =>
 //   calculators.reduce((acc, calculator) => {
 //     const pathname = calculator.title.replaceAll(" ", "-").toLowerCase();
-//     acc[pathname] = `/health/${calculator.link}`;
+//     acc[pathname] = `/health/${calculator.route}`;
 //     return acc;
 //   }, {} as Record<string, string>)
 // );
@@ -30,13 +30,13 @@ export const routes = {
   },
   tools: {
     health: {
-      bmi: "/health/health/bmi",
-      bmr: "/health/health/bmr",
-      calorie: "/health/health/calorie",
-      waistToHipRatio: "/health/health/waist-hip-ratio",
-      cholesterolRatio: "/health/health/cholesterol-ratio",
-      bac: "/health/health/bac",
-      sleepDuration: "/health/health/sleep-duration",
+      bmi: "/health/bmi",
+      bmr: "/health/bmr",
+      calorie: "/health/calorie",
+      waistToHipRatio: "/health/waist-hip-ratio",
+      cholesterolRatio: "/health/cholesterol-ratio",
+      bac: "/health/bac",
+      sleepDuration: "/health/sleep-duration",
     },
     pregnancy: {
       dueDate: "/pregnancy/due-date",

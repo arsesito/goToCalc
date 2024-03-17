@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { CategoryProps } from "./calculators";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -17,13 +18,16 @@ const SEO_SEEDS = [
   "Check Online",
 ];
 
-export const generateTitle = (item: any, category: any) => {
-  return `${item.title} - ${
+export const generateTitle = (
+  item: {
+    label: string;
+    route: string;
+  },
+  category: string
+) => {
+  return `${item.label} - ${
     SEO_SEEDS[Math.floor(Math.random() * SEO_SEEDS.length)]
-  } ${category.category.slice(
-    0,
-    category.category.length - 1
-  )} tool`;
+  } ${category.slice(0, category.length - 1)} tool`;
 };
 interface AgeCalculation {
   years: number;

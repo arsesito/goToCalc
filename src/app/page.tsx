@@ -16,8 +16,6 @@ const itemTypes = [
 ];
 
 export default function Home() {
-  
-
   return (
     <>
       <div className="py-16 px-8 bg-white w-full">
