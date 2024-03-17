@@ -1,5 +1,7 @@
+import { menuData } from "@/config/menu";
+import { routes } from "@/config/routes";
 import Link from "next/link";
-import React from "react";
+import React, { FC } from "react";
 
 const SiteFooter = () => {
   return (
@@ -9,28 +11,15 @@ const SiteFooter = () => {
           className="flex flex-col md:flex-row gap-y-4 gap-x-6 pb-8 w-full justify-center items-center"
           id="footer-links"
         >
-          <Link href="/" className="hover:text-white">
-            Home
-          </Link>
-          {/* <Link href="/help/faq" className="hover:text-white">
-            FAQs
-          </Link> */}
-          <Link href="/health" className="hover:text-white">
-            Health Calculators
-          </Link>
-          <Link href="/help/terms-and-conditions" className="hover:text-white">
-            Terms and Conditions
-          </Link>
-          <Link href="/help/privacy-policy" className="hover:text-white">
-            Privacy Policy
-          </Link>
-          <Link href="/sitemap.xml" className="hover:text-white">
-            Sitemap
-          </Link>
+          {menuData.secondary.map((item) => (
+            <NavLink key={item.href} href={item.href}>
+              {item.name}
+            </NavLink>
+          ))}
         </div>
         <div id="copyright">
           <p>
-            &copy; 2024 <Link href="/">GoToCalc.com</Link>, All rights reserved.
+            &copy; 2024 <Link href={routes.homepage}>GoToCalc.com</Link>, All rights reserved.
           </p>
         </div>
       </div>
@@ -39,3 +28,16 @@ const SiteFooter = () => {
 };
 
 export default SiteFooter;
+
+interface NavLinkProps {
+  href: string;
+  children: React.ReactNode;
+}
+
+const NavLink: FC<NavLinkProps> = ({ children, href }) => {
+  return (
+    <Link href={href} className="hover:text-white">
+      {children}
+    </Link>
+  );
+};

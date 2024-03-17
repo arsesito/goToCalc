@@ -5,6 +5,26 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+const SEO_SEEDS = [
+  "Free",
+  "Online",
+  "Simple",
+  "Easy",
+  "Quick",
+  "Best",
+  "Advanced",
+  "Free Check",
+  "Check Online",
+];
+
+export const generateTitle = (item: any, category: any) => {
+  return `${item.title} - ${
+    SEO_SEEDS[Math.floor(Math.random() * SEO_SEEDS.length)]
+  } ${category.category.slice(
+    0,
+    category.category.length - 1
+  )} tool`;
+};
 interface AgeCalculation {
   years: number;
   months: number;
