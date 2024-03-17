@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   SelectValue,
   SelectTrigger,
@@ -12,6 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { DobCalculatorResult, dobCalculator } from "@/lib/utils";
+import { useQueryState, parseAsIsoDateTime, parseAsString } from "nuqs";
 
 // get list of timezones by native javascript
 const timezones = Intl.supportedValuesOf("timeZone");
@@ -29,25 +30,38 @@ const timezonesByCountry: { [key: string]: string[] } = timezones.reduce(
   {}
 );
 const AgeCalculator = () => {
-  const [timezone, setTimezone] = useState<string>("");
-  const [dob, setDob] = useState<Date>(new Date("2000-01-01T01:30:00.000Z"));
-  const [birthTime, setBirthTime] = useState<Date>(
-    new Date("2000-01-01T01:30:00.000Z")
-  );
+  const [timezone, setTimezone] = useQueryState("tz", parseAsString.withDefault(""));
+  const [dob, setDob] = useQueryState("birth", parseAsIsoDateTime.withDefault(new Date("2000-01-01T00:00:00.000Z")));
+
+  const [birthTime, setBirthTime] = useQueryState("birthTime", parseAsIsoDateTime.withDefault(new Date("2000-01-01T00:00:00.000Z")));
 
   const [result, setResult] = useState<DobCalculatorResult>({
-    age: "24 years 0 months 19 days 8 hours 42 minutes",
+    age: "24 years 2 months 9 days 7 hours 52 minutes",
     bornDate: "Saturday, 1 January 2000 at 7:00 am",
-    nextBirthday: "346 days, 8 hours and 22 minutes",
-    totalDays: 8785,
+    nextBirthday: "296 days, 9 hours and 6 minutes",
+    totalDays: 8835,
   });
+
+  const calculateAge = useCallback(() => {
+    const res = dobCalculator(dob, birthTime, timezone);
+    setResult(res);
+  }, [dob, birthTime, timezone]);
 
   useEffect(() => {
     if (timezones) {
       const cr = Intl.DateTimeFormat().resolvedOptions().timeZone;
       setTimezone(cr);
     }
-  }, []);
+  }, [setTimezone]);
+
+  // calculate age on first render
+  // useEffect(() => {
+  //   if (timezone !== "") {
+  //     calculateAge();
+  //   }
+  // }, [calculateAge, timezone]);
+
+  console.log("He")
 
   return (
     <div className="relative min-h-dvh">
@@ -71,7 +85,7 @@ const AgeCalculator = () => {
                         className="w-full"
                         id="birthday"
                         type="date"
-                        defaultValue={dob?.toISOString().split("T")[0]}
+                        // defaultValue={dob?.toISOString().split("T")[0]}
                         value={dob?.toISOString().split("T")[0]}
                         onChange={(e) => {
                           setDob(e.target.valueAsDate as Date);
@@ -90,7 +104,7 @@ const AgeCalculator = () => {
                           className="flex-1 w-full"
                           id="birth-time"
                           type="time"
-                          defaultValue={birthTime?.toLocaleTimeString()}
+                          // defaultValue={birthTime?.toLocaleTimeString()}
                           value={birthTime?.toLocaleTimeString()}
                           onChange={(e) => {
                             setBirthTime(e.target.valueAsDate as Date);
@@ -103,7 +117,7 @@ const AgeCalculator = () => {
                         Timezone
                       </label>
                       <Select
-                        defaultValue={timezone}
+                        // defaultValue={timezone}
                         value={timezone}
                         onValueChange={(e) => {
                           setTimezone(e);
@@ -128,18 +142,7 @@ const AgeCalculator = () => {
                     </div>
                   </div>
                   <div className="mt-6">
-                    <Button
-                      className="w-full"
-                      onClick={() => {
-                        const calc = dobCalculator(
-                          dob as Date,
-                          birthTime as Date,
-                          timezone
-                        );
-                        console.log(calc);
-                        setResult(calc);
-                      }}
-                    >
+                    <Button className="w-full" onClick={calculateAge}>
                       Calculate
                     </Button>
                   </div>
@@ -164,8 +167,7 @@ const AgeCalculator = () => {
                 <div className="space-y-1">
                   <h3 className="text-lg font-semibold">Your age in total</h3>
                   <p className="text-sm text-gray-600">
-                    {result?.totalDays}{" "}
-                    days
+                    {result?.totalDays} days
                   </p>
                 </div>
               </div>

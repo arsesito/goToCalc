@@ -10,7 +10,7 @@ const healthCalculators = [
   {
     category: "Health Calculators",
     calculators: [
-      { title: "APPLY HERE GOOGLE FORM", link: "/finance/home-loan" },
+      // { title: "APPLY HERE GOOGLE FORM", link: "/finance/home-loan" },
       { title: "BMI Calculator", link: "/health/bmi" },
       { title: "BMR Calculator", link: "/health/bmr" },
       { title: "Calorie Calculator", link: "/health/calorie" },
@@ -120,7 +120,7 @@ const itemTypes = [
   ...healthCalculators,
   ...fitnessCalculators,
   ...pregnancyCalculators,
-  ...financeCalculators,
+  // ...financeCalculators,
 ];
 
 // You can now use these arrays as needed in your application.
