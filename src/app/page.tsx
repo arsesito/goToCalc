@@ -32,7 +32,7 @@ export default function Home() {
             <AdSense adSlot="9304809603" />
           </div>
         </div>
-        <div className="max-w-screen-lg mx-auto w-full bg-white rounded-lg flex flex-col my-8">
+        <div className="max-w-screen-xl mx-auto w-full bg-white rounded-lg flex flex-col my-8">
           {itemTypes.map((category) => (
             <CardCategory category={category} key={category.category} />
           ))}

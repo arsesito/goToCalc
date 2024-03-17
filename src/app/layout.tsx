@@ -1,6 +1,6 @@
 import "@/styles/globals.css";
 import "cal-sans";
-import "@park-ui/tailwind-plugin/preset.css";
+// import "@park-ui/tailwind-plugin/preset.css";
 import { Lato } from "next/font/google";
 import { cn } from "@/lib/utils";
 import SiteFooter from "@/components/site-footer";
