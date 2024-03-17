@@ -38,7 +38,7 @@ const UnitForm: FC<UnitFormProps> = ({
   useEffect(() => {
     // check if params contains fromUnit and toUnit
 
-    if (selectFromUnit && selectFromUnit in params) {
+    if (selectFromUnit && selectFromUnit in params!) {
       return;
     } else {
       router.push(
@@ -46,7 +46,7 @@ const UnitForm: FC<UnitFormProps> = ({
       );
     }
 
-    if (selectToUnit && selectToUnit in params) {
+    if (selectToUnit && selectToUnit in params!) {
       return;
     } else {
       router.push(
