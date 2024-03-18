@@ -69,150 +69,243 @@ const HomeLoanCalculator = () => {
   return (
     <div className="relative min-h-dvh">
       <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
+        <h3 className="font-semibold whitespace-nowrap tracking-tight text-2xl">
+          Home loan EMI calculator
+        </h3>
+        <p className="text- text-gray-600 mt-1">
+          This tool helps borrowers calculate the EMI amount they need to pay
+          each month based on their loan amount, interest rate and loan tenure.
+          and gives you an estimate of the total interest payable over the loan
+          term. The tool also provides a breakdown of the principal and interest
+          components of EMI. It also allows users to adjust the loan amount and
+          loan tenure to see how these changes impact EMI and the total interest
+          payable.
+        </p>
         <div className="px-4 py-6 sm:px-0 space-y-6 md:space-y-16">
           <div className="border-4 border-dashed border-gray-200 rounded-lg">
-            <div className="flex flex-col md:flex-row">
-              <div className="md:w-1/2 p-8">
-                <h3 className="text-lg font-semibold">Home loan calculator</h3>
-                <p className="text-sm text-gray-600 mt-1">
-                  Better understanding about the ratio of the principal amount
-                  to the interest due, based on the loan tenure and interest
-                  rates.
-                </p>
-                <div className="mt-4">
-                  <div className="flex flex-col space-y-4">
-                    <div className="flex flex-col space-y-1">
-                      <label className="text-sm font-medium flex items-center justify-between">
-                        Loan Amount{" "}
-                        <span className="text-neutral-600 text-xs">
-                          (MAX {formatCurrencyReadable(MAX_LOAN_AMOUNT)})
-                        </span>
+            <div className="p-8">
+              <div className="mt-4 space-y-6">
+                <div className="space-y-4">
+                  <h3 className="font-semibold border-b-2 pb-1 whitespace-nowrap tracking-tight text-xl">
+                    Home Loan Details
+                  </h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="home-value"
+                      >
+                        Home Value
                       </label>
                       <Input
-                        name="loan-amount"
-                        className="w-full"
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="home-value"
+                        placeholder="Enter home value"
+                        min={0}
+                        required
                         type="number"
-                        value={loanAmount}
-                        onChange={(e) =>
-                          setLoanAmount(parseInt(e.target.value))
-                        }
-                        placeholder="Enter loan amount"
-                        pattern="[0-9]*"
-                        inputMode="numeric"
+                        defaultValue={2000000}
                       />
                     </div>
-                    <div className="flex flex-col space-y-1">
-                      <label className="text-sm font-medium flex items-center justify-between">
-                        Interest Rate{" "}
-                        <span className="text-neutral-600 text-xs">
-                          (in % - MAX {MAX_INTEREST_RATE})
-                        </span>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="down-payment"
+                      >
+                        Down Payment
                       </label>
-                      <div className="flex space-x-2--">
-                        <Input
-                          name="interest-rate"
-                          className="flex-1 w-full"
-                          type="number"
-                          value={interestRate}
-                          onChange={(e) =>
-                            setInterestRate(parseInt(e.target.value))
-                          }
-                          placeholder="Enter interest rate"
-                          pattern="[0-9]*"
-                          inputMode="numeric"
-                        />
-                      </div>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="down-payment"
+                        placeholder="Enter down payment"
+                        max={100}
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={0}
+                      />
                     </div>
-                    <div className="flex flex-col space-y-1">
-                      <label className="text-sm font-medium flex items-center justify-between">
-                        Loan Term{" "}
-                        <span className="text-neutral-600 text-xs">
-                          (in years - MAX {MAX_LOAN_TERM})
-                        </span>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="loan-amount"
+                      >
+                        Loan Amount
                       </label>
-                      <div className="flex space-x-2--">
-                        <Input
-                          name="loan-term"
-                          className="flex-1 w-full"
-                          type="number"
-                          value={loanTerm}
-                          onChange={(e) =>
-                            setLoanTerm(parseInt(e.target.value))
-                          }
-                          placeholder="Enter loan term"
-                          pattern="[0-9]*"
-                          inputMode="numeric"
-                        />
-                      </div>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="loan-amount"
+                        placeholder="Loan amount"
+                        type="number"
+                        defaultValue={20000000}
+                      />
                     </div>
-                  </div>
-                  <div className="mt-6">
-                    <Button className="w-full" onClick={calculateEMI}>
-                      Calculate
-                    </Button>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="interest-rate"
+                      >
+                        Interest Rate (%)
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="interest-rate"
+                        placeholder="Enter interest rate"
+                        step="any"
+                        required
+                        type="number"
+                        defaultValue="9.5"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="loan-tenure"
+                      >
+                        Loan Tenure (Months)
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="loan-tenure"
+                        placeholder="Enter loan tenure"
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={240}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="loan-fees"
+                      >
+                        Loan Fees and Charges
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="loan-fees"
+                        placeholder="Enter loan fees"
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={0}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="one-time-expenses"
+                      >
+                        One-time Expenses
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="one-time-expenses"
+                        placeholder="Enter one-time expenses"
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={0}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="start-month"
+                      >
+                        Start Month
+                      </label>
+                      <input
+                        type="month"
+                        className=" h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="start-month"
+                        placeholder="Enter month"
+                        required
+                        defaultValue="2024-03"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="md:w-1/2 bg-[#f7fafc]-- p-8 flex flex-col space-y-4">
                 <div className="space-y-4">
-                  <div className="space-y-0.5">
-                    <h3 className="text-sm font-semibold text-neutral-500">
-                      Your monthly EMI is
-                    </h3>
-                    <p className="font-bold text-neutral-900 text-3xl">
-                      {formatCurrency(emi || 0).length >
-                      MAX_TRUNCATED_TEXT_LENGTH
-                        ? formatCurrency(emi || 0).slice(
-                            0,
-                            MAX_TRUNCATED_TEXT_LENGTH
-                          ) + "..."
-                        : formatCurrency(emi || 0)}
-                    </p>
+                  <h3 className="font-semibold border-b-2 pb-1 whitespace-nowrap tracking-tight text-xl">
+                    Extra Expenses
+                  </h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="property-taxes"
+                      >
+                        Property Taxes (Yearly)
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="property-taxes"
+                        placeholder="Enter property taxes"
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={0}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="home-insurance"
+                      >
+                        Home Insurance (Yearly)
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="home-insurance"
+                        placeholder="Enter home insurance"
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={0}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="maintenance"
+                      >
+                        Maintenance (Monthly)
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="maintenance"
+                        placeholder="Enter maintenance"
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={0}
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
+                        htmlFor="loan-insurance"
+                      >
+                        Loan Insurance
+                      </label>
+                      <input
+                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        id="loan-insurance"
+                        placeholder="Enter loan insurance"
+                        min={0}
+                        required
+                        type="number"
+                        defaultValue={0}
+                      />
+                    </div>
                   </div>
-                  <div className="space-y-0.5">
-                    <h3 className="text-sm font-semibold text-neutral-500">
-                      Principle Amount
-                    </h3>
-                    <p className="font-bold text-neutral-900 text-3xl">
-                      {formatCurrency(loanAmount || 0).length >
-                      MAX_TRUNCATED_TEXT_LENGTH
-                        ? formatCurrency(loanAmount || 0).slice(
-                            0,
-                            MAX_TRUNCATED_TEXT_LENGTH
-                          ) + "..."
-                        : formatCurrency(loanAmount || 0)}
-                    </p>
-                  </div>
+                </div>
 
-                  <div className="space-y-0.5">
-                    <h3 className="text-sm font-semibold text-neutral-500">
-                      Interest Amount
-                    </h3>
-                    <p className="font-bold text-neutral-900 text-3xl">
-                      {formatCurrency(totalInterestPayable || 0).length >
-                      MAX_TRUNCATED_TEXT_LENGTH
-                        ? formatCurrency(totalInterestPayable || 0).slice(
-                            0,
-                            MAX_TRUNCATED_TEXT_LENGTH
-                          ) + "..."
-                        : formatCurrency(totalInterestPayable || 0)}
-                    </p>
-                  </div>
-
-                  <div className="space-y-0.5">
-                    <h3 className="text-sm font-semibold text-neutral-500">
-                      Total Amount Payable
-                    </h3>
-                    <p className="font-bold text-neutral-900 text-3xl">
-                      {formatCurrency(totalAmountPayable || 0).length >
-                      MAX_TRUNCATED_TEXT_LENGTH
-                        ? formatCurrency(totalAmountPayable || 0).slice(
-                            0,
-                            MAX_TRUNCATED_TEXT_LENGTH
-                          ) + "..."
-                        : formatCurrency(totalAmountPayable || 0)}
-                    </p>
-                  </div>
+                <div className="mt-6">
+                  <Button className="w-full" onClick={calculateEMI}>
+                    Calculate
+                  </Button>
                 </div>
               </div>
             </div>

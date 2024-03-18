@@ -8,7 +8,7 @@ export const menuData = {
     },
     {
       name: "Health Calculators",
-      href: routes.archives.fitness,
+      href: routes.archives.health,
     },
     {
       name: "Check your age",
