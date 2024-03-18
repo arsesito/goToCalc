@@ -59,7 +59,7 @@ function generatePaymentSchedule(
 ): Schedule {
   const schedule: Schedule = {};
   const monthlyInterestRate: number = interestRate / 12 / 100;
-  const numberOfPayments: number = loanTenure * 12;
+  const numberOfPayments: number = loanTenure;
   const emi: number =
     (loanAmount *
       monthlyInterestRate *
@@ -141,3 +141,4 @@ function generatePaymentSchedule(
 }
 
 export { calculateEMI, monthlyCharges, generatePaymentSchedule };
+export type { Schedule, MonthData };

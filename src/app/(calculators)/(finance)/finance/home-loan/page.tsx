@@ -11,7 +11,7 @@ import FormLoan from "./form";
 const HomeLoanCalculator = () => {
   return (
     <div className="relative min-h-dvh">
-      <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
+      <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
         <h3 className="font-semibold whitespace-nowrap tracking-tight text-2xl">
           Home loan EMI calculator
         </h3>
