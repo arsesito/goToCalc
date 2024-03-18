@@ -779,6 +779,24 @@ const FormLoan = () => {
     setRepaymentSchedule(loanSchedule);
   }, []);
 
+  const rowVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.04, // Stagger the animation
+      },
+    }),
+    // stagger on exit too
+    exit: (i: number) => ({
+      opacity: 0,
+      y: -20,
+      transition: {
+        delay: i * 0.04,
+      },
+    }),
+  };
   return (
     <article className="space-y-6">
       <Form {...form}>
@@ -1252,19 +1270,18 @@ const FormLoan = () => {
                     %
                   </TableCell>
                 </TableRow>
-                <AnimatePresence>
+                <AnimatePresence mode="wait">
                   {expandedYear === Number(year) &&
                     yearData.monthly_emi_breakdown.map(
                       (monthData: MonthData, index: number) => (
                         <motion.tr
-                          className="bg-neutral-100 border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
                           key={index}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{
-                            staggerChildren: 0.1 * index,
-                          }}
+                          variants={rowVariants}
+                          initial="hidden"
+                          animate="visible"
+                          custom={index} // This is used for staggering
+                          exit="exit"
+                          className="bg-neutral-100 border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
                         >
                           <TableCell className="text-center">
                             {new Date(
