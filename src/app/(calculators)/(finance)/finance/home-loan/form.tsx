@@ -1,9 +1,16 @@
 "use client";
-import React, { useCallback, useMemo, useState } from "react";
+import React, {
+  FC,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, animate, motion } from "framer-motion";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SchemaLoan, TypeSchemaLoan } from "@/lib/schema/loan.schema";
 import {
@@ -32,6 +39,8 @@ import {
 } from "@/lib/logic/emi";
 import { formatCurrency } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
+import useNumberAnimation from "@/hooks/useNumberAnimation";
+import AnimatedNumber from "@/components/animated-text";
 
 const INITIAL_REPAYMENT_SCHEDULE: Schedule = {
   "2024": {
@@ -680,6 +689,11 @@ const FormLoan = () => {
     taxesHomeInsuranceAndMaintenance: 0,
   });
 
+  const animatedValue = useNumberAnimation(
+    monthlyExpenses.principalAndInterest,
+    300
+  );
+
   const getCurrentYearAndMonth = useMemo(() => {
     const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
@@ -714,6 +728,7 @@ const FormLoan = () => {
   });
 
   const calculateLoan = useCallback((data: TypeSchemaLoan) => {
+    console.log(data);
     const emi = calculateEMI(
       data.loanDetails.loanAmount,
       parseFloat(data.loanDetails.interestRate),
@@ -1139,27 +1154,28 @@ const FormLoan = () => {
           <div className="grid grid-cols-2 gap-4 text-sm">
             <dt>Principal & Interest (EMI)</dt>
             <dd className="text-right">
-              {formatCurrency(monthlyExpenses.principalAndInterest)}
+              {/* {formatCurrency(monthlyExpenses.principalAndInterest)} */}
+              <AnimatedNumber to={monthlyExpenses.principalAndInterest} />
             </dd>
             <dt>Monthly Extra Payment</dt>
             <dd className="text-right">
-              {formatCurrency(monthlyExpenses.monthlyExtraPayment)}
+              <AnimatedNumber to={monthlyExpenses.monthlyExtraPayment} />
             </dd>
             <dt>Property Taxes</dt>
             <dd className="text-right">
-              {formatCurrency(monthlyExpenses.propertyTaxes)}
+              <AnimatedNumber to={monthlyExpenses.propertyTaxes} />
             </dd>
             <dt>Home Insurance</dt>
             <dd className="text-right">
-              {formatCurrency(monthlyExpenses.homeInsurance)}
+              <AnimatedNumber to={monthlyExpenses.homeInsurance} />
             </dd>
             <dt>Maintenance Expenses</dt>
             <dd className="text-right">
-              {formatCurrency(monthlyExpenses.maintenanceExpenses)}
+              <AnimatedNumber to={monthlyExpenses.maintenanceExpenses} />
             </dd>
             <dt>Total Monthly Payment</dt>
             <dd className="text-right font-medium">
-              {formatCurrency(monthlyExpenses.totalMonthlyPayment)}
+              <AnimatedNumber to={monthlyExpenses.totalMonthlyPayment} />
             </dd>
           </div>
         </div>
@@ -1170,23 +1186,27 @@ const FormLoan = () => {
           <div className="grid grid-cols-2 gap-4 text-sm">
             <dt>Down Payment, Fees & One-time Expenses</dt>
             <dd className="text-right">
-              {formatCurrency(totalPayments.downPaymentFeesAndOneTimeExpenses)}
+              <AnimatedNumber
+                to={totalPayments.downPaymentFeesAndOneTimeExpenses}
+              />
             </dd>
             <dt>Principal</dt>
             <dd className="text-right">
-              {formatCurrency(totalPayments.principal)}
+              <AnimatedNumber to={totalPayments.principal} />
             </dd>
             <dt>Prepayments</dt>
             <dd className="text-right">
-              {formatCurrency(totalPayments.prepayments)}
+              <AnimatedNumber to={totalPayments.prepayments} />
             </dd>
             <dt>Interest</dt>
             <dd className="text-right">
-              {formatCurrency(totalPayments.interest)}
+              <AnimatedNumber to={totalPayments.interest} />
             </dd>
             <dt>Taxes, Home Insurance & Maintenance</dt>
             <dd className="text-right">
-              {formatCurrency(totalPayments.taxesHomeInsuranceAndMaintenance)}
+              <AnimatedNumber
+                to={totalPayments.taxesHomeInsuranceAndMaintenance}
+              />
             </dd>
           </div>
         </div>

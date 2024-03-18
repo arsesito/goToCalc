@@ -67,7 +67,7 @@ export const routes = {
         ppf: "/finance/ppf",
         nsc: "/finance/nsc",
         kvp: "/finance/kvp",
-        ssy: "/finance/ssy",
+        ssy: "/finance/sukanya-samriddhi-yojana",
         scss: "/finance/scss",
         epf: "/finance/epf",
         nps: "/finance/nps",
