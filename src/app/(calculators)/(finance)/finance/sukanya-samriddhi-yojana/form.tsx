@@ -32,10 +32,10 @@ const FormLoan = () => {
   const { year, month } = getCurrentYearAndMonth;
 
   const [maturityStats, setMaturityStats] = useState({
-    totalInvestment: 0,
-    totalInterest: 0,
-    totalMaturity: 0,
-    maturityEndYear: year + 21,
+    totalInvestment: 5250,
+    totalInterest: 430.49999999999994,
+    totalMaturity: 5680.5,
+    maturityEndYear: 2045,
   });
 
   const form = useForm<TypeSchemaSSY>({
