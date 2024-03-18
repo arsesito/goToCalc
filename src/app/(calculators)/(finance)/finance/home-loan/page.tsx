@@ -1,8 +1,4 @@
-"use client";
-import React, { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
+import React from "react";
 import { faqData } from "./faq";
 import {
   Accordion,
@@ -10,65 +6,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-const MAX_TRUNCATED_TEXT_LENGTH = 24;
-const MAX_LOAN_AMOUNT = 10_00_00_000;
-const MAX_INTEREST_RATE = 15;
-const MAX_LOAN_TERM = 30;
-
-const formatCurrency = (amount: number) => {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-  }).format(isNaN(amount) ? 0 : amount);
-};
-
-// INR to readable format (lakh, crore)
-const formatCurrencyReadable = (amount: number) => {
-  if (amount >= 10000000) {
-    return `₹${amount / 10000000} Cr`;
-  }
-  if (amount >= 100000) {
-    return `₹${amount / 100000} L`;
-  }
-  return amount;
-};
+import FormLoan from "./form";
 
 const HomeLoanCalculator = () => {
-  const [loanAmount, setLoanAmount] = useState<number | undefined>(undefined);
-  const [interestRate, setInterestRate] = useState<number | undefined>(
-    undefined
-  );
-  const [loanTerm, setLoanTerm] = useState<number | undefined>(undefined);
-  const [emi, setEmi] = useState<number | undefined>(undefined);
-  const [totalAmountPayable, setTotalAmountPayable] = useState<
-    number | undefined
-  >(undefined);
-  const [totalInterestPayable, setTotalInterestPayable] = useState<
-    number | undefined
-  >(undefined);
-
-  const calculateEMI = () => {
-    if (!loanAmount || !interestRate || !loanTerm) {
-      return;
-    }
-    const principal = loanAmount;
-    const rate = interestRate / 1200; // Monthly interest rate
-    const term = loanTerm * 12; // Term in months
-
-    const emiValue =
-      (principal * rate * Math.pow(1 + rate, term)) /
-      (Math.pow(1 + rate, term) - 1);
-
-    const totalAmount = emiValue * term;
-    setEmi(emiValue);
-    setTotalAmountPayable(totalAmount);
-    setTotalInterestPayable(totalAmount - principal);
-  };
-
   return (
     <div className="relative min-h-dvh">
-      <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
         <h3 className="font-semibold whitespace-nowrap tracking-tight text-2xl">
           Home loan EMI calculator
         </h3>
@@ -81,235 +24,8 @@ const HomeLoanCalculator = () => {
           loan tenure to see how these changes impact EMI and the total interest
           payable.
         </p>
-        <div className="px-4 py-6 sm:px-0 space-y-6 md:space-y-16">
-          <div className="border-4 border-dashed border-gray-200 rounded-lg">
-            <div className="p-8">
-              <div className="mt-4 space-y-6">
-                <div className="space-y-4">
-                  <h3 className="font-semibold border-b-2 pb-1 whitespace-nowrap tracking-tight text-xl">
-                    Home Loan Details
-                  </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="home-value"
-                      >
-                        Home Value
-                      </label>
-                      <Input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="home-value"
-                        placeholder="Enter home value"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={2000000}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="down-payment"
-                      >
-                        Down Payment
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="down-payment"
-                        placeholder="Enter down payment"
-                        max={100}
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={0}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="loan-amount"
-                      >
-                        Loan Amount
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="loan-amount"
-                        placeholder="Loan amount"
-                        type="number"
-                        defaultValue={20000000}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="interest-rate"
-                      >
-                        Interest Rate (%)
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="interest-rate"
-                        placeholder="Enter interest rate"
-                        step="any"
-                        required
-                        type="number"
-                        defaultValue="9.5"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="loan-tenure"
-                      >
-                        Loan Tenure (Months)
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="loan-tenure"
-                        placeholder="Enter loan tenure"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={240}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="loan-fees"
-                      >
-                        Loan Fees and Charges
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="loan-fees"
-                        placeholder="Enter loan fees"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={0}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="one-time-expenses"
-                      >
-                        One-time Expenses
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="one-time-expenses"
-                        placeholder="Enter one-time expenses"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={0}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="start-month"
-                      >
-                        Start Month
-                      </label>
-                      <input
-                        type="month"
-                        className=" h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="start-month"
-                        placeholder="Enter month"
-                        required
-                        defaultValue="2024-03"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  <h3 className="font-semibold border-b-2 pb-1 whitespace-nowrap tracking-tight text-xl">
-                    Extra Expenses
-                  </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="property-taxes"
-                      >
-                        Property Taxes (Yearly)
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="property-taxes"
-                        placeholder="Enter property taxes"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={0}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="home-insurance"
-                      >
-                        Home Insurance (Yearly)
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="home-insurance"
-                        placeholder="Enter home insurance"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={0}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="maintenance"
-                      >
-                        Maintenance (Monthly)
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="maintenance"
-                        placeholder="Enter maintenance"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={0}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <label
-                        className="font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm"
-                        htmlFor="loan-insurance"
-                      >
-                        Loan Insurance
-                      </label>
-                      <input
-                        className="flex h-10 w-full rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                        id="loan-insurance"
-                        placeholder="Enter loan insurance"
-                        min={0}
-                        required
-                        type="number"
-                        defaultValue={0}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6">
-                  <Button className="w-full" onClick={calculateEMI}>
-                    Calculate
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="px-4-- py-6 sm:px-0 space-y-6 md:space-y-16">
+          <FormLoan />
           <Article />
           <div className="bg-white rounded-lg mt-8">
             {faqData.map(({ acceptedAnswer, name }, index) => (
@@ -334,111 +50,18 @@ const HomeLoanCalculator = () => {
 export default HomeLoanCalculator;
 
 const Article = () => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  const onApply = async () => {
-    setIsLoading(true);
-    // 20 seconds delay to simulate the form submission
-    await new Promise((resolve) => setTimeout(resolve, 20000));
-    setIsLoading(false);
-    window.open(
-      "https://docs.google.com/forms/d/e/1FAIpQLSdJnWzc7g0x1MSI5YqvPPZmRrLnNUlEKsNidppYCWKFQ3DFsw/viewform"
-    );
-    setIsLoaded(true);
-  };
   return (
     <div className="prose prose-headings:font-cal max-w-none">
       <section id="blockText" className="col">
         <div className="calculator-about">
-          {/* <h2>Table of Contents</h2>
-          <ol>
-            <li>
-              <a href="#mortgage-definition-1">Mortgage Definition</a>
-            </li>
-            <li>
-              <a href="#how-mortgages-work-2">How Mortgages Work</a>
-            </li>
-            <li>
-              <a href="#the-mortgage-process-3">The Mortgage Process</a>
-            </li>
-            <li>
-              <a href="#types-of-mortgages-4">Types of Mortgages</a>
-              <ol style={{ paddingTop: "10px", listStyleType: "upper-roman" }}>
-                <li>
-                  <a href="#adjustable-rate-5">Adjustable-Rate</a>
-                </li>
-                <li>
-                  <a href="#interest-only-6">Interest-Only</a>
-                </li>
-                <li>
-                  <a href="#fixed-rate-7">Fixed-Rate</a>
-                </li>
-                <li>
-                  <a href="#reverse-mortgages-8">Reverse Mortgages</a>
-                </li>
-              </ol>
-            </li>
-            <li>
-              <a href="#current-average-mortgage-rates-9">
-                Current Average Mortgage Rates
-              </a>
-            </li>
-            <li>
-              <a href="#payments-included-in-a-mortgage-10">
-                Payments Included in a Mortgage
-              </a>
-              <ol style={{ paddingTop: "10px", listStyleType: "upper-roman" }}>
-                <li>
-                  <a href="#principal-11">Principal</a>
-                </li>
-                <li>
-                  <a href="#interest-12">Interest</a>
-                </li>
-                <li>
-                  <a href="#taxes-13">Taxes</a>
-                </li>
-                <li>
-                  <a href="#insurance-14">Insurance</a>
-                </li>
-              </ol>
-            </li>
-            <li>
-              <a href="#how-to-find-the-best-mortgage-15">
-                How to Find the Best Mortgage
-              </a>
-            </li>
-            <li>
-              <a href="#how-to-qualify-for-a-mortgage-16">
-                How to Qualify for a Mortgage
-              </a>
-            </li>
-            <li>
-              <a href="#important-mortgage-terminology-to-know-17">
-                Important Mortgage Terminology to Know
-              </a>
-            </li>
-            <li>
-              <a href="#example-of-calculating-a-mortgage-in-the-u-s-18">
-                Example of Calculating a Mortgage in the U.S.
-              </a>
-            </li>
-          </ol> */}
-          {/* 
-          <p className="calculator-illustration">
-            <img
-              src="/finance/home-loan/assets/images/illustration-1.svg"
-              alt="Home Loan Calculator"
-            />
-          </p> */}
           <div className="calculator-about__wrapper">
             <p>
-              Whether you’re a first-time homebuyer or refinancing an existing
-              home, a mortgage calculator can help you understand your monthly
-              payments. Understanding how your down payment, interest rate,
-              term, property location, and other factors will affect the monthly
-              cost is vital. Keep reading to learn more about the mortgage
-              payment calculator and why to use one.
+              Whether you&apos;re a first-time homebuyer or refinancing an
+              existing home, a mortgage calculator can help you understand your
+              monthly payments. Understanding how your down payment, interest
+              rate, term, property location, and other factors will affect the
+              monthly cost is vital. Keep reading to learn more about the
+              mortgage payment calculator and why to use one.
             </p>
             <h2>
               Mortgage Definition
@@ -454,39 +77,6 @@ const Article = () => {
               borrower consents to make regular payments to a lender over time
               for the loan principal and interest.
             </p>
-            <Button
-              variant={"destructive"}
-              className="text-medium mx-auto block rounded-full text-white font-medium"
-              size={"lg"}
-              onClick={onApply}
-            >
-              {isLoading ? (
-                <>
-                  <span className="flex items-center gap-2">
-                    <Loader2 className="animate-spin h-5 w-5" />
-                    <span>Loading...</span>
-                  </span>
-                </>
-              ) : (
-                "Apply Here"
-              )}
-            </Button>
-            {isLoaded ? (
-              <p className="text-black">
-                Thank you for applying. You will be redirected to the
-                application form. If you are not redirected,{" "}
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSdJnWzc7g0x1MSI5YqvPPZmRrLnNUlEKsNidppYCWKFQ3DFsw/viewform"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-primary-600 underline"
-                >
-                  click here
-                </a>
-              </p>
-            ) : (
-              ""
-            )}
             <p>
               Applying for a mortgage is typically done through a lender. This
               person will check to ensure the buyer meets all requirements,
@@ -548,16 +138,16 @@ const Article = () => {
             <p>
               Upon approval, the lender offers the borrower a mortgage for a
               specified amount and interest rate. The process can be started
-              while you’re still shopping for a home through a preapproval or
-              after you’ve already found one. Checking with lenders to ensure
-              you’re pre-approved is an effective way to better position
+              while you&apos;re still shopping for a home through a preapproval or
+              after you&apos;ve already found one. Checking with lenders to ensure
+              you&apos;re pre-approved is an effective way to better position
               yourself in the housing market. When a buyer has a preapproval
               letter, it tells the seller that the person has the funds to
               support their offer.
             </p>
             <p>
               After the buyer and seller agree on terms, there will be a meeting
-              for closing. Sometimes the homebuyers attend, and sometimes it’s
+              for closing. Sometimes the homebuyers attend, and sometimes it&apos;s
               just their representatives. The closing process is when the
               borrower pays the down payment, and the seller transfers ownership
               to the buyer and receives their money. The buyer may need to sign
@@ -590,7 +180,7 @@ const Article = () => {
               not have the credit scores, down payments, or income to qualify
               for conventional home loans.
             </p>
-            <p>Here’s a closer look at the most common mortgage types:</p>
+            <p>Here&apos;s a closer look at the most common mortgage types:</p>
             <h3>
               Adjustable-Rate
               <a
@@ -618,7 +208,7 @@ const Article = () => {
             <p>
               Interest-only home loans are less common than other types and
               often involve complex mortgage amortization schedules that are
-              best for sophisticated borrowers. Beware that it’s not uncommon
+              best for sophisticated borrowers. Beware that it&apos;s not uncommon
               for these loans to require a large balloon payment at the end of
               your term.
             </p>
@@ -635,7 +225,7 @@ const Article = () => {
             </h3>
             <p>
               This is one of the most popular mortgage types because borrowers
-              know precisely what they’ll pay each month. After the loan is
+              know precisely what they&apos;ll pay each month. After the loan is
               originated and the interest rate is locked in, it will not change
               until the end of the loan or until you refinance. Though these
               loans are great for budgeting your monthly bills, you will not
@@ -653,7 +243,7 @@ const Article = () => {
               Of all the available mortgages, these are the most unique. They
               are designed for people over 62 who want to convert a portion of
               their home equity into cash. These financial instruments allow
-              homeowners to borrow against their home’s value and receive the
+              homeowners to borrow against their home&apos;s value and receive the
               payment in one lump sum, a line of credit, or fixed monthly
               payments. The remaining loan balance comes due when the borrower
               sells the home, permanently moves from it or passes away.
@@ -666,7 +256,7 @@ const Article = () => {
               />
             </h2>
             <p>
-              The amount you’ll pay for a mortgage depends on the type you
+              The amount you&apos;ll pay for a mortgage depends on the type you
               choose, the term, interest rates, and discount points paid.
               Understanding that interest rates can vary from lender to lender
               or from week to week is crucial, so be sure to check out more of
@@ -676,7 +266,7 @@ const Article = () => {
               In 2020, mortgage rates in the U.S. reached near-record lows, with
               the average rate falling around 2.66 percent for a 30-year fixed
               rate. Mortgage rates remained rather low through 2021 but began to
-              trend upward during the last month of the year. Here’s a look at
+              trend upward during the last month of the year. Here&apos;s a look at
               home loan interest rates as of September 2022:
             </p>
             <ul>
@@ -706,7 +296,7 @@ const Article = () => {
             </h3>
             <p>
               Each monthly mortgage payment includes a specific amount that goes
-              straight to the loan’s principal balance. Mortgages are
+              straight to the loan&apos;s principal balance. Mortgages are
               structured, so the principal payments begin low and increase with
               each completed payment. Hence, payments made over the first
               several years have more applied toward interest than the
@@ -727,9 +317,9 @@ const Article = () => {
               higher the monthly mortgage payments.
             </p>
             <p>
-              It’s vital to mention that higher interest rates will reduce the
+              It&apos;s vital to mention that higher interest rates will reduce the
               overall amount you can borrow, while lower rates will increase the
-              amount. For our example, let’s say the interest rate on the
+              amount. For our example, let&apos;s say the interest rate on the
               $100,000 principal is 6 percent. The combined interest and
               principal on a 30-year loan would be right around $600, depending
               on your location. However, if the $100,000 loan had a 9 percent
@@ -775,8 +365,8 @@ const Article = () => {
             <p>
               Since this insurance decreases the risk of default on the loan,
               PMI allows lenders to sell the mortgage to investors. The PMI
-              ensures that the investor’s debt investment will be recovered. The
-              coverage can be dropped after the borrower’s home has a minimum of
+              ensures that the investor&apos;s debt investment will be recovered. The
+              coverage can be dropped after the borrower&apos;s home has a minimum of
               20% equity.
             </p>
             <p>
@@ -801,7 +391,7 @@ const Article = () => {
             <p>
               When shopping for the best mortgage, be sure to use a free
               mortgage calculator to help compare estimated payments based on
-              the mortgage type, down payment, and interest rate. It’s also a
+              the mortgage type, down payment, and interest rate. It&apos;s also a
               great tool to help you decide how much home you can comfortably
               afford.
             </p>
@@ -844,7 +434,7 @@ const Article = () => {
             <p>
               Saying yes to just one of these factors does not automatically
               count you out. For example, with a credit score, some home loan
-              types allow you to have as low as 580. However, if you’ve answered
+              types allow you to have as low as 580. However, if you&apos;ve answered
               yes to multiple questions on the list, it may be best to work on
               those points before applying with a lender.
             </p>
@@ -862,9 +452,9 @@ const Article = () => {
             </p>
             <ul>
               <li>
-                Home Price: The dollar amount you’ll need to pay for the house.
+                Home Price: The dollar amount you&apos;ll need to pay for the house.
               </li>
-              <li>Down Payment: The money given to the home’s seller.</li>
+              <li>Down Payment: The money given to the home&apos;s seller.</li>
               <li>
                 Loan Amount: The amount that will be financed to buy the home.
                 You deduct the down payment amount from the home price to find
@@ -884,7 +474,7 @@ const Article = () => {
               />
             </h2>
             <p>
-              Let’s suppose that the home you want to buy is $100,000. The
+              Let&apos;s suppose that the home you want to buy is $100,000. The
               lender offers you a loan for 30 years at 6 percent interest. To
               determine your monthly mortgage payments, use the free mortgage
               calculator and input this data:
@@ -896,7 +486,7 @@ const Article = () => {
               <li>Zip Code: We used 90005 for our example</li>
             </ul>
             <p>
-              As you’ll see, the monthly payment on an $80,000 loan would be
+              As you&apos;ll see, the monthly payment on an $80,000 loan would be
               $622.90.
             </p>
           </div>

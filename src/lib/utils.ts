@@ -29,6 +29,24 @@ export const generateTitle = (
     SEO_SEEDS[Math.floor(Math.random() * SEO_SEEDS.length)]
   } ${category.slice(0, category.length - 1)} tool`;
 };
+export const formatCurrency = (amount: number) => {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(isNaN(amount) ? 0 : amount);
+};
+
+export const formatCurrencyReadable = (amount: number) => {
+  // INR to readable format (lakh, crore)
+  if (amount >= 10000000) {
+    return `₹${amount / 10000000} Cr`;
+  }
+  if (amount >= 100000) {
+    return `₹${amount / 100000} L`;
+  }
+  return amount;
+};
 interface AgeCalculation {
   years: number;
   months: number;
@@ -163,3 +181,12 @@ function formatBirthdayCountdown(now: Date, birthday: Date): string {
 
   return `${days} days, ${hours} hours and ${minutes} minutes`;
 }
+
+
+export const getCurrentYearAndMonth = () => {
+  const currentDate = new Date();
+  const currentYear = currentDate.getFullYear();
+  // January is month 0, so we add 1 to get the correct month
+  const currentMonth = currentDate.getMonth() + 1;
+  return { year: currentYear, month: currentMonth };
+};

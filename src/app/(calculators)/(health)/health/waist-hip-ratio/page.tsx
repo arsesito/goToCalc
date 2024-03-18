@@ -90,8 +90,8 @@ const WaistToHipRatioCalculator = () => {
 
   return (
     <div className="relative min-h-dvh">
-      <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8">
-        <div className="px-4 py-6 sm:px-0 space-y-6 md:space-y-16">
+      <div className="max-w-4xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
+        <div className="px-4-- py-6 sm:px-0 space-y-6 md:space-y-16">
           <div className="border-4 border-dashed border-gray-200 rounded-lg">
             <div className="flex flex-col md:flex-row">
               <div className="md:w-1/2 p-8">
