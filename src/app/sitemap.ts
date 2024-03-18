@@ -1,33 +1,60 @@
-import { navItems } from "@/lib/constant";
+import { routes } from "@/config/routes";
 import { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const nav = navItems.left.map((item) => ({
-    url: `https://gotocalc.com${item.href}`,
-    lastModified: new Date(),
-    changeFrequency: "daily",
-    priority: 0.8,
-  })) as MetadataRoute.Sitemap;
+type RoutePaths = {
+  [key: string]: string | RoutePaths;
+};
 
+const baseUrl = "https://gotocalc.com";
+
+const createSitemapObject = (path: string): any => ({
+  url: `${baseUrl}${path}`,
+  lastModified: new Date(),
+  changeFrequency: "hourly",
+  priority: 0.8,
+});
+
+const transformRoutesToSitemap = (
+  routes: RoutePaths,
+  basePath: string = ""
+): any[] => {
+  let sitemapObjects: any[] = [];
+
+  Object.entries(routes).forEach(([key, value]) => {
+    if (typeof value === "string") {
+      // Base case: value is a string (URL path)
+      sitemapObjects.push(createSitemapObject(value));
+    } else if (typeof value === "object" && !Array.isArray(value)) {
+      // Recursive case: value is a nested object
+      sitemapObjects = sitemapObjects.concat(
+        transformRoutesToSitemap(value as RoutePaths, key)
+      );
+    }
+  });
+
+  return sitemapObjects;
+};
+
+const includedRoutes = routes;
+// delete homepage from sitemap
+if ("homepage" in includedRoutes) {
+  delete includedRoutes["homepage" as keyof typeof includedRoutes];
+}
+// delete sitemap from sitemap
+if ("sitemap" in includedRoutes) {
+  delete includedRoutes["sitemap" as keyof typeof includedRoutes];
+}
+
+const sitemapData = transformRoutesToSitemap(includedRoutes);
+
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       changeFrequency: "weekly",
       url: "https://gotocalc.com",
       lastModified: new Date(),
-      priority: 0.8,
+      priority: 1.0,
     },
-    ...nav,
-    {
-      changeFrequency: "hourly",
-      url: "https://gotocalc.com/finance/sip-calculator",
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      changeFrequency: "hourly",
-      url: "https://gotocalc.com/general/percentage-calculator",
-      lastModified: new Date(),
-      priority: 0.8,
-    },
+    ...sitemapData,
   ];
 }
