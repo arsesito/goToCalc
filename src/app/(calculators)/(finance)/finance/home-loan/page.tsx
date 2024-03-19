@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { faqData } from "./faq";
 import {
   Accordion,
@@ -7,8 +7,28 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import FormLoan from "./form";
+// http://localhost:3000/finance/home-loan?homeValue=2000000&downPayment=0&loanAmount=2000000&interestRate=9.5&loanTerm=60&loanFee=0&oneTimeExpenses=0&propertyTax=0&homeInsurance=0&maintanance=0&loanInsurance=0
+const HomeLoanCalculator = ({
+  params,
+  searchParams,
+}: {
+  params: { id: string };
+  searchParams: {
+    homeValue: string;
+    downPayment: string;
+    loanAmount: string;
+    interestRate: string;
+    loanTerm: string;
+    loanFee: string;
+    oneTimeExpenses: string;
+    propertyTax: string;
+    homeInsurance: string;
+    maintanance: string;
+    loanInsurance: string;
+  };
+}) => {
+  console.log(searchParams);
 
-const HomeLoanCalculator = () => {
   return (
     <div className="relative min-h-dvh">
       <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
@@ -25,7 +45,9 @@ const HomeLoanCalculator = () => {
           payable.
         </p>
         <div className="px-4-- py-6 sm:px-0 space-y-6 md:space-y-16">
-          <FormLoan />
+          <Suspense>
+            <FormLoan />
+          </Suspense>
           <Article />
           <div className="bg-white rounded-lg mt-8">
             {faqData.map(({ acceptedAnswer, name }, index) => (
@@ -138,22 +160,22 @@ const Article = () => {
             <p>
               Upon approval, the lender offers the borrower a mortgage for a
               specified amount and interest rate. The process can be started
-              while you&apos;re still shopping for a home through a preapproval or
-              after you&apos;ve already found one. Checking with lenders to ensure
-              you&apos;re pre-approved is an effective way to better position
-              yourself in the housing market. When a buyer has a preapproval
-              letter, it tells the seller that the person has the funds to
-              support their offer.
+              while you&apos;re still shopping for a home through a preapproval
+              or after you&apos;ve already found one. Checking with lenders to
+              ensure you&apos;re pre-approved is an effective way to better
+              position yourself in the housing market. When a buyer has a
+              preapproval letter, it tells the seller that the person has the
+              funds to support their offer.
             </p>
             <p>
               After the buyer and seller agree on terms, there will be a meeting
-              for closing. Sometimes the homebuyers attend, and sometimes it&apos;s
-              just their representatives. The closing process is when the
-              borrower pays the down payment, and the seller transfers ownership
-              to the buyer and receives their money. The buyer may need to sign
-              additional mortgage paperwork, and the lender may collect
-              origination fees for the loan. At times, these fees come in the
-              form of mortgage points.
+              for closing. Sometimes the homebuyers attend, and sometimes
+              it&apos;s just their representatives. The closing process is when
+              the borrower pays the down payment, and the seller transfers
+              ownership to the buyer and receives their money. The buyer may
+              need to sign additional mortgage paperwork, and the lender may
+              collect origination fees for the loan. At times, these fees come
+              in the form of mortgage points.
             </p>
             <h2>
               Types of Mortgages
@@ -208,9 +230,9 @@ const Article = () => {
             <p>
               Interest-only home loans are less common than other types and
               often involve complex mortgage amortization schedules that are
-              best for sophisticated borrowers. Beware that it&apos;s not uncommon
-              for these loans to require a large balloon payment at the end of
-              your term.
+              best for sophisticated borrowers. Beware that it&apos;s not
+              uncommon for these loans to require a large balloon payment at the
+              end of your term.
             </p>
             <p>
               This mortgage type caused many homeowners to face financial
@@ -243,8 +265,8 @@ const Article = () => {
               Of all the available mortgages, these are the most unique. They
               are designed for people over 62 who want to convert a portion of
               their home equity into cash. These financial instruments allow
-              homeowners to borrow against their home&apos;s value and receive the
-              payment in one lump sum, a line of credit, or fixed monthly
+              homeowners to borrow against their home&apos;s value and receive
+              the payment in one lump sum, a line of credit, or fixed monthly
               payments. The remaining loan balance comes due when the borrower
               sells the home, permanently moves from it or passes away.
             </p>
@@ -266,8 +288,8 @@ const Article = () => {
               In 2020, mortgage rates in the U.S. reached near-record lows, with
               the average rate falling around 2.66 percent for a 30-year fixed
               rate. Mortgage rates remained rather low through 2021 but began to
-              trend upward during the last month of the year. Here&apos;s a look at
-              home loan interest rates as of September 2022:
+              trend upward during the last month of the year. Here&apos;s a look
+              at home loan interest rates as of September 2022:
             </p>
             <ul>
               <li>Fixed-rate 30-year mortgage: 6.89%</li>
@@ -317,10 +339,10 @@ const Article = () => {
               higher the monthly mortgage payments.
             </p>
             <p>
-              It&apos;s vital to mention that higher interest rates will reduce the
-              overall amount you can borrow, while lower rates will increase the
-              amount. For our example, let&apos;s say the interest rate on the
-              $100,000 principal is 6 percent. The combined interest and
+              It&apos;s vital to mention that higher interest rates will reduce
+              the overall amount you can borrow, while lower rates will increase
+              the amount. For our example, let&apos;s say the interest rate on
+              the $100,000 principal is 6 percent. The combined interest and
               principal on a 30-year loan would be right around $600, depending
               on your location. However, if the $100,000 loan had a 9 percent
               interest rate, the monthly mortgage payment would be closer to
@@ -365,9 +387,9 @@ const Article = () => {
             <p>
               Since this insurance decreases the risk of default on the loan,
               PMI allows lenders to sell the mortgage to investors. The PMI
-              ensures that the investor&apos;s debt investment will be recovered. The
-              coverage can be dropped after the borrower&apos;s home has a minimum of
-              20% equity.
+              ensures that the investor&apos;s debt investment will be
+              recovered. The coverage can be dropped after the borrower&apos;s
+              home has a minimum of 20% equity.
             </p>
             <p>
               Though Interest, principal, taxes, and insurance account for most
@@ -391,8 +413,8 @@ const Article = () => {
             <p>
               When shopping for the best mortgage, be sure to use a free
               mortgage calculator to help compare estimated payments based on
-              the mortgage type, down payment, and interest rate. It&apos;s also a
-              great tool to help you decide how much home you can comfortably
+              the mortgage type, down payment, and interest rate. It&apos;s also
+              a great tool to help you decide how much home you can comfortably
               afford.
             </p>
             <p>
@@ -434,9 +456,9 @@ const Article = () => {
             <p>
               Saying yes to just one of these factors does not automatically
               count you out. For example, with a credit score, some home loan
-              types allow you to have as low as 580. However, if you&apos;ve answered
-              yes to multiple questions on the list, it may be best to work on
-              those points before applying with a lender.
+              types allow you to have as low as 580. However, if you&apos;ve
+              answered yes to multiple questions on the list, it may be best to
+              work on those points before applying with a lender.
             </p>
             <h2>
               Important Mortgage Terminology to Know
@@ -452,7 +474,8 @@ const Article = () => {
             </p>
             <ul>
               <li>
-                Home Price: The dollar amount you&apos;ll need to pay for the house.
+                Home Price: The dollar amount you&apos;ll need to pay for the
+                house.
               </li>
               <li>Down Payment: The money given to the home&apos;s seller.</li>
               <li>
@@ -486,8 +509,8 @@ const Article = () => {
               <li>Zip Code: We used 90005 for our example</li>
             </ul>
             <p>
-              As you&apos;ll see, the monthly payment on an $80,000 loan would be
-              $622.90.
+              As you&apos;ll see, the monthly payment on an $80,000 loan would
+              be $622.90.
             </p>
           </div>
         </div>

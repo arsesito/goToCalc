@@ -1,16 +1,9 @@
 "use client";
-import React, {
-  FC,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { AnimatePresence, animate, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SchemaLoan, TypeSchemaLoan } from "@/lib/schema/loan.schema";
 import {
@@ -39,8 +32,8 @@ import {
 } from "@/lib/logic/emi";
 import { formatCurrency } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
-import useNumberAnimation from "@/hooks/useNumberAnimation";
 import AnimatedNumber from "@/components/animated-text";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const INITIAL_REPAYMENT_SCHEDULE: Schedule = {
   "2024": {
@@ -689,11 +682,6 @@ const FormLoan = () => {
     taxesHomeInsuranceAndMaintenance: 0,
   });
 
-  const animatedValue = useNumberAnimation(
-    monthlyExpenses.principalAndInterest,
-    300
-  );
-
   const getCurrentYearAndMonth = useMemo(() => {
     const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
@@ -727,8 +715,49 @@ const FormLoan = () => {
     },
   });
 
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const createQueryString = useCallback(
+    (name: string, value: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set(name, value);
+
+      return params.toString();
+    },
+    [searchParams]
+  );
+
   const calculateLoan = useCallback((data: TypeSchemaLoan) => {
-    console.log(data);
+    // console.log(data);
+    router.push(
+      pathname +
+      "?" +
+      createQueryString("homeValue", data.loanDetails.homeValue.toString()) +
+      "&" +
+      createQueryString("loanAmount", data.loanDetails.loanAmount.toString()) +
+      "&" +
+      createQueryString("downPayment", data.loanDetails.downPayment.toString()) +
+      "&" +
+      createQueryString("interestRate", data.loanDetails.interestRate.toString()) +
+      "&" +
+      createQueryString("loanTerm", data.loanDetails.loanTerm.toString()) +
+      "&" +
+      createQueryString("loanFee", data.loanDetails.loanFee.toString()) +
+      "&" +
+      createQueryString("oneTimeExpenses", data.loanDetails.oneTimeExpenses.toString()) +
+      "&" +
+      createQueryString("startDateTime", data.loanDetails.startDateTime.toString()) +
+      "&" +
+      createQueryString("propertyTax", data.extraExpenses.propertyTax.toString()) +
+      "&" +
+      createQueryString("homeInsurance", data.extraExpenses.homeInsurance.toString()) +
+      "&" +
+      createQueryString("maintanance", data.extraExpenses.maintanance.toString()) +
+      "&" +
+      createQueryString("loanInsurance", data.extraExpenses.loanInsurance.toString())
+    );
+
     const emi = calculateEMI(
       data.loanDetails.loanAmount,
       parseFloat(data.loanDetails.interestRate),
@@ -792,6 +821,7 @@ const FormLoan = () => {
     );
 
     setRepaymentSchedule(loanSchedule);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const rowVariants = {

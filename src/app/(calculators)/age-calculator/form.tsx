@@ -46,14 +46,15 @@ const AgeCalculatorForm = () => {
   );
 
   const [result, setResult] = useState<DobCalculatorResult>({
-    age: "24 years 2 months 9 days 7 hours 52 minutes",
-    bornDate: "Saturday, 1 January 2000 at 7:00 am",
-    nextBirthday: "296 days, 9 hours and 6 minutes",
-    totalDays: 8835,
+    age: "24 years 2 months 18 days 0 hours -23 minutes",
+    bornDate: "Saturday, 1 January 2000 at 5:30 pm",
+    nextBirthday: "287 days, 6 hours and 51 minutes",
+    totalDays: 8843,
   });
 
   const calculateAge = useCallback(() => {
     const res = dobCalculator(dob, birthTime, timezone);
+    console.log(res);
     setResult(res);
   }, [dob, birthTime, timezone]);
 
@@ -71,7 +72,6 @@ const AgeCalculatorForm = () => {
   //   }
   // }, [calculateAge, timezone]);
 
-  console.log("He");
 
   return (
       <div className="relative min-h-dvh">
@@ -119,8 +119,17 @@ const AgeCalculatorForm = () => {
                             type="time"
                             // defaultValue={birthTime?.toLocaleTimeString()}
                             value={birthTime?.toLocaleTimeString()}
-                            onChange={(e) => {
-                              setBirthTime(e.target.valueAsDate as Date);
+                          onChange={(e) => {
+                            const current = e.target.valueAsDate
+                            
+                            if (dob) {
+                              const [year, month, day] = dob.toISOString().split("T")[0].split("-");
+                              const [hour, minute] = e.target.value.split(":");
+                              const newDate = new Date(`${year}-${month}-${day}T${hour}:${minute}:00`);
+                              setBirthTime(newDate);
+                            }
+
+                              // setBirthTime(e.target.valueAsDate as Date);
                             }}
                           />
                         </div>

@@ -71,6 +71,11 @@ export const dobCalculator = (
 ): DobCalculatorResult => {
   console.log({ dob, time, timeZone });
 
+  // merge dob and time
+  dob.setHours(time.getHours());
+  dob.setMinutes(time.getMinutes());
+  dob.setSeconds(time.getSeconds());
+
   // Convert time to UTC offset
   const utcOffset =
     new Date(time.toLocaleString("en-US", { timeZone })).getTime() -
@@ -93,6 +98,7 @@ export const dobCalculator = (
 
   // Format outputs
   const ageString = formatAge(ageDiff);
+
   const bornDate = formatDate(dobDate);
   const birthdayString = formatBirthdayCountdown(now, nextBirthday);
 
@@ -181,7 +187,6 @@ function formatBirthdayCountdown(now: Date, birthday: Date): string {
 
   return `${days} days, ${hours} hours and ${minutes} minutes`;
 }
-
 
 export const getCurrentYearAndMonth = () => {
   const currentDate = new Date();
