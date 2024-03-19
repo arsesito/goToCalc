@@ -51,11 +51,16 @@ const INTEREST_RATES = [
   },
 ];
 
-const MOST_RECENT_INTEREST_RATE =
-  INTEREST_RATES[INTEREST_RATES.length - 1];
+const MOST_RECENT_INTEREST_RATE = INTEREST_RATES[INTEREST_RATES.length - 1];
 
 const SchemaSSY = z.object({
-  yearlyContribution: z.number().int().positive(),
+  yearlyContribution: z
+    .number()
+    .min(250, {
+      message: "Minimum yearly contribution is ₹250",
+    })
+    .int()
+    .positive(),
   girlAge: z.number().int().positive(),
   // year
   startPeriod: z.string().regex(/^\d{4}-\d{2}$/),

@@ -12,7 +12,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Schedule } from "@/lib/logic/emi";
 import AnimatedNumber from "@/components/animated-text";
 import {
   MOST_RECENT_INTEREST_RATE,
@@ -20,7 +19,7 @@ import {
   TypeSchemaSSY,
 } from "@/lib/schema/ssy.schema";
 
-const FormLoan = () => {
+const FormSSY = () => {
   const getCurrentYearAndMonth = useMemo(() => {
     const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
@@ -145,7 +144,7 @@ const FormLoan = () => {
                 {/* fixed interest rate info */}
                 <div className="pb-2">
                   <dt>
-                    <span className="font-normal text-sm">Interest Rate</span>
+                    <span className="text-sm font-semibold">Interest Rate</span>
                   </dt>
                   <dd>
                     <span className="text-sm">
@@ -314,4 +313,4 @@ const FormLoan = () => {
   );
 };
 
-export default FormLoan;
+export default FormSSY;

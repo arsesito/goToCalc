@@ -1,74 +1,74 @@
 export const faqData = [
   {
     "@type": "Question",
-    name: "What is a Home Loan?",
+    name: "What is the Sukanya Samriddhi Yojana (SSY)?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "A home loan, also known as a mortgage, is a type of loan provided by financial institutions to individuals or families to purchase a residential property. The borrower repays the loan amount along with interest over a predetermined period.",
+      text: "Sukanya Samriddhi Yojana (SSY) is a government-backed savings scheme targeted at the parents or legal guardians of girl children in India. It aims to encourage saving for the future education and marriage expenses of girl children.",
     },
   },
   {
     "@type": "Question",
-    name: "How is Home Loan EMI Calculated?",
+    name: "Who is eligible to open an SSY account?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "Home loan EMI (Equated Monthly Installment) is calculated using a formula that takes into account the loan amount, interest rate, and loan tenure. The formula is EMI = [P x R x (1+R)^N] / [(1+R)^N-1], where P is the principal loan amount, R is the monthly interest rate, and N is the number of monthly installments.",
+      text: "An SSY account can be opened by the parents or legal guardians for a girl child who is less than 10 years old at the time of account opening. Each girl child is allowed to have only one SSY account in her name.",
     },
   },
   {
     "@type": "Question",
-    name: "What Factors Affect Home Loan Eligibility?",
+    name: "What is the maximum age limit for a girl child to be eligible for SSY?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "Several factors affect home loan eligibility, including the applicant's income, credit score, age, employment status, existing financial obligations, and the property's value.",
+      text: "The maximum age limit for a girl child to be eligible for an SSY account is 10 years from the date of birth. However, a one-year grace period from the launch date of the scheme was initially provided, allowing girls who were slightly older at the time of the scheme's announcement to also qualify.",
     },
   },
   {
     "@type": "Question",
-    name: "What Documents are Required to Apply for a Home Loan?",
+    name: "How much can be deposited in an SSY account annually?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "The documents required to apply for a home loan typically include proof of identity, address proof, income documents (such as salary slips, income tax returns), property documents, and bank statements.",
+      text: "The minimum annual deposit for an SSY account is ₹250, and the maximum deposit limit is ₹1.5 lakh in a financial year. Deposits can be made in multiples of ₹50 beyond the minimum amount.",
     },
   },
   {
     "@type": "Question",
-    name: "Can I Prepay or Foreclose my Home Loan?",
+    name: "What are the tax benefits of the SSY scheme?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "Yes, most home loan lenders allow borrowers to prepay or foreclose their loans. However, certain lenders may impose prepayment charges or penalties. It's advisable to check the terms and conditions of the loan agreement.",
+      text: "Deposits made into an SSY account are eligible for tax deductions under Section 80C of the Income Tax Act, up to a limit of ₹1.5 lakh per annum. Additionally, the interest earned on the deposits and the maturity amount are tax-free.",
     },
   },
   {
     "@type": "Question",
-    name: "What is the Difference Between Fixed and Floating Interest Rates?",
+    name: "Can the SSY account be transferred from one bank/post office to another?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "In a fixed interest rate home loan, the interest rate remains constant throughout the loan tenure, providing stability in monthly repayments. In contrast, a floating interest rate home loan has an interest rate that fluctuates based on market conditions, potentially resulting in variable monthly payments.",
+      text: "Yes, the SSY account can be freely transferred from one authorized bank or post office to another across India. This transfer is usually free of charge if it's due to a change of the account holder's residence. Otherwise, a small fee may apply.",
     },
   },
   {
     "@type": "Question",
-    name: "How Can I Improve my Home Loan Eligibility?",
+    name: "What happens if the minimum annual deposit is not made in an SSY account?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "To improve home loan eligibility, consider increasing your income, reducing existing debts, maintaining a good credit score, and adding a co-applicant with a stable income. Additionally, choosing a property with a high resale value and a lower loan-to-value ratio can enhance eligibility.",
+      text: "If the minimum annual deposit of ₹250 is not made, the SSY account will become inactive. It can be reactivated by paying a penalty of ₹50 along with the minimum required deposit for the years of inactivity.",
     },
   },
   {
     "@type": "Question",
-    name: "What is Loan-to-Value (LTV) Ratio?",
+    name: "When can withdrawals be made from an SSY account?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "Loan-to-Value (LTV) ratio is the ratio of the loan amount to the appraised value of the property. It indicates the percentage of the property's value that is financed by the loan. A lower LTV ratio implies a lower risk for the lender.",
+      text: "Partial withdrawals are allowed for the account holder's higher education once she reaches the age of 18 or completes the 10th standard, whichever is earlier. Withdrawals are limited to 50% of the account balance at the end of the previous financial year.",
     },
   },
   {
     "@type": "Question",
-    name: "Are There Any Tax Benefits Available for Home Loans?",
+    name: "How can I calculate the future value of my SSY investment?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "Yes, home loan borrowers can avail tax benefits under the Income Tax Act, such as deductions on the principal amount repaid (under Section 80C) and on the interest paid (under Section 24). Additionally, first-time home buyers may qualify for additional benefits under Section 80EEA.",
+      text: "To estimate the future value of your SSY investment, you can use our online SSY calculator available at [SSY Calculator](http://localhost:3000/finance/sukanya-samriddhi-yojana). Just input the amount you plan to invest annually, and the calculator will provide you with an estimated maturity amount based on current interest rates.",
     },
   },
 ];

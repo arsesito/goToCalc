@@ -10,6 +10,9 @@ import { Provider } from "@/provider";
 import localFont from "next/font/local";
 import Script from "next/script";
 import type { Metadata } from "next";
+import { routes } from "@/config/routes";
+import { websiteSchema } from "@/config/schema/websiteSchema";
+import { breadcrumbSchema } from "@/config/schema/breadcrumbSchema";
 
 const GTM_ID = "GTM-NVQH2SPN";
 
@@ -78,6 +81,24 @@ export default function RootLayout({ children }: RootLayoutProps) {
             crossOrigin="anonymous"
           />
         ) : null}
+
+        <Script
+          id="WebSiteSchema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema),
+          }}
+        />
+
+        {/* BreadcrumbList */}
+        <Script
+          id="BreadcrumbSchema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbSchema),
+          }}
+        />
+
         <head />
         <body
           className={cn(
