@@ -1,4 +1,5 @@
 import { routes } from "@/config/routes";
+import { geBanks } from "@/lib/banks";
 import { MetadataRoute } from "next";
 
 type RoutePaths = {
@@ -7,12 +8,30 @@ type RoutePaths = {
 
 const baseUrl = "https://gotocalc.com";
 
-const createSitemapObject = (path: string): any => ({
+const createSitemapObject = (
+  path: string,
+  frequency:
+    | "always"
+    | "hourly"
+    | "daily"
+    | "weekly"
+    | "monthly"
+    | "yearly"
+    | "never"
+    | undefined = "hourly"
+): MetadataRoute.Sitemap[0] => ({
   url: `${baseUrl}${path}`,
   lastModified: new Date(),
-  changeFrequency: "hourly",
+  changeFrequency: frequency,
   priority: 0.8,
 });
+
+const generateBankSitemapEntries = () => {
+  return geBanks.map((bank) => {
+    const path = `/finance/loan/${bank.slug}`;
+    return createSitemapObject(path, "daily");
+  });
+};
 
 const transformRoutesToSitemap = (
   routes: RoutePaths,
@@ -46,6 +65,7 @@ if ("sitemap" in includedRoutes) {
 }
 
 const sitemapData = transformRoutesToSitemap(includedRoutes);
+const bankSitemapData = generateBankSitemapEntries();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -56,5 +76,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     ...sitemapData,
+    ...bankSitemapData,
   ];
 }

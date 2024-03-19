@@ -33,7 +33,7 @@ import {
 import { formatCurrency } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
 import AnimatedNumber from "@/components/animated-text";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+// import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const INITIAL_REPAYMENT_SCHEDULE: Schedule = {
   "2024": {
@@ -715,18 +715,18 @@ const FormLoan = () => {
     },
   });
 
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const createQueryString = useCallback(
-    (name: string, value: string) => {
-      const params = new URLSearchParams(searchParams.toString());
-      params.set(name, value);
+  // const searchParams = useSearchParams();
+  // const router = useRouter();
+  // const pathname = usePathname();
+  // const createQueryString = useCallback(
+  //   (name: string, value: string) => {
+  //     const params = new URLSearchParams(searchParams.toString());
+  //     params.set(name, value);
 
-      return params.toString();
-    },
-    [searchParams]
-  );
+  //     return params.toString();
+  //   },
+  //   [searchParams]
+  // );
 
   const calculateLoan = useCallback((data: TypeSchemaLoan) => {
     // console.log(data);

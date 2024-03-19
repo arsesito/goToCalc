@@ -114,4 +114,5 @@ export const routes = {
     worldClock: "/world-clock",
   },
   sitemap: "/sitemap.xml",
+  bank_sitemap: "/bank-sitemap.xml",
 };

@@ -32,7 +32,7 @@ const HomeLoanCalculator = ({
   return (
     <div className="relative min-h-dvh">
       <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
-        <h3 className="font-semibold whitespace-nowrap tracking-tight text-2xl">
+        <h3 className="font-semibold tracking-tight text-2xl">
           Home loan EMI calculator
         </h3>
         <p className="text- text-gray-600 mt-1">
