@@ -168,7 +168,7 @@ const WaistToHipRatioCalculator = () => {
             {faqData.map(({ acceptedAnswer, name }, index) => (
               <Accordion type="single" collapsible key={index}>
                 <AccordionItem value="item-1">
-                  <AccordionTrigger className="lg:text-xl">
+                  <AccordionTrigger className="lg:text-xl text-left">
                     {name}
                   </AccordionTrigger>
                   <AccordionContent className="lg:text-base">

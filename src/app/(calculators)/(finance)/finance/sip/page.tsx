@@ -95,7 +95,56 @@ const durations = [5, 8, 10, 12, 15, 18];
 type SIPSchema = z.infer<typeof sipSchema>;
 
 const SIPCalculatorPage = () => {
-  const [perYearData, setPerYearData] = React.useState<PerYearData[]>([]);
+  const [perYearData, setPerYearData] = React.useState<PerYearData[]>([
+    {
+      year: 5,
+      expectedAmount: 78082.38110820884,
+      totalInvested: 60000,
+      totalGain: 18082.381108208836,
+      initialInvestment: 1000,
+      interestRate: 10,
+    },
+    {
+      year: 8,
+      expectedAmount: 147399.25135559216,
+      totalInvested: 96000,
+      totalGain: 51399.25135559216,
+      initialInvestment: 1000,
+      interestRate: 10,
+    },
+    {
+      year: 10,
+      expectedAmount: 206552.02039433148,
+      totalInvested: 120000,
+      totalGain: 86552.02039433148,
+      initialInvestment: 1000,
+      interestRate: 10,
+    },
+    {
+      year: 12,
+      expectedAmount: 278741.525069545,
+      totalInvested: 144000,
+      totalGain: 134741.52506954502,
+      initialInvestment: 1000,
+      interestRate: 10,
+    },
+    {
+      year: 15,
+      expectedAmount: 417924.26575957093,
+      totalInvested: 180000,
+      totalGain: 237924.26575957093,
+      initialInvestment: 1000,
+      interestRate: 10,
+    },
+    {
+      year: 18,
+      expectedAmount: 605567.9095359521,
+      totalInvested: 216000,
+      totalGain: 389567.90953595215,
+      initialInvestment: 1000,
+      interestRate: 10,
+    },
+  ]);
 
   const form = useForm<SIPSchema>({
     resolver: zodResolver(sipSchema),
@@ -113,6 +162,7 @@ const SIPCalculatorPage = () => {
     // reset per year data
     setPerYearData([]);
     setPerYearData(calc.perYearData);
+    console.log(calc.perYearData);
     // scroll to heading
     document.getElementById("heading")?.scrollIntoView({
       behavior: "smooth",
@@ -142,7 +192,8 @@ const SIPCalculatorPage = () => {
                 <FormItem>
                   <FormLabel>SIP Amount</FormLabel>
                   <FormControl>
-                    <NumberInput.Root defaultValue={field.value.toString()}>
+                    <NumberInput.Root // defaultValue={field.value.toString()}
+                    >
                       <NumberInput.Control>
                         <NumberInput.Input {...field} placeholder="1000" />
                         <NumberInput.IncrementTrigger>
@@ -168,7 +219,8 @@ const SIPCalculatorPage = () => {
                 <FormItem>
                   <FormLabel>Duration</FormLabel>
                   <FormControl>
-                    <NumberInput.Root defaultValue={field.value.toString()}>
+                    <NumberInput.Root // defaultValue={field.value.toString()}
+                    >
                       <NumberInput.Control>
                         <NumberInput.Input
                           {...field}
@@ -226,7 +278,8 @@ const SIPCalculatorPage = () => {
               <FormItem>
                 <FormLabel>Rate</FormLabel>
                 <FormControl>
-                  <NumberInput.Root defaultValue={field.value.toString()}>
+                  <NumberInput.Root // defaultValue={field.value.toString()}
+                  >
                     <NumberInput.Control>
                       <NumberInput.Input
                         {...field}
@@ -255,13 +308,6 @@ const SIPCalculatorPage = () => {
       </Form>
       {perYearData.length > 0 && (
         <div className="mx-auto max-w-2xl my-12 space-y-16">
-          {/* 
-          Expected Amount: $278,657.27
-
-Amount Invested: $120,000.00
-
-Wealth Gain: $158,657.27
- */}
           <div className="space-y-6">
             <h2 className="text-3xl font-bold scroll-mt-12" id="heading">
               Investment Summary

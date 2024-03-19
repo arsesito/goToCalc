@@ -21,7 +21,10 @@ export default function Home() {
   return (
     <>
       <article className="pb-16 pt-4 lg:py-16 px-4 md:px-6 lg:px-0 bg-white w-full max-w-screen-xl mx-auto">
-        <div className="w-full bg-rose-900 lg:bg-transparent lg:py-0 lg:mb-0 py-8 rounded-t-xl mb-8" id="intro">
+        <div
+          className="w-full bg-rose-900 lg:bg-transparent lg:py-0 lg:mb-0 py-8 rounded-t-xl mb-8"
+          id="intro"
+        >
           <h1 className="text-2xl text-rose-100 lg:text-inherit lg:text-3xl text-balance font-bold font-display tracking-tight text-primary-800 mb-4 text-center hover:underline">
             <Link href="/" className="tracking-wide">
               Online Calculators
@@ -30,6 +33,7 @@ export default function Home() {
           <div className="max-w-xs mx-auto relative lg:hidden">
             <input
               id="search-input"
+              name="search_term_string"
               autoComplete="off"
               type="text"
               placeholder="Search..."

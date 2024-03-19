@@ -50,6 +50,7 @@ export const SiteHeader = () => {
               <div className="max-w-xs flex-grow relative hidden lg:flex">
                 <input
                   id="search"
+                  name="search_term_string"
                   autoComplete="off"
                   type="text"
                   placeholder="Search..."
