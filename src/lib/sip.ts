@@ -8,62 +8,70 @@ type PerYearData = {
 };
 
 export function calculate(
-  investment_amount: number,
-  investment_period: number,
-  annual_returns: number
+  investmentAmount: number,
+  investmentPeriodYears: number,
+  annualInterestRate: number
 ) {
-  const amount = investment_amount;
-  const period = investment_period;
-  const annualReturns = annual_returns;
+  const monthlyInvestment = investmentAmount;
+  const totalInvestmentPeriodYears = investmentPeriodYears;
+  const annualReturns = annualInterestRate;
 
-  const sip = sipCalculator(amount, period, annualReturns);
+  const expectedFutureValue = sipCalculator(
+    monthlyInvestment,
+    totalInvestmentPeriodYears,
+    annualReturns
+  );
   const periods = [5, 8, 10, 12, 15, 18];
-  const totalInvested = amount * period * 12;
-  const gain = sip - totalInvested;
+  const totalInvested = monthlyInvestment * totalInvestmentPeriodYears * 12;
+  const totalGain = expectedFutureValue - totalInvested;
 
-  const totalInvestmentPercent = (totalInvested * 100) / sip;
-  const gainPercent = (gain * 100) / sip;
-
-  const expectedAmount = sip;
+  const totalInvestmentPercent = (totalInvested * 100) / expectedFutureValue;
+  const gainPercent = (totalGain * 100) / expectedFutureValue;
 
   let perYearData: PerYearData[] = [];
-  for (let i = 0; i < periods.length; i++) {
-    const period = periods[i];
-    const sip = sipCalculator(amount, period, annualReturns);
+  periods.forEach((eachPeriod) => {
+    const periodFutureValue = sipCalculator(
+      monthlyInvestment,
+      eachPeriod,
+      annualReturns
+    );
+    const periodTotalInvested = monthlyInvestment * eachPeriod * 12;
+    const periodTotalGain = periodFutureValue - periodTotalInvested;
 
-    const yearData = {
-      year: period,
-      expectedAmount: sip,
-      totalInvested: amount * period * 12,
-      totalGain: sip - amount * period * 12,
-      initialInvestment: amount,
+    const yearData: PerYearData = {
+      year: eachPeriod,
+      expectedAmount: periodFutureValue,
+      totalInvested: periodTotalInvested,
+      totalGain: periodTotalGain,
+      initialInvestment: monthlyInvestment,
       interestRate: annualReturns,
-    } satisfies PerYearData;
+    };
 
     perYearData.push(yearData);
-  }
+  });
 
   return {
     totalInvestmentPercent,
     gainPercent,
-    expectedAmount,
+    expectedAmount: expectedFutureValue,
     totalInvested,
-    totalGain: gain,
+    totalGain,
     perYearData,
   };
 }
 
 function sipCalculator(
-  investmentAmount: number,
+  monthlyInvestment: number,
   investmentPeriodYears: number,
-  annualReturns: number
+  annualInterestRate: number
 ) {
-  const monthlyReturns = annualReturns / 12 / 100;
+  const monthlyInterestRate = annualInterestRate / 12 / 100;
   const totalMonths = investmentPeriodYears * 12;
 
   return (
-    investmentAmount *
-    ((Math.pow(1 + monthlyReturns, totalMonths) - 1) / monthlyReturns) *
-    (1 + monthlyReturns)
+    monthlyInvestment *
+    ((Math.pow(1 + monthlyInterestRate, totalMonths) - 1) /
+      monthlyInterestRate) *
+    (1 + monthlyInterestRate)
   );
 }

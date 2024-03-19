@@ -15,7 +15,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { currencyFormat } from "@/lib/math";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 import {
@@ -53,6 +52,7 @@ import {
 import { calculate } from "@/lib/sip";
 import { NumberInput } from "@/components/ui/park/number-input";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { formatCurrency } from "@/lib/utils";
 
 type PerYearData = {
   year: number;
@@ -61,6 +61,15 @@ type PerYearData = {
   totalGain: number;
   initialInvestment: number;
   interestRate: number;
+};
+
+type ExpectedReturnType = {
+  totalInvestmentPercent: number;
+  gainPercent: number;
+  expectedAmount: number;
+  totalInvested: number;
+  totalGain: number;
+  perYearData: PerYearData[];
 };
 
 const sipSchema = z.object({
@@ -95,56 +104,64 @@ const durations = [5, 8, 10, 12, 15, 18];
 type SIPSchema = z.infer<typeof sipSchema>;
 
 const SIPCalculatorPage = () => {
-  const [perYearData, setPerYearData] = React.useState<PerYearData[]>([
-    {
-      year: 5,
+  const [expectedReturns, setExpectedReturns] =
+    React.useState<ExpectedReturnType>({
+      totalInvestmentPercent: 76.8419189430843,
+      gainPercent: 23.158081056915705,
       expectedAmount: 78082.38110820884,
       totalInvested: 60000,
       totalGain: 18082.381108208836,
-      initialInvestment: 1000,
-      interestRate: 10,
-    },
-    {
-      year: 8,
-      expectedAmount: 147399.25135559216,
-      totalInvested: 96000,
-      totalGain: 51399.25135559216,
-      initialInvestment: 1000,
-      interestRate: 10,
-    },
-    {
-      year: 10,
-      expectedAmount: 206552.02039433148,
-      totalInvested: 120000,
-      totalGain: 86552.02039433148,
-      initialInvestment: 1000,
-      interestRate: 10,
-    },
-    {
-      year: 12,
-      expectedAmount: 278741.525069545,
-      totalInvested: 144000,
-      totalGain: 134741.52506954502,
-      initialInvestment: 1000,
-      interestRate: 10,
-    },
-    {
-      year: 15,
-      expectedAmount: 417924.26575957093,
-      totalInvested: 180000,
-      totalGain: 237924.26575957093,
-      initialInvestment: 1000,
-      interestRate: 10,
-    },
-    {
-      year: 18,
-      expectedAmount: 605567.9095359521,
-      totalInvested: 216000,
-      totalGain: 389567.90953595215,
-      initialInvestment: 1000,
-      interestRate: 10,
-    },
-  ]);
+      perYearData: [
+        {
+          year: 5,
+          expectedAmount: 78082.38110820884,
+          totalInvested: 60000,
+          totalGain: 18082.381108208836,
+          initialInvestment: 1000,
+          interestRate: 10,
+        },
+        {
+          year: 8,
+          expectedAmount: 147399.25135559216,
+          totalInvested: 96000,
+          totalGain: 51399.25135559216,
+          initialInvestment: 1000,
+          interestRate: 10,
+        },
+        {
+          year: 10,
+          expectedAmount: 206552.02039433148,
+          totalInvested: 120000,
+          totalGain: 86552.02039433148,
+          initialInvestment: 1000,
+          interestRate: 10,
+        },
+        {
+          year: 12,
+          expectedAmount: 278741.525069545,
+          totalInvested: 144000,
+          totalGain: 134741.52506954502,
+          initialInvestment: 1000,
+          interestRate: 10,
+        },
+        {
+          year: 15,
+          expectedAmount: 417924.26575957093,
+          totalInvested: 180000,
+          totalGain: 237924.26575957093,
+          initialInvestment: 1000,
+          interestRate: 10,
+        },
+        {
+          year: 18,
+          expectedAmount: 605567.9095359521,
+          totalInvested: 216000,
+          totalGain: 389567.90953595215,
+          initialInvestment: 1000,
+          interestRate: 10,
+        },
+      ],
+    });
 
   const form = useForm<SIPSchema>({
     resolver: zodResolver(sipSchema),
@@ -157,12 +174,22 @@ const SIPCalculatorPage = () => {
   });
 
   const onSubmit = (values: SIPSchema) => {
-    const calc = calculate(values.amount, values.duration, values.interestRate);
+    const calc = calculate(
+      values.amount,
+      values.duration / 12,
+      values.interestRate
+    );
     console.log(calc);
     // reset per year data
-    setPerYearData([]);
-    setPerYearData(calc.perYearData);
-    console.log(calc.perYearData);
+    setExpectedReturns({
+      totalInvestmentPercent: 0,
+      gainPercent: 0,
+      expectedAmount: 0,
+      totalInvested: 0,
+      totalGain: 0,
+      perYearData: [],
+    });
+    setExpectedReturns(calc);
     // scroll to heading
     document.getElementById("heading")?.scrollIntoView({
       behavior: "smooth",
@@ -306,370 +333,387 @@ const SIPCalculatorPage = () => {
           <Button type="submit">Calculate</Button>
         </form>
       </Form>
-      {perYearData.length > 0 && (
-        <div className="mx-auto max-w-2xl my-12 space-y-16">
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold scroll-mt-12" id="heading">
-              Investment Summary
-            </h2>
-            <hr />
-            <div className="grid grid-areas-layout_mobile sm:grid-areas-layout gap-4">
-              <Card className="grid-in-e">
-                <CardHeader>
-                  <CardTitle>Expected Amount</CardTitle>
-                </CardHeader>
-                <CardContent className="pb-4">
-                  <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-muted-foreground">
-                      Expected Amount
-                    </span>
-                    <span className="font-bold">
-                      {currencyFormat(
-                        calculate(
-                          form.getValues("amount"),
-                          form.getValues("duration"),
-                          form.getValues("interestRate")
-                        ).expectedAmount
-                      )}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="grid-in-a bg-rose-700/70 text-rose-200">
-                <CardHeader>
-                  <CardTitle>Amount Invested</CardTitle>
-                </CardHeader>
-                <CardContent className="pb-4">
-                  <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-rose-50">
-                      Amount Invested
-                    </span>
-                    <span className="font-bold">
-                      {currencyFormat(
-                        parseFloat(
-                          perYearData[
-                            perYearData.length - 1
-                          ].totalInvested.toFixed(2)
-                        )
-                      )}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="grid-in-i">
-                <CardHeader>
-                  <CardTitle>Interest Rate</CardTitle>
-                </CardHeader>
-                <CardContent className="pb-4">
-                  <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-muted-foreground">
-                      Interest Rate
-                    </span>
-                    <span className="font-bold">
-                      {perYearData[perYearData.length - 1].interestRate}%
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="grid-in-d">
-                <CardHeader>
-                  <CardTitle>Duration</CardTitle>
-                </CardHeader>
-                <CardContent className="pb-4">
-                  <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-muted-foreground">
-                      Duration
-                    </span>
-                    <span className="font-bold">
-                      {/* 
+      {
+        // check if expected returns is not empty
+
+        expectedReturns.perYearData.length > 0 && (
+          <div className="mx-auto max-w-2xl my-12 space-y-16">
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold scroll-mt-12" id="heading">
+                Investment Summary
+              </h2>
+              <hr />
+              <div className="grid grid-cols-2 gap-4">
+                <Card className="grid-in-e">
+                  <CardHeader>
+                    <CardTitle>Expected Amount</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pb-4">
+                    <div className="flex flex-col">
+                      <span className="text-[0.70rem] uppercase text-muted-foreground">
+                        Expected Amount
+                      </span>
+                      <span className="font-bold">
+                        {formatCurrency(
+                          parseFloat(expectedReturns.expectedAmount.toFixed(2))
+                        )}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="grid-in-a bg-rose-700/70 text-rose-200">
+                  <CardHeader>
+                    <CardTitle>Amount Invested</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pb-4">
+                    <div className="flex flex-col">
+                      <span className="text-[0.70rem] uppercase text-rose-50">
+                        Amount Invested
+                      </span>
+                      <span className="font-bold">
+                        {formatCurrency(
+                          parseFloat(expectedReturns.totalInvested.toFixed(2))
+                        )}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="grid-in-i">
+                  <CardHeader>
+                    <CardTitle>Interest Rate</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pb-4">
+                    <div className="flex flex-col">
+                      <span className="text-[0.70rem] uppercase text-muted-foreground">
+                        Interest Rate
+                      </span>
+                      <span className="font-bold">
+                        {
+                          expectedReturns.perYearData[
+                            expectedReturns.perYearData.length - 1
+                          ].interestRate
+                        }
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="grid-in-d">
+                  <CardHeader>
+                    <CardTitle>Duration</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pb-4">
+                    <div className="flex flex-col">
+                      <span className="text-[0.70rem] uppercase text-muted-foreground">
+                        Duration
+                      </span>
+                      <span className="font-bold">
+                        {/* 
                         if duration is less than 12 months, show months
                        */}
-                      {+form.getValues("duration") < 12
-                        ? +form.getValues("duration")
-                        : (+form.getValues("duration") / 12)
-                            .toFixed(2)
-                            .replace(".00", "")}{" "}
-                      {+form.getValues("duration") < 12 ? "months" : "years"}
-                      {/* {(+form.getValues("duration") / 12).toFixed(2)} years */}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
+                        {+form.getValues("duration") < 12
+                          ? +form.getValues("duration")
+                          : (+form.getValues("duration") / 12)
+                              .toFixed(2)
+                              .replace(".00", "")}{" "}
+                        {+form.getValues("duration") < 12 ? "months" : "years"}
+                        {/* {(+form.getValues("duration") / 12).toFixed(2)} years */}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
 
-              <Card className="grid-in-i2 bg-red-600/70 text-red-200">
-                <CardHeader>
-                  <CardTitle>Investment</CardTitle>
-                </CardHeader>
-                <CardContent className="pb-4">
-                  <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-red-50">
-                      Initial Investment
-                    </span>
-                    <span className="font-bold">
-                      {currencyFormat(
-                        parseFloat(
-                          perYearData[
-                            perYearData.length - 1
-                          ].initialInvestment.toFixed(2)
-                        )
-                      )}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="grid-in-w bg-green-800 text-green-200">
-                <CardHeader>
-                  <CardTitle>Wealth Gain</CardTitle>
-                </CardHeader>
-                <CardContent className="pb-4">
-                  <div className="flex flex-col">
-                    <span className="text-[0.70rem] uppercase text-muted-foreground-- text-green-50">
-                      Gain
-                    </span>
-                    <span className="font-bold">
-                      {currencyFormat(
-                        parseFloat(
-                          perYearData[perYearData.length - 1].totalGain.toFixed(
-                            2
+                <Card className="grid-in-i2 bg-red-600/70 text-red-200">
+                  <CardHeader>
+                    <CardTitle>Investment</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pb-4">
+                    <div className="flex flex-col">
+                      <span className="text-[0.70rem] uppercase text-red-50">
+                        Initial Investment
+                      </span>
+                      <span className="font-bold">
+                        {formatCurrency(
+                          parseFloat(
+                            expectedReturns.perYearData[0].initialInvestment.toFixed(
+                              2
+                            )
                           )
-                        )
-                      )}
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-              <ResponsiveContainer
-                width="100%"
-                height="100%"
-                className={"hidden sm:block sm:grid-in-p"}
-              >
-                <PieChart width={400} height={400}>
-                  <Pie
-                    data={[
-                      {
-                        name: "Total Investment",
-                        value:
-                          perYearData[perYearData.length - 1].totalInvested,
-                      },
-                      {
-                        name: "Gain",
-                        value: perYearData[perYearData.length - 1].totalGain,
-                      },
-                    ]}
-                    cx="50%"
-                    cy="50%"
-                    labelLine={false}
-                    label={renderCustomizedLabel}
-                    outerRadius={80}
-                    fill="#8884d8"
-                    dataKey="value"
-                  >
-                    {[
-                      {
-                        name: "Total Investment",
-                        value:
-                          perYearData[perYearData.length - 1].totalInvested,
-                      },
-                      {
-                        name: "Gain",
-                        value: perYearData[perYearData.length - 1].totalGain,
-                      },
-                    ].map((entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={COLORS[index % COLORS.length]}
-                      />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
+                        )}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
 
-          <div className="space-y-6">
-            <h2 className="text-3xl font-bold">Graphical Data</h2>
-
-            <hr />
-            <Card>
-              <CardHeader>
-                <CardTitle>Future Prediction</CardTitle>
-                <CardDescription>
-                  A periodic prediction of return on investment of your SIP.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pb-4">
-                <div className="h-[200px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                      data={perYearData}
-                      margin={{
-                        top: 5,
-                        right: 10,
-                        left: 10,
-                        bottom: 0,
-                      }}
+                <Card className="grid-in-w bg-green-800 text-green-200">
+                  <CardHeader>
+                    <CardTitle>Wealth Gain</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pb-4">
+                    <div className="flex flex-col">
+                      <span className="text-[0.70rem] uppercase text-muted-foreground-- text-green-50">
+                        Gain
+                      </span>
+                      <span className="font-bold">
+                        {formatCurrency(
+                          parseFloat(expectedReturns.totalGain.toFixed(2))
+                        )}
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+                <ResponsiveContainer
+                  width="100%"
+                  height="100%"
+                  className={"hidden sm:block sm:grid-in-p"}
+                >
+                  <PieChart width={400} height={400}>
+                    <Pie
+                      data={[
+                        {
+                          name: "Total Investment",
+                          value:
+                            expectedReturns.perYearData[
+                              expectedReturns.perYearData.length - 1
+                            ].totalInvested,
+                        },
+                        {
+                          name: "Gain",
+                          value:
+                            expectedReturns.perYearData[
+                              expectedReturns.perYearData.length - 1
+                            ].totalGain,
+                        },
+                      ]}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={false}
+                      label={renderCustomizedLabel}
+                      outerRadius={80}
+                      fill="#8884d8"
+                      dataKey="value"
                     >
-                      <Tooltip
-                        animationDuration={200}
-                        content={({ active, payload }) => {
-                          if (active && payload && payload.length) {
-                            return (
-                              <div className="rounded-lg border bg-background p-2 shadow-sm">
-                                <div className="grid grid-cols-2 gap-2">
-                                  <div className="flex flex-col">
-                                    <span className="text-[0.675rem] xl:text-[0.875rem] uppercase text-muted-foreground">
-                                      Year
-                                    </span>
-                                    <span className="font-medium xl:font-bold text-xs md:text-sm xl:text-base">
-                                      {payload[0].value}
-                                    </span>
-                                  </div>
-                                  <div className="flex flex-col">
-                                    <span className="text-[0.675rem] xl:text-[0.875rem] uppercase text-muted-foreground">
-                                      Invested
-                                    </span>
-                                    <span className="font-medium xl:font-bold text-xs md:text-sm xl:text-base">
-                                      {currencyFormat(
-                                        parseFloat(
-                                          (payload[1].value as number).toFixed(
-                                            2
+                      {[
+                        {
+                          name: "Total Investment",
+                          value:
+                            expectedReturns.perYearData[
+                              expectedReturns.perYearData.length - 1
+                            ].totalInvested,
+                        },
+                        {
+                          name: "Gain",
+                          value:
+                            expectedReturns.perYearData[
+                              expectedReturns.perYearData.length - 1
+                            ].totalGain,
+                        },
+                      ].map((entry, index) => (
+                        <Cell
+                          key={`cell-${index}`}
+                          fill={COLORS[index % COLORS.length]}
+                        />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold">Graphical Data</h2>
+
+              <hr />
+              <Card>
+                <CardHeader>
+                  <CardTitle>Future Prediction</CardTitle>
+                  <CardDescription>
+                    A periodic prediction of return on investment of your SIP.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="pb-4">
+                  <div className="h-[200px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={expectedReturns.perYearData}
+                        margin={{
+                          top: 5,
+                          right: 10,
+                          left: 10,
+                          bottom: 0,
+                        }}
+                      >
+                        <Tooltip
+                          animationDuration={200}
+                          content={({ active, payload }) => {
+                            if (active && payload && payload.length) {
+                              return (
+                                <div className="rounded-lg border bg-background p-2 shadow-sm">
+                                  <div className="grid grid-cols-2 gap-2">
+                                    <div className="flex flex-col">
+                                      <span className="text-[0.675rem] xl:text-[0.875rem] uppercase text-muted-foreground">
+                                        Year
+                                      </span>
+                                      <span className="font-medium xl:font-bold text-xs md:text-sm xl:text-base">
+                                        {payload[0].value}
+                                      </span>
+                                    </div>
+                                    <div className="flex flex-col">
+                                      <span className="text-[0.675rem] xl:text-[0.875rem] uppercase text-muted-foreground">
+                                        Invested
+                                      </span>
+                                      <span className="font-medium xl:font-bold text-xs md:text-sm xl:text-base">
+                                        {formatCurrency(
+                                          parseFloat(
+                                            (
+                                              payload[1].value as number
+                                            ).toFixed(2)
                                           )
-                                        )
-                                      )}
-                                    </span>
-                                  </div>
-                                  <div className="flex flex-col col-span-2">
-                                    <span className="text-[0.675rem] xl:text-[0.875rem] uppercase text-muted-foreground">
-                                      Est. Returns
-                                    </span>
-                                    <span className="font-medium xl:font-bold text-xs md:text-sm xl:text-base">
-                                      {currencyFormat(
-                                        parseFloat(
-                                          (payload[2].value as number).toFixed(
-                                            2
+                                        )}
+                                      </span>
+                                    </div>
+                                    <div className="flex flex-col col-span-2">
+                                      <span className="text-[0.675rem] xl:text-[0.875rem] uppercase text-muted-foreground">
+                                        Est. Returns
+                                      </span>
+                                      <span className="font-medium xl:font-bold text-xs md:text-sm xl:text-base">
+                                        {formatCurrency(
+                                          parseFloat(
+                                            (
+                                              payload[2].value as number
+                                            ).toFixed(2)
                                           )
-                                        )
-                                      )}
-                                    </span>
+                                        )}
+                                      </span>
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                            );
+                              );
+                            }
+
+                            return null;
+                          }}
+                        />
+
+                        <XAxis
+                          label={"year"}
+                          dataKey="year"
+                          className="text-[0.8rem]"
+                        />
+                        <YAxis className="text-[0.8rem]" />
+                        <Line
+                          type="bumpX"
+                          strokeWidth={4}
+                          dataKey="year"
+                          activeDot={{
+                            r: 6,
+                            style: {
+                              fill: "hsl(var(--primary))",
+                              opacity: 0.25,
+                            },
+                          }}
+                          style={
+                            {
+                              stroke: "hsl(var(--primary))",
+                              opacity: 0.25,
+                            } as React.CSSProperties
                           }
-
-                          return null;
-                        }}
-                      />
-
-                      <XAxis
-                        label={"year"}
-                        dataKey="year"
-                        className="text-[0.8rem]"
-                      />
-                      <YAxis className="text-[0.8rem]" />
-                      <Line
-                        type="bumpX"
-                        strokeWidth={4}
-                        dataKey="year"
-                        activeDot={{
-                          r: 6,
-                          style: { fill: "hsl(var(--primary))", opacity: 0.25 },
-                        }}
-                        style={
-                          {
-                            stroke: "hsl(var(--primary))",
-                            opacity: 0.25,
-                          } as React.CSSProperties
-                        }
-                      />
-                      <Line
-                        type="monotone"
-                        strokeWidth={2}
-                        dataKey="totalInvested"
-                        activeDot={{
-                          r: 6,
-                          style: { fill: "hsl(var(--primary))", opacity: 0.25 },
-                        }}
-                        style={
-                          {
-                            stroke: "hsl(var(--primary))",
-                            opacity: 0.15,
-                          } as React.CSSProperties
-                        }
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="expectedAmount"
-                        strokeWidth={2}
-                        activeDot={{
-                          r: 8,
-                          style: { fill: "hsl(var(--primary))" },
-                        }}
-                        style={
-                          {
-                            stroke: "hsl(var(--primary))",
-                          } as React.CSSProperties
-                        }
-                      />
-                    </LineChart>
-                  </ResponsiveContainer>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <Table>
-            <TableCaption>
-              A list of your sip prediction for year 5, 8, 10, 12 ,15 and 18.
-            </TableCaption>
-            <TableHeader>
-              <TableRow className="whitespace-nowrap">
-                <TableHead>Year</TableHead>
-                <TableHead>
-                  Investment
-                  <span className="text-black dark:text-white">
-                    {" "}
-                    / month
-                  </span>{" "}
-                </TableHead>
-                <TableHead>Total Invested</TableHead>
-                <TableHead>Future Value</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {perYearData.map((data, index) => (
-                <TableRow key={index}>
-                  <TableCell>{data.year}</TableCell>
-                  <TableCell className="bg-rose-500/10">
-                    {currencyFormat(
-                      parseFloat(data.initialInvestment.toFixed(2))
-                    )}
-                  </TableCell>
-                  <TableCell className="bg-amber-500/10">
-                    {currencyFormat(parseFloat(data.totalInvested.toFixed(2)))}
-                  </TableCell>
-                  <TableCell className="bg-emerald-300/10">
-                    {currencyFormat(parseFloat(data.expectedAmount.toFixed(2)))}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <hr className="sm:hidden" />
-          <div className="space-y-4 sm:hidden">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold">
-                Gain and total Investment Percent
-              </h2>
-              <p className="text-muted-foreground">
-                A pie chart showing the percentage of total investment and gain.
-              </p>
+                        />
+                        <Line
+                          type="monotone"
+                          strokeWidth={2}
+                          dataKey="totalInvested"
+                          activeDot={{
+                            r: 6,
+                            style: {
+                              fill: "hsl(var(--primary))",
+                              opacity: 0.25,
+                            },
+                          }}
+                          style={
+                            {
+                              stroke: "hsl(var(--primary))",
+                              opacity: 0.15,
+                            } as React.CSSProperties
+                          }
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="expectedAmount"
+                          strokeWidth={2}
+                          activeDot={{
+                            r: 8,
+                            style: { fill: "hsl(var(--primary))" },
+                          }}
+                          style={
+                            {
+                              stroke: "hsl(var(--primary))",
+                            } as React.CSSProperties
+                          }
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
-            <GainInvestPieCard perYearData={perYearData} />
+
+            <Table>
+              <TableCaption>
+                A list of your sip prediction for year 5, 8, 10, 12 ,15 and 18.
+              </TableCaption>
+              <TableHeader>
+                <TableRow className="whitespace-nowrap">
+                  <TableHead>Year</TableHead>
+                  <TableHead>
+                    Investment
+                    <span className="text-black dark:text-white">
+                      {" "}
+                      / month
+                    </span>{" "}
+                  </TableHead>
+                  <TableHead>Total Invested</TableHead>
+                  <TableHead>Future Value</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {expectedReturns.perYearData.map((data, index) => (
+                  <TableRow key={index}>
+                    <TableCell>{data.year}</TableCell>
+                    <TableCell className="bg-rose-500/10">
+                      {formatCurrency(
+                        parseFloat(data.initialInvestment.toFixed(2))
+                      )}
+                    </TableCell>
+                    <TableCell className="bg-amber-500/10">
+                      {formatCurrency(
+                        parseFloat(data.totalInvested.toFixed(2))
+                      )}
+                    </TableCell>
+                    <TableCell className="bg-emerald-300/10">
+                      {formatCurrency(
+                        parseFloat(data.expectedAmount.toFixed(2))
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <hr className="sm:hidden" />
+            <div className="space-y-4 sm:hidden">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-bold">
+                  Gain and total Investment Percent
+                </h2>
+                <p className="text-muted-foreground">
+                  A pie chart showing the percentage of total investment and
+                  gain.
+                </p>
+              </div>
+              <GainInvestPieCard perYearData={expectedReturns.perYearData} />
+            </div>
           </div>
-        </div>
-      )}
+        )
+      }
     </section>
   );
 };
