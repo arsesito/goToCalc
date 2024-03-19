@@ -730,63 +730,63 @@ const FormLoan = () => {
 
   const calculateLoan = useCallback((data: TypeSchemaLoan) => {
     // console.log(data);
-    router.push(
-      pathname +
-        "?" +
-        createQueryString("homeValue", data.loanDetails.homeValue.toString()) +
-        "&" +
-        createQueryString(
-          "loanAmount",
-          data.loanDetails.loanAmount.toString()
-        ) +
-        "&" +
-        createQueryString(
-          "downPayment",
-          data.loanDetails.downPayment.toString()
-        ) +
-        "&" +
-        createQueryString(
-          "interestRate",
-          data.loanDetails.interestRate.toString()
-        ) +
-        "&" +
-        createQueryString("loanTerm", data.loanDetails.loanTerm.toString()) +
-        "&" +
-        createQueryString("loanFee", data.loanDetails.loanFee.toString()) +
-        "&" +
-        createQueryString(
-          "oneTimeExpenses",
-          data.loanDetails.oneTimeExpenses.toString()
-        ) +
-        "&" +
-        createQueryString(
-          "startDateTime",
-          data.loanDetails.startDateTime.toString()
-        ) +
-        "&" +
-        createQueryString(
-          "propertyTax",
-          data.extraExpenses.propertyTax.toString()
-        ) +
-        "&" +
-        createQueryString(
-          "homeInsurance",
-          data.extraExpenses.homeInsurance.toString()
-        ) +
-        "&" +
-        createQueryString(
-          "maintanance",
-          data.extraExpenses.maintanance.toString()
-        ) +
-        "&" +
-        createQueryString(
-          "loanInsurance",
-          data.extraExpenses.loanInsurance.toString()
-        ),
-      {
-        scroll: false,
-      }
-    );
+    // router.push(
+    //   pathname +
+    //     "?" +
+    //     createQueryString("homeValue", data.loanDetails.homeValue.toString()) +
+    //     "&" +
+    //     createQueryString(
+    //       "loanAmount",
+    //       data.loanDetails.loanAmount.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString(
+    //       "downPayment",
+    //       data.loanDetails.downPayment.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString(
+    //       "interestRate",
+    //       data.loanDetails.interestRate.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString("loanTerm", data.loanDetails.loanTerm.toString()) +
+    //     "&" +
+    //     createQueryString("loanFee", data.loanDetails.loanFee.toString()) +
+    //     "&" +
+    //     createQueryString(
+    //       "oneTimeExpenses",
+    //       data.loanDetails.oneTimeExpenses.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString(
+    //       "startDateTime",
+    //       data.loanDetails.startDateTime.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString(
+    //       "propertyTax",
+    //       data.extraExpenses.propertyTax.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString(
+    //       "homeInsurance",
+    //       data.extraExpenses.homeInsurance.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString(
+    //       "maintanance",
+    //       data.extraExpenses.maintanance.toString()
+    //     ) +
+    //     "&" +
+    //     createQueryString(
+    //       "loanInsurance",
+    //       data.extraExpenses.loanInsurance.toString()
+    //     ),
+    //   {
+    //     scroll: false,
+    //   }
+    // );
 
     const emi = calculateEMI(
       data.loanDetails.loanAmount,
