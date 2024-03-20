@@ -17,7 +17,7 @@ const banks = getBanks
   .map((bank) => {
     return {
       label: bank.name,
-      route: bank.slug,
+      route: `/finance/loan/${bank.slug}`,
     };
   })
   .sort((a, b) => a.label.localeCompare(b.label));

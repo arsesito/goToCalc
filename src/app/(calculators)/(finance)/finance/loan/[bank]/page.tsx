@@ -57,9 +57,9 @@ const HomeLoanCalculator = ({
   const bankData = fetchBank(bank);
 
   // If the bank is not found, return a 404 page
-  // if (!bankData) {
-  //   return notFound();
-  // }
+  if (!bankData) {
+    return notFound();
+  }
 
   return (
     <div className="relative min-h-dvh">
