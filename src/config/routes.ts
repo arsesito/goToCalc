@@ -24,6 +24,7 @@ export const routes = {
   archives: {
     health: "/health",
     finance: "/finance",
+    finance_loan: "/finance/loan",
     fitness: "/fitness",
     pregnancy: "/pregnancy",
     blog: "/blog",

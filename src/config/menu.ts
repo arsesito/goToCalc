@@ -11,6 +11,10 @@ export const menuData = {
       href: routes.archives.health,
     },
     {
+      name: "Bank EMI Calculators",
+      href: routes.archives.finance_loan,
+    },
+    {
       name: "Check your age",
       href: routes.time.age,
     },

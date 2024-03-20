@@ -3,6 +3,7 @@ import Image from "next/image";
 import React, { FC } from "react";
 import { generateTitle } from "@/lib/utils";
 import { CategoryProps } from "@/lib/calculators";
+
 interface CardCategoryProps {
   category: CategoryProps;
 }
