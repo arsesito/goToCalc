@@ -9,6 +9,7 @@ import {
 } from "@/lib/calculators";
 import { routes } from "@/config/routes";
 import { Search } from "lucide-react";
+import { Metadata } from "next";
 
 const itemTypes = [
   ...healthCalculators,
@@ -16,6 +17,12 @@ const itemTypes = [
   ...pregnancyCalculators,
   ...financeCalculators,
 ];
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (

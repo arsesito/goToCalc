@@ -10,6 +10,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import FormLoan from "./form";
+import { siteConfig } from "@/config/site";
+
+const ogUrl = new URL(`http://localhost:3000/api/og`);
+// const ogUrl = new URL(`https://gotocalc.com/api/og`);
 
 // //Same as: getStaticPaths
 export async function generateStaticParams() {
@@ -35,18 +39,64 @@ export async function generateMetadata(
   // fetch data
   const data = fetchBank(bank);
 
-  // optionally access and extend (rather than replace) parent metadata
-  const previousImages = (await parent).openGraph?.images || [];
+  if (!data) {
+    return {};
+  }
+
+  ogUrl.searchParams.set(
+    "heading",
+    `${data?.acronym ?? data?.name} EMI Calculator`
+  );
+  ogUrl.searchParams.set("type", "EMI Calculator");
+  ogUrl.searchParams.set("mode", "dark");
+  // console.log(ogUrl.href);
 
   return {
+    metadataBase: new URL(`https://gotocalc.com/`),
     title:
       `${data?.acronym ?? data?.name} Home Loan EMI Calculator Online` ??
       "Bank not found",
-    description:
-      data?.name ??
-      `${data?.name} Bank Home Loan EMI Calculator - Find out your Equated Monthly Installment (EMI) for ${data?.acronym} Home Loan in India with repayment schedule, calculate yearly interest and tenure.`,
+    description: data?.name
+      ? `${data?.name} Bank Home Loan EMI Calculator - Find out your Equated Monthly Installment (EMI) for ${data?.acronym} Home Loan in India with repayment schedule, calculate yearly interest and tenure.`
+      : "Bank not found",
+
+    alternates: {
+      canonical: `/finance/emi/${data?.slug}`,
+    },
+
+    authors: {
+      name: siteConfig.authorName,
+    },
     openGraph: {
-      images: ["/some-specific-page-image.jpg", ...previousImages],
+      title:
+        `${data?.acronym ?? data?.name} Home Loan EMI Calculator Online` ??
+        "Bank not found",
+      description: data?.name
+        ? `${data?.name} Bank Home Loan EMI Calculator - Find out your Equated Monthly Installment (EMI) for ${data?.acronym} Home Loan in India with repayment schedule, calculate yearly interest and tenure.`
+        : "Bank not found",
+      type: "article",
+      url: `/finance/emi/${data?.slug}`,
+      images: [
+        {
+          url: ogUrl.href,
+          width: 1200,
+          height: 630,
+          alt:
+            `${data?.acronym ?? data?.name} Home Loan EMI Calculator Online` ??
+            "Bank not found",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title:
+        `${data?.acronym ?? data?.name} Home Loan EMI Calculator Online` ??
+        "Bank not found",
+      description: data?.name
+        ? `${data?.name} Bank Home Loan EMI Calculator - Find out your Equated Monthly Installment (EMI) for ${data?.acronym} Home Loan in India with repayment schedule, calculate yearly interest and tenure.`
+        : "Bank not found",
+      images: [ogUrl.href],
     },
   };
 }

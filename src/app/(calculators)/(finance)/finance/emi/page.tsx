@@ -2,6 +2,7 @@ import CardCategory from "@/components/card-category";
 import { routes } from "@/config/routes";
 import { getBanks } from "@/lib/banks";
 import placeholderImage from "@/public/icons/saving-placeholder.svg";
+import { Metadata } from "next";
 
 type s = {
   category: string;
@@ -30,6 +31,15 @@ const itemTypes: s[] = [
     calculators: banks,
   },
 ];
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://gotocalc.com/"),
+  title: `All Banks EMI Calculators Online`,
+  description: `Calculate EMI for all banks online. Use our EMI calculator to calculate the monthly EMI for your loan amount.`,
+  alternates: {
+    canonical: routes.archives.finance_emi,
+  },
+};
 
 export default function FinanceArchivePage() {
   return (

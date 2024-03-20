@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import { websiteSchema } from "@/config/schema/websiteSchema";
 import { breadcrumbSchema } from "@/config/schema/breadcrumbSchema";
 import BreadcrumbTree from "@/components/breadcrumb-tree";
+import { siteConfig } from "@/config/site";
 
 const GTM_ID = "GTM-NVQH2SPN";
 
@@ -22,31 +23,71 @@ const fontLato = Lato({
   variable: "--font-sans",
   weight: ["400"],
 });
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://gotocalc.com/"),
-  title: "GoToCalc - Online Finance and Calculators",
-  description:
-    "GoToCalc - Get help with math, money, health, and more on GoToCalc! It's simple to use and makes hard stuff easy. Try it now!",
+  title: {
+    default: "GoToCalc | Online Finance and Calculators",
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
 
-  verification: {
-    google: "3axZtq7f648wH45EMITER33qUku4N_YDyhEZ5PVI_1g",
+  robots: {
+    googleBot: "index,follow",
+    index: true,
+    follow: true,
   },
-  robots: "index, follow",
-  other: {
-    "google-adsense-account": "ca-pub-4534980673139209",
-  },
+  keywords: [
+    "threads video downloader",
+    "threads photos downloader",
+    "thread video downloader",
+    "instagram threads video download",
+    "instagram thread video download",
+    "threads video download",
+    "instagram threads downloader",
+    "threads downloader",
+    "threads media downloader",
+    "threads video downloader online",
+    "threads photo downloader",
+    "threads dp download",
+  ],
+  authors: [
+    {
+      name: siteConfig.authorName,
+      url: siteConfig.url,
+    },
+  ],
+  creator: "instaThreadDown",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "white" },
+    { media: "(prefers-color-scheme: dark)", color: "black" },
+  ],
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "GoToCalc - Free Online Calculators",
-    images: [
-      {
-        url: "https://nextjs13-seo.vercel.app/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "GoToCalc",
-      },
-    ],
+    url: siteConfig.url,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    siteName: siteConfig.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [`${siteConfig.url}/og.jpg`],
+    creator: "@instaThreadsDown",
+  },
+  // icons: {
+  //   // icon: "/favicon.ico",
+  //   // shortcut: "/favicon-16x16.png",
+  //   // apple: "/apple-touch-icon.png",
+  // },
+  manifest: `${siteConfig.url}/site.webmanifest`,
+  verification: {
+    google: "3axZtq7f648wH45EMITER33qUku4N_YDyhEZ5PVI_1g",
+  },
+  other: {
+    "google-adsense-account": "ca-pub-4534980673139209",
   },
 };
 interface RootLayoutProps {
