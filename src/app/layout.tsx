@@ -7,12 +7,13 @@ import SiteFooter from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { Provider } from "@/provider";
-import localFont from "next/font/local";
+// import localFont from "next/font/local";
 import Script from "next/script";
 import type { Metadata } from "next";
-import { routes } from "@/config/routes";
+// import { routes } from "@/config/routes";
 import { websiteSchema } from "@/config/schema/websiteSchema";
 import { breadcrumbSchema } from "@/config/schema/breadcrumbSchema";
+import BreadcrumbTree from "@/components/breadcrumb-tree";
 
 const GTM_ID = "GTM-NVQH2SPN";
 
@@ -21,10 +22,6 @@ const fontLato = Lato({
   variable: "--font-sans",
   weight: ["400"],
 });
-const myFont = localFont({
-  src: "../../public/fonts/CalSans-SemiBold.woff2",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://gotocalc.com/"),
   title: {
@@ -109,7 +106,18 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           <Provider>
             <SiteHeader />
-            <main>{children}</main>
+            <main>
+              {/* <BreadcrumbTree /> */}
+              <BreadcrumbTree
+                homeElement={"Home"}
+                separator={<span> | </span>}
+                activeClasses="text-amber-500"
+                containerClasses="flex py-5 bg-gradient-to-r from-purple-600 to-blue-600"
+                listClasses="hover:underline mx-2 font-bold"
+                capitalizeLinks
+              />
+              {children}
+            </main>
             <SiteFooter />
             <TailwindIndicator />
           </Provider>
