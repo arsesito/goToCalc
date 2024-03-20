@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { geBanks } from "@/lib/banks";
+import { getBanks } from "@/lib/banks";
 import { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { faqData } from "./faq";
@@ -13,7 +13,7 @@ import FormLoan from "./form";
 
 // //Same as: getStaticPaths
 export async function generateStaticParams() {
-  const posts = geBanks;
+  const posts = getBanks;
 
   return posts.map((bank) => ({
     bank: String(bank.slug),
@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 }
 
 function fetchBank(slug: string) {
-  const bank = geBanks.find((bank) => bank.slug === slug);
+  const bank = getBanks.find((bank) => bank.slug === slug);
   return bank;
 }
 

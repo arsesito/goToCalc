@@ -1,6 +1,5 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { CategoryProps } from "./calculators";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

@@ -1,4 +1,4 @@
-export const geBanks = [
+export const getBanks = [
   {
     name: "Akhand Anand Co.op Bank",
     slug: "akhand-anand-co-op-bank",

@@ -1,9 +1,13 @@
-import { routes } from "@/config/routes";
 import * as z from "zod";
+import { routes } from "@/config/routes";
+import placeholderImage from "@/public/icons/tool-placeholder.svg";
+import savingsImage from "@/public/icons/saving-placeholder.svg";
 
-const healthCalculators = [
+const healthCalculators: CategoryProps[] = [
   {
     category: "Health Calculators",
+    route: routes.archives.health,
+    icon: placeholderImage,
     calculators: [
       { label: "BMI Calculator", route: routes.tools.health.bmi },
       { label: "BMR Calculator", route: routes.tools.health.bmr },
@@ -28,6 +32,8 @@ const healthCalculators = [
 const fitnessCalculators = [
   {
     category: "Fitness Calculators",
+    route: routes.archives.fitness,
+    icon: placeholderImage,
     calculators: [
       {
         label: "Heart Rate Zone Calculator",
@@ -57,6 +63,8 @@ const fitnessCalculators = [
 const pregnancyCalculators = [
   {
     category: "Pregnancy Calculators",
+    route: routes.archives.pregnancy,
+    icon: placeholderImage,
     calculators: [
       { label: "Due Date Calculator", route: routes.tools.pregnancy.dueDate },
       {
@@ -78,6 +86,8 @@ const pregnancyCalculators = [
 const financeCalculators = [
   {
     category: "Loan Calculators",
+    route: routes.archives.finance,
+    icon: savingsImage,
     calculators: [
       {
         label: "Home Loan Calculator",
@@ -103,6 +113,8 @@ const financeCalculators = [
   },
   {
     category: "Investment Calculators",
+    route: routes.archives.finance,
+    icon: savingsImage,
     calculators: [
       { label: "SIP Calculator", route: routes.tools.finance.investment.sip },
       {
@@ -124,6 +136,8 @@ const financeCalculators = [
   },
   {
     category: "Retirement and Gratuity Calculators",
+    route: routes.archives.finance,
+    icon: savingsImage,
     calculators: [
       {
         label: "Gratuity Calculator",
@@ -145,6 +159,8 @@ const financeCalculators = [
   },
   {
     category: "Tax and Financial Planning Calculators",
+    route: routes.archives.finance,
+    icon: savingsImage,
     calculators: [
       {
         label: "GST Calculator",
@@ -184,6 +200,8 @@ const financeCalculators = [
 
 const categorySchema = z.object({
   category: z.string(),
+  route: z.string(),
+  icon: z.string(),
   calculators: z.array(
     z.object({
       label: z.string(),

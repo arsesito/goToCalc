@@ -5,7 +5,7 @@ import { Lato } from "next/font/google";
 import { cn } from "@/lib/utils";
 import SiteFooter from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { TailwindIndicator } from "../../tailwind-indicator";
+import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { Provider } from "@/provider";
 import localFont from "next/font/local";
 import Script from "next/script";
