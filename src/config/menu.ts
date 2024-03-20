@@ -12,7 +12,7 @@ export const menuData = {
     },
     {
       name: "Bank EMI Calculators",
-      href: routes.archives.finance_loan,
+      href: routes.archives.finance_emi,
     },
     {
       name: "Check your age",
