@@ -28,7 +28,7 @@ const createSitemapObject = (
 
 const generateBankSitemapEntries = () => {
   return getBanks.map((bank) => {
-    const path = `/finance/loan/${bank.slug}`;
+    const path = `/emi/loan/${bank.slug}`;
     return createSitemapObject(path, "daily");
   });
 };
