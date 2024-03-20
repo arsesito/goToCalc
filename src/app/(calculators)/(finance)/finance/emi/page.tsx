@@ -1,7 +1,7 @@
 import CardCategory from "@/components/card-category";
+import { routes } from "@/config/routes";
 import { getBanks } from "@/lib/banks";
 import placeholderImage from "@/public/icons/saving-placeholder.svg";
-
 
 type s = {
   category: string;
@@ -17,7 +17,7 @@ const banks = getBanks
   .map((bank) => {
     return {
       label: bank.name,
-      route: `/emi/emi/${bank.slug}`,
+      route: `${routes.archives.finance_emi}/${bank.slug}`,
     };
   })
   .sort((a, b) => a.label.localeCompare(b.label));
