@@ -27,7 +27,7 @@ const HomeLoanCalculator = ({
     loanInsurance: string;
   };
 }) => {
-  console.log(searchParams);
+  // console.log(searchParams);
 
   return (
     <div className="relative min-h-dvh">

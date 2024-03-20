@@ -11,25 +11,30 @@ const DEFAULT_LOAN_DETAILS = {
   startDateTime: "",
 };
 
-const SchemaLoan = z.object({
-  loanDetails: z.object({
-    homeValue: z.number().int().positive(),
-    loanAmount: z.number().int().positive(),
-    downPayment: z.number().int(),
-    // float value or number
-    interestRate: z.string().regex(/^\d+(\.\d+)?$/),
-    loanTerm: z.number().int().positive(),
-    loanFee: z.number().int(),
-    oneTimeExpenses: z.number().int(),
-    startDateTime: z.string().regex(/^\d{4}-\d{2}$/),
-  }),
-  extraExpenses: z.object({
-    propertyTax: z.number().int(),
-    homeInsurance: z.number().int(),
-    maintanance: z.number().int(),
-    loanInsurance: z.number().int(),
-  }),
-});
+const SchemaLoan = z
+  .object({
+    loanDetails: z.object({
+      homeValue: z.number().int().positive(),
+      loanAmount: z.number().int().positive(),
+      downPayment: z.number().int(),
+      // float value or number
+      interestRate: z.string().regex(/^\d+(\.\d+)?$/),
+      loanTerm: z.number().int().positive(),
+      loanFee: z.number().int(),
+      oneTimeExpenses: z.number().int(),
+      startDateTime: z.string().regex(/^\d{4}-\d{2}$/),
+    }),
+    extraExpenses: z.object({
+      propertyTax: z.number().int(),
+      homeInsurance: z.number().int(),
+      maintanance: z.number().int(),
+      loanInsurance: z.number().int(),
+    }),
+  })
+  .refine((data) => data.loanDetails.loanAmount <= data.loanDetails.homeValue, {
+    message: "Loan amount should be less than home value",
+    path: ["loanDetails.loanAmount"],
+  });
 
 type TypeSchemaLoan = z.infer<typeof SchemaLoan>;
 

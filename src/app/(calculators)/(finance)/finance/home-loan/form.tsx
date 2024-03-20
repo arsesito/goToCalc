@@ -902,7 +902,18 @@ const FormLoan = () => {
                           type="number"
                           {...field}
                           onChange={(v) => {
-                            field.onChange(v.target.valueAsNumber);
+                            const hv = v.target.valueAsNumber;
+                            const la = form.getValues("loanDetails.loanAmount");
+                            // if loan amount is same as home value then set the loan amount to the home value
+                            if (la === hv) {
+                              form.setValue("loanDetails.loanAmount", hv);
+                            }
+                            // if home value is less than loan amount then set the loan amount to the home value
+                            if (hv < la) {
+                              form.setValue("loanDetails.loanAmount", hv);
+                            }
+
+                            field.onChange(hv);
                           }}
                         />
                       </FormControl>
