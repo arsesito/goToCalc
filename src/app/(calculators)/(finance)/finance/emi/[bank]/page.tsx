@@ -33,13 +33,18 @@ export async function generateMetadata(
   const bank = params.bank;
 
   // fetch data
-  const getBank = fetchBank(bank);
+  const data = fetchBank(bank);
 
   // optionally access and extend (rather than replace) parent metadata
   const previousImages = (await parent).openGraph?.images || [];
 
   return {
-    title: getBank?.name ?? "Bank not found",
+    title:
+      `${data?.acronym ?? data?.name} Home Loan EMI Calculator Online` ??
+      "Bank not found",
+    description:
+      data?.name ??
+      `${data?.name} Bank Home Loan EMI Calculator - Find out your Equated Monthly Installment (EMI) for ${data?.acronym} Home Loan in India with repayment schedule, calculate yearly interest and tenure.`,
     openGraph: {
       images: ["/some-specific-page-image.jpg", ...previousImages],
     },

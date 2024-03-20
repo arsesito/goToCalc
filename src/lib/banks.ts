@@ -137,7 +137,7 @@ export const getBanks = [
   {
     name: "Syndicate Bank",
     slug: "syndicate-bank",
-    acronym: "Syndicate",
+    acronym: "Syndicate Bank",
   },
   {
     name: "Dhanlaxmi Bank",
@@ -197,7 +197,7 @@ export const getBanks = [
   {
     name: "Citibank",
     slug: "citibank",
-    acronym: "Citi",
+    acronym: "Citibank",
   },
   {
     name: "Barclays Bank",

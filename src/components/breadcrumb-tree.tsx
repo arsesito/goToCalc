@@ -48,7 +48,7 @@ const BreadcrumbTree = ({
 
   return (
     <AnimatePresence mode="wait">
-      {isMounted && (
+      {isMounted && paths !== "/" && (
         <motion.section
           className="mx-auto max-w-7xl py-4 px-4 lg:px-8"
           initial={{ opacity: 0 }}

@@ -24,12 +24,9 @@ const fontLato = Lato({
 });
 export const metadata: Metadata = {
   metadataBase: new URL("https://gotocalc.com/"),
-  title: {
-    default: "GoToCalc - Free Online Calculators",
-    template: `%s | GoToCalc`,
-  },
+  title: "GoToCalc - Online Finance and Calculators",
   description:
-    "Simplify your calculations with our easy-to-use tools! From basic math to advanced equations, our website has you covered. Experience hassle-free precision.",
+    "GoToCalc - Get help with math, money, health, and more on GoToCalc! It's simple to use and makes hard stuff easy. Try it now!",
 
   verification: {
     google: "3axZtq7f648wH45EMITER33qUku4N_YDyhEZ5PVI_1g",
