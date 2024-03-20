@@ -4,6 +4,9 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+export function getRandomHue() {
+  return Math.floor(Math.random() * 360);
+}
 
 const SEO_SEEDS = [
   "Free",

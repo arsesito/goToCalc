@@ -1,15 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import React, { FC } from "react";
-import { generateTitle } from "@/lib/utils";
+import { cn, generateTitle, getRandomHue } from "@/lib/utils";
 import { CategoryProps } from "@/lib/calculators";
 
 interface CardCategoryProps {
   category: CategoryProps;
+  isRandomHue?: boolean;
 }
 
 const CardCategory: FC<CardCategoryProps> = ({
   category: { category, route, icon, calculators },
+  isRandomHue = false,
 }) => {
   return (
     <div key={category} className="py-8 md:p-8 lg:p-0">
@@ -23,6 +25,7 @@ const CardCategory: FC<CardCategoryProps> = ({
             href={item.route}
             imgSrc={icon}
             imgAlt={"icon"}
+            isHue={isRandomHue}
             title={item.label}
             description={generateTitle(item, category)}
           />
@@ -40,17 +43,19 @@ const CalculatorItem = ({
   imgAlt,
   title,
   description,
+  isHue,
 }: {
   href: string;
   imgSrc: string;
   imgAlt: string;
   title: string;
   description: string;
+  isHue?: boolean;
 }) => {
   return (
     <Link
       href={href}
-      className="flex py-2.5 px-3 rounded-md border bg-white items-center clickable size-full"
+      className="flex py-3.5 px-3 rounded-md border bg-white items-center clickable size-full"
     >
       <picture className="object-cover object-center flex-shrink-0 overflow-hidden w-12 h-12 mr-3">
         <Image
@@ -58,7 +63,11 @@ const CalculatorItem = ({
           width={98}
           src={imgSrc}
           alt={imgAlt}
-          className="object-cover object-center flex-shrink-0 overflow-hidden w-12 h-12 mr-3"
+          className={cn(
+            "object-cover object-center flex-shrink-0 overflow-hidden w-12 h-12 mr-3",
+            // isHue ? "grayscale" : ""
+          )}
+       
         />
       </picture>
       <div>
