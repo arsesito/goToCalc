@@ -64,10 +64,9 @@ const CalculatorItem = ({
           src={imgSrc}
           alt={imgAlt}
           className={cn(
-            "object-cover object-center flex-shrink-0 overflow-hidden w-12 h-12 mr-3",
+            "object-cover object-center flex-shrink-0 overflow-hidden w-12 h-12 mr-3"
             // isHue ? "grayscale" : ""
           )}
-       
         />
       </picture>
       <div>

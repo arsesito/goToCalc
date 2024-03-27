@@ -55,11 +55,11 @@ export const routes = {
     },
     finance: {
       loan: {
-        homeLoan: "/finance/home-loan",
-        carLoan: "/finance/car-loan",
-        personalLoan: "/finance/personal-loan",
-        educationLoan: "/finance/education-loan",
-        goldLoan: "/finance/gold-loan",
+        homeLoan: "/finance/emi/home-loan",
+        carLoan: "/finance/emi/car-loan",
+        personalLoan: "/finance/emi/personal-loan",
+        educationLoan: "/finance/emi/education-loan",
+        goldLoan: "/finance/emi/gold-loan",
       },
       investment: {
         sip: "/finance/sip",
