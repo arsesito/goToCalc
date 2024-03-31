@@ -57,10 +57,9 @@ export async function GET(
     financeCalculators.map((calculator) => {
       feed.addItem({
         title: `${calculator.category} Online | Free ${calculator.category}`,
-        id: `https://example.com${calculator.slug}`,
-        link: `https://example.com${calculator.slug}`,
-        description: 
-        // content: calculator.description,
+        id: `https://example.com${calculator.route}`,
+        link: `https://example.com${calculator.route}`,
+        description: `${calculator.category} Online | Free ${calculator.category}`,
         date: new Date(),
       });
     });
