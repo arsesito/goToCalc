@@ -27,9 +27,9 @@ const SSYCalculator = () => {
   return (
     <div className="relative min-h-dvh">
       <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
-        <h3 className="font-semibold tracking-tight text-2xl">
+        <h1 className="font-semibold tracking-tight text-2xl">
           Sukanya Samriddhi Yojana Calculator
-        </h3>
+        </h1>
         <p className="text- text-gray-600 mt-1">
           Secure your daughter&apos;s future with the Sukanya Samriddhi Yojana
           (SSY) - a government-backed savings scheme in India. Avail attractive

@@ -12,8 +12,8 @@ import {
 import FormLoan from "./form";
 import { siteConfig } from "@/config/site";
 
-const ogUrl = new URL(`http://localhost:3000/api/og`);
-// const ogUrl = new URL(`https://gotocalc.com/api/og`);
+// const ogUrl = new URL(`http://localhost:3000/api/og`);
+const ogUrl = new URL(`https://gotocalc.com/api/og`);
 
 // //Same as: getStaticPaths
 export async function generateStaticParams() {
@@ -119,9 +119,9 @@ const HomeLoanCalculator = ({
   return (
     <div className="relative min-h-dvh">
       <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8 px-4">
-        <h3 className="font-semibold tracking-tight text-2xl">
+        <h1 className="font-semibold tracking-tight text-2xl">
           {bankData?.name} Home loan EMI calculator
-        </h3>
+        </h1>
         <p className="text- text-gray-600 mt-1">
           This tool helps borrowers calculate the EMI amount they need to pay
           each month based on their loan amount, interest rate and loan tenure.
