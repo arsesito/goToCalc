@@ -33,6 +33,7 @@ import {
 import { formatCurrency } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
 import AnimatedNumber from "@/components/animated-text";
+import AdSense from "@/components/adsense-slot";
 // import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const INITIAL_REPAYMENT_SCHEDULE: Schedule = {
@@ -1218,6 +1219,9 @@ const FormLoan = () => {
           </div>
         </form>
       </Form>
+      <div className="w-full mx-auto" data-is-advertisement={"true"}>
+        <AdSense adSlot="9304809603" />
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* <!-- Monthly Expenses Section --> */}
         <div className="border-4 border-dashed border-gray-200 rounded-lg p-4 lg:p-8-- space-y-4">
